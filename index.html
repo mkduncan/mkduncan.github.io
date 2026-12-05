@@ -166,12 +166,14 @@
           <div><strong>59.42%</strong><small>Of PCM size, TAK-X v2.1</small></div>
           <div><strong>−3.15 pp</strong><small>Versus FLAC −8 on the same corpus</small></div>
         </div>
-        <ul class="tags" aria-label="Technologies"><li>C++20</li><li>DSP</li><li>LPC / NLMS</li><li>rANS</li><li>AVX2</li><li>Multithreading</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>C++20</li><li>DSP</li><li>LPC / NLMS</li><li>rANS</li><li>AVX2</li><li>Multithreading</li><li>GitHub Actions</li></ul>
         <details>
           <summary>Benchmark context</summary>
-          <p>Results are reported by the repository for eight short studio excerpts (22.84 MB of PCM) at the −p4m preset, with FLAC −8 encoded through FFmpeg. They are specific to that corpus and are not a general codec ranking.</p>
-          <p>The TAK-compatible layer extends FFmpeg's decoder and takdecomp (LGPL-2.1), and CI checks it against the official TAK 2.3.3 binary. It is an independent project, not affiliated with TAK's author. No third-party libraries are linked; FFmpeg is an optional runtime helper for extra formats.</p>
+          <p>Results are reported by the repository for eight 15-second commercial music excerpts (22.84 MB of PCM) at the −p4m preset, with FLAC −8 encoded through FFmpeg. They are specific to that corpus and are not a general codec ranking. The repository includes the benchmark script and a second table on synthetic files that anyone can regenerate.</p>
+          <p>The TAK-compatible layer extends FFmpeg's decoder and takdecomp (LGPL-2.1). CI checks it against the official TAK 2.3.3 binary with 810 encoder and 270 decoder cross-checks. It is an independent project, not affiliated with TAK's author.</p>
+          <p>CI builds and tests seven platform and compiler targets: Linux on x64, ARM64 and 32-bit x86, macOS on ARM64, and Windows on x64 and x86 with MSVC, plus an ASan and UBSan fuzzing job. Version 2.1.0 ships prebuilt binaries for Linux, macOS and Windows. No third-party libraries are linked; FFmpeg is an optional runtime helper for extra formats.</p>
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec#benchmarks">Benchmark tables ↗</a>
+          <a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.1.0">Release 2.1.0 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/TAKX-Audio-Codec">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
@@ -184,18 +186,19 @@
       <div class="project-body">
         <div class="project-kicker"><span>PROCEDURAL GAME ENGINE</span><span>C++23 · MIT</span></div>
         <h3><a href="https://github.com/mkduncan/Procedural-Dungeons">Procedural Dungeons <span aria-hidden="true">↗</span></a></h3>
-        <p>A first-person underground exploration game and engine. It generates dungeons, mines and caves from a 128-bit seed, streams them in chunks on a 1 mm integer coordinate grid, and draws them with its own Vulkan renderer. Meshes, textures, audio and speech are all synthesized at run time, with no pre-made assets.</p>
+        <p>A first-person underground exploration game and engine. It generates dungeons, mines and caves from a 128-bit seed, streams them in chunks on a 1 mm integer coordinate grid, and draws them with its own Vulkan renderer. Meshes, textures and audio are all synthesized at run time, with no pre-made assets.</p>
         <div class="project-stats">
           <div><strong>0</strong><small>Third-party libraries beyond the Vulkan SDK</small></div>
-          <div><strong>17</strong><small>Engine libraries in 8 dependency layers</small></div>
+          <div><strong>3</strong><small>Compilers producing bit-identical world-state hashes in CI</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C++23</li><li>Vulkan</li><li>GLSL / SPIR-V</li><li>Surface Nets</li><li>Fixed-point simulation</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. The simulation runs in Q16.16 fixed point with a counter-based random number generator, and a built-in check compares single-threaded and multi-threaded world hashes.</p>
-          <p>The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The repository builds a game, an editor, a QA showcase and headless tools. Windows x64.</p>
+          <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. The simulation runs in Q16.16 fixed point with a counter-based random number generator. CI computes world-state hashes for five fixed seeds with MSVC, GCC 14 and Clang 18 and requires all three to match bit for bit.</p>
+          <p>Seventeen engine libraries sit in eight dependency layers that CMake enforces at configure time. The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The game, editor and QA showcase run on Windows x64; the headless tools and test gates also build on Linux and run under ASan and UBSan.</p>
+          <p>A status document maps the specification to the code: 12 of its 20 parts are implemented and 8 are partial.</p>
           <a href="https://github.com/mkduncan/Procedural-Dungeons#visual-gallery">Screenshots ↗</a>
-          <a href="https://github.com/mkduncan/Procedural-Dungeons#key-capabilities">Capabilities and architecture ↗</a>
+          <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/docs/STATUS.md">Implementation status ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Procedural-Dungeons">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
@@ -203,22 +206,24 @@
 
     <article class="project" data-category="media" id="media-player">
       <div class="project-art shot">
-        <img src="assets/media-player.webp" width="1120" height="626" loading="lazy" alt="Media Player main window in its dark theme: a playlist on the left, a test video playing on the right, and transport controls along the bottom.">
+        <img src="assets/media-player.webp" width="1120" height="626" loading="lazy" alt="Media Player main window in its dark theme: a playlist with duration, resolution and codec columns on the left, a fractal video playing on the right, and transport controls along the bottom.">
       </div>
       <div class="project-body">
         <div class="project-kicker"><span>NATIVE DESKTOP APPLICATION</span><span>C# · MIT</span></div>
         <h3><a href="https://github.com/mkduncan/Media-Player">Media Player <span aria-hidden="true">↗</span></a></h3>
         <p>A keyboard-friendly Windows video player and library browser built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist with M3U, XSPF and JSON import and export.</p>
         <div class="project-stats">
-          <div><strong>140</strong><small>xUnit test methods</small></div>
-          <div><strong>.NET 10</strong><small>Self-contained single-file build</small></div>
+          <div><strong>225</strong><small>xUnit test cases passing in CI</small></div>
+          <div><strong>.NET 10</strong><small>Self-contained single-file release</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C#</li><li>.NET 10</li><li>WinForms</li><li>LibVLC</li><li>SQLite</li><li>ONNX Runtime</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>The build treats warnings as errors with the latest analyzers, and CI fails on any dependency with a known vulnerability. A second launch hands its files to the running instance over a current-user named pipe, and background work runs through a cancellable serialized queue.</p>
-          <p>An optional on-device face detection and tracking overlay uses ONNX Runtime with SHA-256-verified model downloads; the models carry a separate non-commercial license.</p>
+          <p>The build treats warnings as errors with the latest analyzers, and CI fails on any dependency with a known vulnerability. Tagged releases are built behind the same gates and ship with a SHA-256 checksum and third-party license notices.</p>
+          <p>A second launch hands its files to the running instance over a current-user named pipe, background work runs through a cancellable serialized queue, and a corrupt cache database is quarantined and rebuilt automatically.</p>
+          <p>An optional on-device face detection and tracking overlay uses ONNX Runtime with SHA-256-verified model downloads. It is off by default, and its models are downloaded separately under their own licenses.</p>
           <a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions ↗</a>
+          <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.0.0">Release 1.0.0 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Media-Player">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
