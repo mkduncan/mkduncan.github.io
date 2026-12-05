@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Michael Kirkland Duncan — Software Engineer Résumé</title>
+  <style>
+    /* Source for assets/resume.pdf. See README.md for the command that rebuilds the PDF. */
+    @page {
+      size: Letter;
+      margin: 0.6in 0.72in 0.68in;
+      @bottom-right {
+        content: "Michael Kirkland Duncan  |  " counter(page);
+        font: 8pt Carlito, Calibri, sans-serif;
+        color: #687580;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: #e9edf0; }
+
+    body {
+      margin: 0 auto;
+      max-width: 8.5in;
+      padding: 0.6in 0.72in;
+      background: #fff;
+      color: #20252b;
+      font: 10.4pt/1.32 Carlito, Calibri, "Segoe UI", sans-serif;
+    }
+
+    @media print {
+      html { background: none; }
+      body { max-width: none; padding: 0; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    h1 {
+      margin: 0;
+      color: #172b3d;
+      font-size: 25pt;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .title { margin: 3pt 0 2pt; color: #334c60; font-size: 12pt; font-weight: 700; }
+    .contact { margin: 0; color: #334c60; font-size: 10pt; }
+    .contact span { margin: 0 5pt; color: #9aa7b3; }
+
+    h2 {
+      margin: 12pt 0 6pt;
+      padding-bottom: 2.5pt;
+      border-bottom: 0.75pt solid #9aa7b3;
+      color: #172b3d;
+      font-size: 12pt;
+      letter-spacing: 0.01em;
+    }
+
+    p { margin: 0; }
+
+    .role { margin-top: 6pt; font-weight: 700; break-after: avoid; }
+    .role:first-of-type { margin-top: 0; }
+    .meta { color: #687580; font-size: 9.5pt; break-after: avoid; }
+    .meta span { margin: 0 4pt; }
+
+    ul { margin: 2.5pt 0 0; padding-left: 13pt; }
+    li { margin-top: 2.5pt; padding-left: 1pt; }
+
+    .page-two { break-before: page; font-size: 10pt; line-height: 1.3; }
+    .page-two h2 { margin-top: 10pt; margin-bottom: 5pt; }
+    .running-name { margin: 0; color: #334c60; font-size: 12pt; font-weight: 700; }
+    .running-sub { color: #334c60; font-size: 10pt; }
+
+    .lead { color: #44505c; font-size: 9.8pt; margin-bottom: 5pt; }
+    .project { margin-top: 5pt; break-inside: avoid; }
+    .project .name { font-weight: 700; }
+    .project .link { color: #687580; font-size: 9.5pt; }
+    .entry { margin-top: 3pt; }
+    .entry b { font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MICHAEL KIRKLAND DUNCAN</h1>
+  <p class="title">Software Engineer | C/C++ Systems • Device Integration • Agentic AI</p>
+  <p class="contact">Pennsylvania, USA<span>|</span><a href="mailto:mkd65536@gmail.com">mkd65536@gmail.com</a><span>|</span><a href="https://mkduncan.github.io/">mkduncan.github.io</a><span>|</span><a href="https://github.com/mkduncan">github.com/mkduncan</a></p>
+</header>
+
+<section>
+  <h2>PROFESSIONAL SUMMARY</h2>
+  <p>Software engineer with 9+ years of experience developing and maintaining production software, integrating retail and industrial hardware, and automating engineering validation. Works primarily in modern C/C++ on device communication, legacy modernization, and performance-critical code. Publishes open-source systems software built through specification-driven AI-agent workflows and verified with automated tests, fuzzing, and measured benchmarks.</p>
+</section>
+
+<section>
+  <h2>PROFESSIONAL EXPERIENCE</h2>
+
+  <p class="role">Cognitive LLC (CognitiveTPG) | Software Engineer</p>
+  <p class="meta">June 2017 – Present<span>|</span>Ithaca, NY (through October 2021); remote contract since November 2021</p>
+  <ul>
+    <li>Develop and maintain production software and diagnostic utilities for thermal printers, point-of-sale systems, and retail peripherals; diagnose defects, implement enhancements, and support customer issue resolution.</li>
+    <li>Maintain and modernize JAdmin printer administration software; design a unified C++ connectivity architecture spanning USB, serial, Ethernet, Bluetooth, and parallel interfaces, with device discovery, configuration, diagnostics, and firmware-update workflows.</li>
+    <li>Direct AI-assisted analysis of a 907-file legacy connectivity codebase to identify reliability and protocol issues and establish requirements for a modern replacement architecture.</li>
+    <li>Design automated hardware and software validation workflows, including printer, firmware, and motor testing, structured data collection, manufacturing serialization, and regression coverage.</li>
+    <li>Develop build-packaging and installer automation using lossless compression and dependency integration; reduced distribution footprint from approximately 250 MB to 42 MB.</li>
+    <li>Investigate legacy VB6 applications and native binaries to recover undocumented behavior and inform modernization; work with printer command languages and label-rendering workflows.</li>
+    <li>Support engineering infrastructure through Oracle and server administration, SVN, AWS and virtual-machine migrations, backup and recovery, and cross-functional coordination with engineering and QA.</li>
+  </ul>
+
+  <p class="role">Luminara Adventures | Independent Product Engineering</p>
+  <p class="meta">2026 – Present<span>|</span><a href="https://luminaraadventures.com">luminaraadventures.com</a></p>
+  <ul>
+    <li>Develop a Flutter/Dart educational and sensory-support application targeting iOS, iPadOS, Android, and WebAssembly, with 77 mini-games across eight themed worlds, adaptive progression, and accessible interaction design.</li>
+    <li>Engineer caregiver controls, household synchronization, and privacy-oriented data handling; automate multimodal asset production and processing for 1,000+ graphical assets and ~600 audio assets using generative AI, Playwright, OpenVINO, and JPEG XL.</li>
+  </ul>
+
+  <p class="role">Outlier AI | AI Code Evaluation Contributor (Contract)</p>
+  <p class="meta">2024 – Present<span>|</span>Remote</p>
+  <ul>
+    <li>Develop and evaluate software engineering tasks and LLM-generated solutions; review code for correctness, memory safety, concurrency, numerical stability, and algorithmic efficiency across C++, C#, Python, and TypeScript.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>EDUCATION</h2>
+  <p class="role">Cornell University | Bachelor’s degree in Computer Science</p>
+  <p class="meta">Ithaca, NY<span>|</span>2012 – 2017<span>|</span>GPA: 3.9<span>|</span>High Honors</p>
+</section>
+
+<section class="page-two">
+  <p class="running-name">MICHAEL KIRKLAND DUNCAN</p>
+  <p class="running-sub">Open-source projects &amp; technical skills</p>
+
+  <h2>OPEN-SOURCE PROJECTS</h2>
+  <p class="lead">Designed, specified, and verified by me; implemented with AI coding agents against written specifications and tests.</p>
+
+  <div class="project">
+    <p><span class="name">Packer</span> — C++23, CMake, SDL3, Dear ImGui <span class="link">| <a href="https://github.com/mkduncan/Packer">github.com/mkduncan/Packer</a></span></p>
+    <p>Content-aware lossless archiver (CLI and desktop GUI). Unpacks containers and existing compression layers through ten bit-exact stream rebuilders, deduplicates with content-defined chunking, and selects a filter and codec pipeline per block. Smallest archive on all five project benchmark corpora, 1.2–15.6% below the best external tool. 600+ automated tests, six libFuzzer targets, ASan/UBSan builds, and Windows and Linux CI.</p>
+  </div>
+
+  <div class="project">
+    <p><span class="name">TAKX Audio Codec</span> — C++20, DSP, AVX2 <span class="link">| <a href="https://github.com/mkduncan/TAKX-Audio-Codec">github.com/mkduncan/TAKX-Audio-Codec</a></span></p>
+    <p>Lossless and hybrid audio codec suite. TAK-X, an original format, pairs stacked linear prediction and cascaded NLMS filters with rANS entropy coding; on the project’s eight-track music corpus it reaches 59.42% of PCM size versus 62.57% for FLAC -8. Includes a TAK 2.3.3-compatible encoder and decoder (extending FFmpeg’s decoder and takdecomp, LGPL) checked in CI against the official binary, multithreaded decoding, and no third-party library dependencies.</p>
+  </div>
+
+  <div class="project">
+    <p><span class="name">Procedural Dungeons</span> — C++23, Vulkan, GLSL <span class="link">| <a href="https://github.com/mkduncan/Procedural-Dungeons">github.com/mkduncan/Procedural-Dungeons</a></span></p>
+    <p>First-person underground exploration game and engine with no third-party libraries beyond the Vulkan SDK and no pre-made assets: terrain, meshes, textures, audio, and speech are generated from a 128-bit seed. Seventeen static libraries in an acyclic eight-layer architecture, Surface Nets meshing over signed-distance fields, fixed-point deterministic simulation, a checksummed save format, and game, editor, and headless tools.</p>
+  </div>
+
+  <div class="project">
+    <p><span class="name">Media Player</span> — C#, .NET 10, WinForms, LibVLC, SQLite <span class="link">| <a href="https://github.com/mkduncan/Media-Player">github.com/mkduncan/Media-Player</a></span></p>
+    <p>Windows video player and library browser with background folder scanning, FFmpeg-based metadata and thumbnails, SQLite caching, and playlist import and export. Warnings-as-errors build, 140 xUnit test methods, a CI gate on vulnerable dependencies, and a self-contained single-file release.</p>
+  </div>
+
+  <h2>ADDITIONAL RESEARCH</h2>
+  <p class="entry"><b>Agentic AI tooling</b> — Designed multi-provider agent orchestration with persistent task queues, checkpoints, and validation gates; specified a Tree-sitter-based polyglot AST workflow for context reduction and deterministic merging of agent changes.</p>
+  <p class="entry"><b>HGMX-1 matrix barcode</b> — Experimental high-density 2D symbology specification and C++ reference encoder/decoder work, exploring RGBA encoding, error correction, and geometric recovery.</p>
+  <p class="entry"><b>Computational geometry</b> — Investigated C++23 collision and penetration queries (GJK, EPA, SAT, signed distance fields).</p>
+
+  <h2>TECHNICAL SKILLS</h2>
+  <p class="entry"><b>Languages</b> — C, modern C++ (11–23; C++26 exploration), C#, Python, Java, Dart, TypeScript, JavaScript, SQL</p>
+  <p class="entry"><b>Systems &amp; device integration</b> — Win32, Windows/Linux, USB (WinUSB/libusb), RS-232, TCP/IP, UDP, Bluetooth, LPT, CPL, Boost.Asio, native application architecture</p>
+  <p class="entry"><b>Build &amp; tooling</b> — CMake, MSVC, Clang/LLVM, vcpkg, Git, SVN, GitHub Actions, static linkage, installer packaging, Ghidra, IDA</p>
+  <p class="entry"><b>Testing &amp; verification</b> — GoogleTest, xUnit, libFuzzer, ASan/UBSan, round-trip and regression testing, benchmarking</p>
+  <p class="entry"><b>Frameworks &amp; compute</b> — Flutter, React, .NET/WinForms, SDL, Dear ImGui, RmlUI, Vulkan, LibVLC, SQLite, ONNX Runtime, FreeType, Boost, Eigen, FFmpeg; SIMD, compression, DSP, and numerical computing</p>
+  <p class="entry"><b>AI engineering</b> — Claude Code, Cursor, Codex, Gemini; MCP, context engineering, specification-driven development, multi-agent orchestration, code review, and remediation; multimodal asset pipelines (OpenVINO, Playwright, JPEG XL)</p>
+  <p class="entry"><b>Infrastructure</b> — Oracle, AWS, Windows/Linux server administration, virtualization, disaster recovery</p>
+</section>
+
+</body>
+</html>
