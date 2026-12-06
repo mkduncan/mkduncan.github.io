@@ -347,21 +347,21 @@ p {
 
 .profile-metrics {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3,minmax(0,1fr));
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding: 16px 0;
 }
 
 .profile-metrics > div + div {
-  padding-left: 20px;
+  padding-left: 16px;
   border-left: 1px solid var(--border);
 }
 
 .profile-metrics strong {
   display: block;
   line-height: 1.15;
-  font-size: 36px;
+  font-size: 33px;
   letter-spacing: -.05em;
   font-weight: 700;
 }
@@ -648,34 +648,27 @@ p {
   margin-top: auto;
 }
 
+p.project-link {
+  color: var(--muted);
+  gap: 12px;
+}
+
+p.project-link span {
+  color: var(--subtle);
+  font-weight: 500;
+  font-size: 12px;
+}
+
 .source-note {
   font-size: 12px;
   margin-top: 15px;
   color: var(--subtle);
 }
 
-.product-callout {
-  margin-top: 28px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  gap: 22px;
-  align-items: center;
-}
-
-.product-callout h3, .method h3 {
+.method h3 {
   font-size: 23px;
   letter-spacing: -.035em;
   margin: 4px 0 8px;
-}
-
-.product-callout p:not(.eyebrow) {
-  font-size: 14px;
-  max-width: 720px;
-  margin-bottom: 12px;
 }
 
 .timeline {
@@ -997,12 +990,6 @@ p {
   #filter-count {
     font-size: 10px;
   }
-  .product-callout {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-    padding: 18px;
-  }
   .timeline-row {
     grid-template-columns: 1fr;
     gap: 9px;
@@ -1100,7 +1087,7 @@ p {
     padding: 20px 0;
     border-color: #bbb;
   }
-  .project, .product-callout, .skills-grid article, .method {
+  .project, .skills-grid article, .method {
     background: #fff;
     border-color: #bbb;
     break-inside: avoid;

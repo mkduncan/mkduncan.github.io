@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Michael Kirkland Duncan | Systems Software Engineer</title>
-  <meta name="description" content="Michael Kirkland Duncan is a software engineer working on native systems, device integration, compression and agentic AI. Open-source projects, professional experience and résumé.">
+  <meta name="description" content="Michael Kirkland Duncan is a software engineer working on native systems, device integration, compression, mobile apps and agentic AI. Open-source projects, mobile apps, professional experience and résumé.">
   <meta property="og:title" content="Michael Kirkland Duncan | Systems Software Engineer">
-  <meta property="og:description" content="Native systems software, device integration, compression and specification-driven AI engineering. Open-source projects and résumé.">
+  <meta property="og:description" content="Native systems software, device integration, compression, Flutter mobile apps and specification-driven AI engineering. Open-source projects, apps and résumé.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mkduncan.github.io/">
   <meta property="og:image" content="https://mkduncan.github.io/assets/social-card.png">
@@ -25,8 +25,8 @@
       document.documentElement.dataset.theme = t;
     } catch (e) { /* keep the default theme */ }
   </script>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261206">
+  <script src="app.js?v=20261206" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,7 +38,7 @@
       "url": "https://mkduncan.github.io/",
       "sameAs": ["https://github.com/mkduncan"],
       "alumniOf": "Cornell University",
-      "knowsAbout": ["C++", "Systems software", "Device integration", "Data compression", "Audio codecs", "Vulkan", "Software testing", "Agentic AI"]
+      "knowsAbout": ["C++", "Systems software", "Device integration", "Data compression", "Audio codecs", "Vulkan", "Flutter", "Mobile applications", "Software testing", "Agentic AI"]
     }
   }
   </script>
@@ -54,6 +54,7 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#work">Projects</a>
+      <a href="#apps">Apps</a>
       <a href="#experience">Experience</a>
       <a href="#expertise">Expertise</a>
       <a href="#contact">Contact</a>
@@ -74,7 +75,7 @@
     <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEERING / PENNSYLVANIA, USA</p>
     <h1 id="hero-title">Michael Kirkland<br><span>Duncan.</span></h1>
     <p class="hero-role">Systems software. Device integration.<br class="desktop-break"> AI-assisted engineering.</p>
-    <p class="intro">I build and maintain production software for retail and industrial hardware, modernize legacy systems, and publish open-source work in compression, audio coding and real-time graphics. I work in native code and direct AI coding agents against written specifications, tests and measured benchmarks.</p>
+    <p class="intro">I build and maintain production software for retail and industrial hardware, modernize legacy systems, publish open-source work in compression, audio coding and real-time graphics, and build cross-platform mobile apps. I work in native code and direct AI coding agents against written specifications, tests and measured benchmarks.</p>
     <div class="hero-actions">
       <a class="button primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
       <a class="button secondary" href="assets/resume.pdf" download="Michael-Kirkland-Duncan-Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
@@ -101,6 +102,7 @@
     <div class="profile-metrics">
       <div><strong>9+<span> yrs</span></strong><small>Professional engineering</small></div>
       <div><strong>04</strong><small>Open-source projects</small></div>
+      <div><strong>02</strong><small>Mobile apps</small></div>
     </div>
     <div class="panel-bottom"><span>Native systems</span><span>Device integration</span><span>Agentic AI</span></div>
   </aside>
@@ -141,7 +143,7 @@
         <ul class="tags" aria-label="Technologies"><li>C++23</li><li>CMake</li><li>SDL3</li><li>Dear ImGui</li><li>libFuzzer</li><li>Zstandard / LZMA2</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>Ten bit-exact stream rebuilders (deflate, zstd, xz, bzip2, brotli and others) recover the raw data inside already-compressed files, and content-defined chunking with BLAKE3 addressing handles deduplication. Verification includes six libFuzzer targets, ASan and UBSan builds, 90% line coverage of first-party code, and CI on Windows (MSVC, clang-cl) and Ubuntu (GCC 14).</p>
+          <p>Ten bit-exact stream rebuilders (deflate, zstd, xz, bzip2, brotli and others) recover the raw data inside already-compressed files, and content-defined chunking with BLAKE3 addressing handles deduplication. Verification includes 91 reference archives that must keep extracting bit-exactly, six libFuzzer targets, ASan and UBSan builds, 94% function coverage of first-party code, and CI on Windows (MSVC, clang-cl) and Ubuntu (GCC 14).</p>
           <p>In the project's own benchmarks the maximum profile produced the smallest archive on all six corpora, 0.5% to 16.2% below the best external tool on each. On the public Silesia corpus it was 7.7% smaller than 7-Zip −mx=9. The runs were measured on one laptop and favor ratio over speed: 7-Zip creates archives about 3 to 13 times faster on three of the corpora and extracts Silesia about four times faster.</p>
           <p>Version 0.2.0 ships Windows and Linux binaries with SHA-256 checksums and SPDX bills of materials. Windows x64 is the primary platform.</p>
           <a href="https://github.com/mkduncan/Packer#highlights--benchmark-results">Benchmark results ↗</a>
@@ -186,7 +188,7 @@
       <div class="project-body">
         <div class="project-kicker"><span>PROCEDURAL GAME ENGINE</span><span>C++23 · MIT</span></div>
         <h3><a href="https://github.com/mkduncan/Procedural-Dungeons">Procedural Dungeons <span aria-hidden="true">↗</span></a></h3>
-        <p>A first-person underground exploration game and engine. It generates dungeons, mines and caves from a 128-bit seed, streams them in chunks on a 1 mm integer coordinate grid, and draws them with its own Vulkan renderer. Meshes, textures and audio are all synthesized at run time, with no pre-made assets.</p>
+        <p>A first-person underground exploration game and engine. It generates dungeons, mines and caves from a 128-bit seed, streams them in chunks on a 1 mm integer coordinate grid, simulates them in parallel, and draws them with its own Vulkan renderer. Meshes, textures and audio are all synthesized at run time, with no pre-made assets.</p>
         <div class="project-stats">
           <div><strong>0</strong><small>Third-party libraries beyond OS system libraries and Vulkan</small></div>
           <div><strong>3</strong><small>Compilers producing bit-identical world-state hashes in CI</small></div>
@@ -194,12 +196,13 @@
         <ul class="tags" aria-label="Technologies"><li>C++23</li><li>Vulkan</li><li>GLSL / SPIR-V</li><li>Surface Nets</li><li>Fixed-point simulation</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. The simulation runs in Q16.16 fixed point with a counter-based random number generator. CI computes world-state hashes for five fixed seeds with MSVC, GCC 14 and Clang 18 and requires all three to match bit for bit.</p>
-          <p>Seventeen engine libraries sit in eight dependency layers that CMake enforces at configure time. The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The renderer uses Vulkan 1.3 dynamic rendering where the device supports it.</p>
-          <p>Windows x64 is the primary platform. A Linux desktop build (XCB window, ALSA audio) is compiled in CI with GCC 14 and Clang 18; CI starts the game and editor under a virtual display and runs offscreen render tests on Mesa's software Vulkan driver. The headless test gates also run under ASan and UBSan, and CI records a scripted session, replays it and checks the final world hash.</p>
-          <p>A status document maps each of the specification's 20 parts to the source files and tests behind it.</p>
+          <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. The simulation runs in Q16.16 fixed point with a counter-based random number generator, on one thread or many with identical results. For five fixed seeds, CI hashes world generation, the simulation on one and four threads, and the terrain meshes with MSVC, GCC 14 and Clang 18, and requires all three compilers to match bit for bit.</p>
+          <p>Seventeen engine libraries sit in eight dependency layers that CMake enforces at configure time. The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The renderer uses Vulkan 1.3 dynamic rendering and synchronization2 where the device supports them.</p>
+          <p>Windows x64 is the primary platform. The Linux build (native Wayland and XCB windows, ALSA audio) is compiled in CI with GCC 14 and Clang 18; CI launches the game and editor under headless Weston and Xvfb and runs offscreen render tests on Mesa's software Vulkan driver with validation layers. The headless test gates also run under ASan and UBSan, and CI records a scripted session, replays it and checks the final world hash.</p>
+          <p>A status document maps each of the specification's 20 parts to the source files and tests behind it. Version 2.1.0 ships a Windows build with SHA-256 checksums.</p>
           <a href="https://github.com/mkduncan/Procedural-Dungeons#visual-gallery">Screenshots ↗</a>
           <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/docs/STATUS.md">Implementation status ↗</a>
+          <a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.1.0">Release 2.1.0 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Procedural-Dungeons">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
@@ -214,17 +217,17 @@
         <h3><a href="https://github.com/mkduncan/Media-Player">Media Player <span aria-hidden="true">↗</span></a></h3>
         <p>A keyboard-friendly Windows video player and library browser built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist with M3U, XSPF and JSON import and export.</p>
         <div class="project-stats">
-          <div><strong>225</strong><small>xUnit test cases passing in CI</small></div>
+          <div><strong>230+</strong><small>xUnit test cases passing in CI</small></div>
           <div><strong>.NET 10</strong><small>Self-contained single-file release</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C#</li><li>.NET 10</li><li>WinForms</li><li>LibVLC</li><li>SQLite</li><li>ONNX Runtime</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>The build treats warnings as errors with the latest analyzers, and CI fails on any dependency with a known vulnerability. Tagged releases are built behind the same gates and ship with a SHA-256 checksum and third-party license notices.</p>
-          <p>A second launch hands its files to the running instance over a current-user named pipe, background work runs through a cancellable serialized queue, and a corrupt cache database is quarantined and rebuilt automatically.</p>
+          <p>The build treats warnings as errors with the latest analyzers and checked arithmetic, and CI fails on any dependency with a known vulnerability. Tagged releases are built behind the same gates, take their notes from the changelog, and ship with a SHA-256 checksum and third-party license notices.</p>
+          <p>A second launch hands its files to the running instance over a current-user named pipe, background work runs through a cancellable serialized queue, and a corrupt cache database is quarantined and rebuilt automatically. Tests run against an isolated profile, cover accessible names for screen readers, and include a 25,000-item library.</p>
           <p>An optional on-device face detection and tracking overlay uses ONNX Runtime with SHA-256-verified model downloads. It is off by default, and its models are downloaded separately under their own licenses.</p>
           <a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions ↗</a>
-          <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.0.0">Release 1.0.0 ↗</a>
+          <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.1.0">Release 1.1.0 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Media-Player">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
@@ -233,22 +236,75 @@
   </div>
 
   <p class="source-note">Figures come from the linked repositories' documentation and source as of December 2026. Benchmarks are project-reported and workload-specific. The Packer, Procedural Dungeons and Media Player images are screenshots from their repositories; the TAKX graphic is a conceptual diagram.</p>
+</section>
 
-  <div class="product-callout">
+<section class="section wrap" id="apps" aria-labelledby="apps-title">
+  <div class="section-heading">
     <div>
-      <p class="eyebrow">ADDITIONAL PRODUCT WORK</p>
-      <h3>Luminara Adventures</h3>
-      <p>A cross-platform educational and sensory-support app with 77 mini-games across eight themed worlds, adaptive progression, accessible interaction design and caregiver controls.</p>
-      <ul class="tags"><li>Flutter</li><li>Dart</li><li>WebAssembly</li><li>iOS / Android</li></ul>
+      <p class="eyebrow section-number">02 / MOBILE APPS</p>
+      <h2 id="apps-title">Products for everyday users.</h2>
+      <p>Two Flutter apps I engineer end to end: the mobile client, the backend, the release pipeline and the tests that gate it.</p>
     </div>
-    <a class="button secondary" href="https://luminaraadventures.com">Product website <span aria-hidden="true">↗</span></a>
   </div>
+
+  <div class="project-grid">
+
+    <article class="project" id="luminara">
+      <div class="project-art shot">
+        <img src="assets/luminara.webp" width="1120" height="630" loading="lazy" alt="Luminara Adventures artwork: Luma, a round glowing companion character, floating above a mossy rock in a lantern-lit forest at night.">
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><span>CHILDREN'S PLAY &amp; LEARNING</span><span>iOS · iPadOS · Android</span></div>
+        <h3><a href="https://luminaraadventures.com">Luminara Adventures <span aria-hidden="true">↗</span></a></h3>
+        <p>A calm, no-fail play-and-learning app for children ages 3 to 12, created with an occupational therapist and designed with sensory, physical and learning differences in mind. Children explore eight themed worlds of mini-games with a glowing companion, while a protected grown-up area manages the household's accounts, devices and play settings.</p>
+        <div class="project-stats">
+          <div><strong>77</strong><small>Mini-games across eight themed worlds</small></div>
+          <div><strong>0</strong><small>Ads, ad SDKs or advertising IDs</small></div>
+        </div>
+        <ul class="tags" aria-label="Technologies"><li>Flutter</li><li>Dart</li><li>drift / SQLite</li><li>NestJS</li><li>PostgreSQL</li><li>Redis</li><li>RevenueCat</li></ul>
+        <details>
+          <summary>Engineering details</summary>
+          <p>The Flutter client is offline-first, keeping its data in local SQLite through drift, and syncs with a NestJS backend on PostgreSQL and Redis over REST and Socket.IO. The backend runs household accounts with multi-factor and social sign-in, store subscriptions through RevenueCat, and data export and deletion on request.</p>
+          <p>Accessibility settings include reduced motion, high contrast, color-vision palettes, captions, 200% text, switch and keyboard access and screen-reader labels, with large touch targets for small hands. Difficulty rises gradually after repeated success, never in the middle of a game, and every game has golden-image tests in its default, high-contrast and reduced-motion forms.</p>
+          <p>Privacy is part of the design: no ads or advertising identifiers, grown-up consent before any child profile is created, a grown-up gate in front of purchases and external links, and telemetry that is off by default and pseudonymous.</p>
+        </details>
+        <a class="project-link" href="https://luminaraadventures.com">Product website <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="project" id="cardboard">
+      <div class="project-art shot">
+        <img src="assets/cardboard.webp" width="1120" height="630" loading="lazy" alt="CardBoard artwork: the gold CardBoard wordmark and app icon on green felt in a wooden frame, surrounded by a fan of playing cards, a chess knight, a poker chip and two dice.">
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><span>SOCIAL GAMES CLUB</span><span>Android · iOS · Web</span></div>
+        <h3>CardBoard</h3>
+        <p>A games club with 64 classic board, card, tile, dice and play-money casino games in one app. Play against four levels of AI, pass-and-play on one device, nearby over Bluetooth LE with no internet connection, or online with ranked ladders, tournaments, friends and clans.</p>
+        <div class="project-stats">
+          <div><strong>64</strong><small>Games: 32 board, 26 card and 6 casino tables</small></div>
+          <div><strong>9,600+</strong><small>Automated tests in the release gate</small></div>
+        </div>
+        <ul class="tags" aria-label="Technologies"><li>Flutter</li><li>Dart</li><li>WebAssembly</li><li>WebSockets</li><li>PostgreSQL</li><li>Redis</li><li>Bluetooth LE</li><li>Game AI</li></ul>
+        <details>
+          <summary>Engineering details</summary>
+          <p>A pure-Dart rules engine runs all 64 games on a deterministic random number generator. Shared test vectors are checked on the Dart VM, dart2js and dart2wasm, so the phone, the browser and the server agree on every move. The AI uses alpha-beta search for board games, sampling of hidden hands for trick-taking and rummy games, and per-family heuristics with distinct table personalities.</p>
+          <p>A Dart game server speaks a typed WebSocket protocol shared with the app and a staff moderation console through one package. It stores data in PostgreSQL, keeps presence in Redis, and scales out with edge nodes that forward moves to a single writer. Nearby play uses a custom Bluetooth LE message-chunking codec.</p>
+          <p>The app is localized into English, Spanish and right-to-left Arabic. Automated checks cover screen-reader labels, 44-point touch targets, contrast and 200% text, plus captures of every table at four screen sizes in each language. The web build compiles to WebAssembly with deferred loading and stays under a 3.5 MiB compressed budget.</p>
+          <p>Casino tables use play-money chips only, with no real-money gambling, and purchases are cosmetic: they never affect the cards, dice, AI, matchmaking or ratings.</p>
+        </details>
+        <p class="project-link">Private source <span>Architecture walkthrough on request</span></p>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="source-note">App figures come from each product's own test runs and documentation as of December 2026. Their source code is private. The images are the apps' own artwork.</p>
 </section>
 
 <section class="section wrap" id="experience" aria-labelledby="experience-title">
   <div class="section-heading">
     <div>
-      <p class="eyebrow section-number">02 / CAREER</p>
+      <p class="eyebrow section-number">03 / CAREER</p>
       <h2 id="experience-title">Professional experience.</h2>
       <p>Production engineering, hardware integration and technical problem-solving.</p>
     </div>
@@ -273,8 +329,11 @@
       <div class="timeline-date"><span>2026 — PRESENT</span><small>Independent product development</small></div>
       <div class="timeline-content">
         <h3>Independent Product Engineering</h3>
-        <p class="company"><a href="https://luminaraadventures.com">Luminara Adventures ↗</a></p>
-        <p>Flutter and Dart development for iOS, Android and the web, with accessible interaction design, adaptive game progression, caregiver controls and privacy-oriented household features.</p>
+        <p class="company"><a href="#luminara">Luminara Adventures</a> · <a href="#cardboard">CardBoard</a></p>
+        <ul>
+          <li>Build Luminara Adventures, a children's play-and-learning app for iOS, iPadOS and Android created with an occupational therapist: an offline-first Flutter client, a NestJS, PostgreSQL and Redis backend for household accounts, sync and subscriptions, and privacy and accessibility designed in from the start.</li>
+          <li>Build CardBoard, a games club with 64 board, card and play-money casino games for Android, iOS and the web: a deterministic Dart rules engine and game AI, a WebSocket game server on PostgreSQL and Redis, Bluetooth LE nearby play, and a release gate of 9,600+ automated tests.</li>
+        </ul>
       </div>
     </article>
     <article class="timeline-row">
@@ -299,9 +358,9 @@
 <section class="section wrap" id="expertise" aria-labelledby="expertise-title">
   <div class="section-heading">
     <div>
-      <p class="eyebrow section-number">03 / TECHNICAL TOOLKIT</p>
+      <p class="eyebrow section-number">04 / TECHNICAL TOOLKIT</p>
       <h2 id="expertise-title">Areas of expertise.</h2>
-      <p>Technologies and methods across professional work and open-source projects.</p>
+      <p>Technologies and methods across professional work, open-source projects and apps.</p>
     </div>
   </div>
   <div class="skills-grid">
@@ -331,9 +390,9 @@
     </article>
     <article>
       <span class="skill-index">05</span>
-      <h3>Cross-platform applications</h3>
-      <p>Native GUI applications and mobile and web apps, with attention to usability, accessibility and maintainability.</p>
-      <ul class="tags"><li>Flutter</li><li>React</li><li>TypeScript</li><li>SDL3</li><li>Dear ImGui</li></ul>
+      <h3>Mobile &amp; cross-platform apps</h3>
+      <p>Flutter apps for iOS, Android and the web with their backends, native desktop GUIs, offline-first storage, real-time sync, localization and accessibility.</p>
+      <ul class="tags"><li>Flutter / Dart</li><li>NestJS</li><li>PostgreSQL</li><li>Redis</li><li>WinForms</li><li>Dear ImGui</li></ul>
     </article>
     <article>
       <span class="skill-index">06</span>
@@ -356,7 +415,7 @@
 
 <section class="section contact wrap" id="contact" aria-labelledby="contact-title">
   <div>
-    <p class="eyebrow section-number">04 / CONTACT</p>
+    <p class="eyebrow section-number">05 / CONTACT</p>
     <h2 id="contact-title">Let's discuss engineering.</h2>
     <p>Professional inquiries, technical collaboration and software engineering opportunities.</p>
   </div>

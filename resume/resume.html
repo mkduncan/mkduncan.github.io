@@ -9,7 +9,7 @@
     /* Source for assets/resume.pdf. See README.md for the command that rebuilds the PDF. */
     @page {
       size: Letter;
-      margin: 0.6in 0.72in 0.68in;
+      margin: 0.5in 0.7in 0.6in;
       @bottom-right {
         content: "Michael Kirkland Duncan  |  " counter(page);
         font: 8pt Carlito, Calibri, sans-serif;
@@ -27,7 +27,7 @@
       padding: 0.6in 0.72in;
       background: #fff;
       color: #20252b;
-      font: 10.4pt/1.32 Carlito, Calibri, "Segoe UI", sans-serif;
+      font: 10.2pt/1.3 Carlito, Calibri, "Segoe UI", sans-serif;
     }
 
     @media print {
@@ -68,7 +68,7 @@
     ul { margin: 2.5pt 0 0; padding-left: 13pt; }
     li { margin-top: 2.5pt; padding-left: 1pt; }
 
-    .page-two { break-before: page; font-size: 10pt; line-height: 1.3; }
+    .page-two { break-before: page; font-size: 9.8pt; line-height: 1.28; }
     .page-two h2 { margin-top: 10pt; margin-bottom: 5pt; }
     .running-name { margin: 0; color: #334c60; font-size: 12pt; font-weight: 700; }
     .running-sub { color: #334c60; font-size: 10pt; }
@@ -85,13 +85,13 @@
 
 <header>
   <h1>MICHAEL KIRKLAND DUNCAN</h1>
-  <p class="title">Software Engineer | C/C++ Systems • Device Integration • Agentic AI</p>
+  <p class="title">Software Engineer | C/C++ Systems • Device Integration • Mobile Apps • Agentic AI</p>
   <p class="contact">Pennsylvania, USA<span>|</span><a href="mailto:mkd65536@gmail.com">mkd65536@gmail.com</a><span>|</span><a href="https://mkduncan.github.io/">mkduncan.github.io</a><span>|</span><a href="https://github.com/mkduncan">github.com/mkduncan</a></p>
 </header>
 
 <section>
   <h2>PROFESSIONAL SUMMARY</h2>
-  <p>Software engineer with 9+ years of experience developing and maintaining production software, integrating retail and industrial hardware, and automating engineering validation. Works primarily in modern C/C++ on device communication, legacy modernization, and performance-critical code. Publishes open-source systems software built through specification-driven AI-agent workflows and verified with automated tests, fuzzing, and measured benchmarks.</p>
+  <p>Software engineer with 9+ years of experience developing and maintaining production software, integrating retail and industrial hardware, and automating engineering validation. Works primarily in modern C/C++ on device communication, legacy modernization, and performance-critical code, and builds cross-platform Flutter apps with their backends. Publishes open-source systems software built through specification-driven AI-agent workflows and verified with automated tests, fuzzing, and measured benchmarks.</p>
 </section>
 
 <section>
@@ -109,11 +109,11 @@
     <li>Support engineering infrastructure through Oracle and server administration, SVN, AWS and virtual-machine migrations, backup and recovery, and cross-functional coordination with engineering and QA.</li>
   </ul>
 
-  <p class="role">Luminara Adventures | Independent Product Engineering</p>
-  <p class="meta">2026 – Present<span>|</span><a href="https://luminaraadventures.com">luminaraadventures.com</a></p>
+  <p class="role">Independent Product Engineering | Mobile Apps (Flutter/Dart)</p>
+  <p class="meta">2026 – Present<span>|</span>Luminara Adventures and CardBoard</p>
   <ul>
-    <li>Develop a Flutter/Dart educational and sensory-support application targeting iOS, iPadOS, Android, and WebAssembly, with 77 mini-games across eight themed worlds, adaptive progression, and accessible interaction design.</li>
-    <li>Engineer caregiver controls, household synchronization, and privacy-oriented data handling; automate multimodal asset production and processing for 1,000+ graphical assets and ~600 audio assets using generative AI, Playwright, OpenVINO, and JPEG XL.</li>
+    <li><b>Luminara Adventures</b> (<a href="https://luminaraadventures.com">luminaraadventures.com</a>) — Calm, no-fail play-and-learning app for children ages 3–12 on iOS, iPadOS, and Android, created with an occupational therapist: 77 mini-games across eight worlds, an offline-first Flutter client, a NestJS/PostgreSQL/Redis backend for household accounts, sync, and subscriptions, broad accessibility settings, and privacy by design (no ads or ad IDs).</li>
+    <li><b>CardBoard</b> — Games club with 64 board, card, and play-money casino games for Android, iOS, and the web: a deterministic Dart rules engine checked on three compilers, game AI, a WebSocket server on PostgreSQL and Redis, Bluetooth LE nearby play, Arabic right-to-left localization, and a 9,600+ test release gate.</li>
   </ul>
 
   <p class="role">Outlier AI | AI Code Evaluation Contributor (Contract)</p>
@@ -138,7 +138,7 @@
 
   <div class="project">
     <p><span class="name">Packer</span> — C++23, CMake, SDL3, Dear ImGui <span class="link">| <a href="https://github.com/mkduncan/Packer">github.com/mkduncan/Packer</a></span></p>
-    <p>Content-aware lossless archiver (CLI and desktop GUI). Unpacks containers and existing compression layers through ten bit-exact stream rebuilders, deduplicates with content-defined chunking, and selects a filter and codec pipeline per block. Smallest archive on all six project benchmark corpora, including the public Silesia corpus (7.7% below 7-Zip -mx=9). 650+ automated tests, 90% line coverage, six libFuzzer targets, ASan/UBSan builds, Windows/Linux CI, and v0.2.0 binaries.</p>
+    <p>Content-aware lossless archiver (CLI and desktop GUI). Unpacks containers and existing compression layers through ten bit-exact stream rebuilders, deduplicates with content-defined chunking, and selects a filter and codec pipeline per block. Smallest archive on all six project benchmark corpora, including the public Silesia corpus (7.7% below 7-Zip -mx=9). 650+ automated tests, 91 bit-exact reference archives, six libFuzzer targets, ASan/UBSan builds, Windows/Linux CI, and v0.2.0 binaries with SBOMs.</p>
   </div>
 
   <div class="project">
@@ -148,12 +148,12 @@
 
   <div class="project">
     <p><span class="name">Procedural Dungeons</span> — C++23, Vulkan, GLSL <span class="link">| <a href="https://github.com/mkduncan/Procedural-Dungeons">github.com/mkduncan/Procedural-Dungeons</a></span></p>
-    <p>First-person underground exploration game and engine for Windows and Linux with no third-party libraries beyond OS system libraries and Vulkan, and no pre-made assets: terrain, textures, and audio are generated from a 128-bit seed. Seventeen libraries in an enforced eight-layer architecture, Surface Nets meshing over signed-distance fields, a checksummed save format, and a fixed-point simulation with world-state hashes bit-identical across MSVC, GCC, and Clang in CI.</p>
+    <p>First-person underground exploration game and engine for Windows and Linux with no third-party libraries beyond OS system libraries and Vulkan, and no pre-made assets: terrain, textures, and audio are generated from a 128-bit seed. Seventeen libraries in an enforced eight-layer architecture, Surface Nets meshing over signed-distance fields, a checksummed save format, native Wayland and XCB support on Linux, and a parallel fixed-point simulation whose world, simulation, and mesh hashes are bit-identical across MSVC, GCC, and Clang and across thread counts in CI; v2.1.0.</p>
   </div>
 
   <div class="project">
     <p><span class="name">Media Player</span> — C#, .NET 10, WinForms, LibVLC, SQLite <span class="link">| <a href="https://github.com/mkduncan/Media-Player">github.com/mkduncan/Media-Player</a></span></p>
-    <p>Windows video player and library browser with background folder scanning, FFmpeg-based metadata and thumbnails, SQLite caching, and playlist import and export. Warnings-as-errors build, 225 xUnit test cases, a CI gate on vulnerable dependencies, and an automated self-contained v1.0.0 release.</p>
+    <p>Windows video player and library browser with background folder scanning, FFmpeg-based metadata and thumbnails, SQLite caching, and playlist import and export. Warnings-as-errors build, 230+ xUnit test cases including screen-reader accessibility checks, a CI gate on vulnerable dependencies, and an automated self-contained v1.1.0 release with checksums and changelog-generated notes.</p>
   </div>
 
   <h2>ADDITIONAL RESEARCH</h2>
@@ -164,11 +164,11 @@
   <h2>TECHNICAL SKILLS</h2>
   <p class="entry"><b>Languages</b> — C, modern C++ (11–23; C++26 exploration), C#, Python, Java, Dart, TypeScript, JavaScript, SQL</p>
   <p class="entry"><b>Systems &amp; device integration</b> — Win32, Windows/Linux, USB (WinUSB/libusb), RS-232, TCP/IP, UDP, Bluetooth, LPT, CPL, Boost.Asio, native application architecture</p>
-  <p class="entry"><b>Build &amp; tooling</b> — CMake, MSVC, Clang/LLVM, vcpkg, Git, SVN, GitHub Actions, static linkage, installer packaging, Ghidra, IDA</p>
+  <p class="entry"><b>Build &amp; infrastructure</b> — CMake, MSVC, Clang/LLVM, vcpkg, Git, SVN, GitHub Actions, Codemagic, Docker, installer packaging, Ghidra, IDA; Oracle, AWS, Windows/Linux server administration, virtualization, disaster recovery</p>
   <p class="entry"><b>Testing &amp; verification</b> — GoogleTest, xUnit, libFuzzer, ASan/UBSan, round-trip and regression testing, benchmarking</p>
-  <p class="entry"><b>Frameworks &amp; compute</b> — Flutter, React, .NET/WinForms, SDL, Dear ImGui, RmlUI, Vulkan, LibVLC, SQLite, ONNX Runtime, FreeType, Boost, Eigen, FFmpeg; SIMD, compression, DSP, and numerical computing</p>
-  <p class="entry"><b>AI engineering</b> — Claude Code, Cursor, Codex, Gemini; MCP, context engineering, specification-driven development, multi-agent orchestration, code review, and remediation; multimodal asset pipelines (OpenVINO, Playwright, JPEG XL)</p>
-  <p class="entry"><b>Infrastructure</b> — Oracle, AWS, Windows/Linux server administration, virtualization, disaster recovery</p>
+  <p class="entry"><b>Mobile &amp; backend</b> — Flutter (iOS, Android, web/WebAssembly), Riverpod, drift/SQLite, NestJS, PostgreSQL, Redis, WebSockets/Socket.IO, Bluetooth LE, RevenueCat, localization and RTL, accessibility testing</p>
+  <p class="entry"><b>Frameworks &amp; compute</b> — React, .NET/WinForms, SDL, Dear ImGui, RmlUI, Vulkan, LibVLC, SQLite, ONNX Runtime, FreeType, Boost, Eigen, FFmpeg; SIMD, compression, DSP, and numerical computing</p>
+  <p class="entry"><b>AI engineering</b> — Claude Code, Cursor, Codex, Gemini; MCP, context engineering, specification-driven development, multi-agent orchestration, code review, and remediation; AI-assisted asset pipelines</p>
 </section>
 
 </body>
