@@ -14,6 +14,7 @@ It is a static site: plain HTML, CSS and a small script, with no framework, buil
 | `assets/` | Favicon, social preview image, project screenshots, app artwork and `resume.pdf`. |
 | `resume/resume.html` | Source for the résumé PDF. |
 | `resume/build.py` | Rebuilds `assets/resume.pdf` from the HTML source. |
+| `tools/takx-art.py` | Regenerates `assets/takx.webp`, the spectrogram on the TAKX card (needs NumPy and Pillow). |
 
 ## Preview
 

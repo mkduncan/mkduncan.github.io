@@ -474,14 +474,6 @@ p {
   background-size: 22px 22px;
 }
 
-.project-art svg {
-  width: 100%;
-  height: 128px;
-  margin: 17px 0 3px;
-  padding: 0 17px;
-  max-width: 490px;
-}
-
 .project-art.shot {
   height: auto;
   aspect-ratio: 16 / 9;
@@ -493,47 +485,6 @@ p {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.audio-art {
-  color: #b0a4e8;
-}
-
-.dungeon-art {
-  color: #e2bb7d;
-}
-
-.player-art {
-  color: #8cbce7;
-}
-
-:root[data-theme=light] .audio-art {
-  color: #6a519f;
-}
-
-:root[data-theme=light] .dungeon-art {
-  color: #96671c;
-}
-
-:root[data-theme=light] .player-art {
-  color: #275b93;
-}
-
-.art-code, .art-caption {
-  position: absolute;
-  font: 9px var(--mono);
-  letter-spacing: .07em;
-  color: var(--subtle);
-  left: 16px;
-  z-index: 1;
-}
-
-.art-code {
-  top: 12px;
-}
-
-.art-caption {
-  bottom: 10px;
 }
 
 .project-body {
@@ -968,9 +919,6 @@ p.project-link span {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .project-art {
-    height: 158px;
-  }
   .project-body {
     padding: 18px;
   }
@@ -1036,9 +984,6 @@ p.project-link span {
   .timeline-date small {
     display: block;
     margin: 4px 0 0;
-  }
-  .art-caption {
-    font-size: 8px;
   }
   .filter-bar {
     gap: 4px;

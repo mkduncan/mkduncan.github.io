@@ -25,8 +25,8 @@
       document.documentElement.dataset.theme = t;
     } catch (e) { /* keep the default theme */ }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261206">
-  <script src="app.js?v=20261206" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261207">
+  <script src="app.js?v=20261207" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -155,10 +155,8 @@
     </article>
 
     <article class="project" data-category="systems media" id="takx">
-      <div class="project-art audio-art" aria-hidden="true">
-        <span class="art-code">02 / DIGITAL SIGNAL PROCESSING</span>
-        <svg viewBox="0 0 480 140" fill="none"><g stroke="currentColor" stroke-opacity=".19"><path d="M20 35H460M20 70H460M20 105H460"/><path d="M80 20V120M160 20V120M240 20V120M320 20V120M400 20V120"/></g><path d="M20 70 32 68 44 78 56 44 68 92 80 29 92 110 104 51 116 82 128 35 140 95 152 62 164 76 176 56 188 80 200 67 212 71 224 57 236 89 248 27 260 117 272 46 284 94 296 40 308 101 320 53 332 81 344 64 356 72 368 58 380 87 392 53 404 82 416 64 428 72 440 68 460 70" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 70h440" stroke="currentColor" stroke-dasharray="2 6" stroke-opacity=".5"/></svg>
-        <span class="art-caption">PREDICTION / ENTROPY CODING / BIT-EXACT PCM</span>
+      <div class="project-art shot">
+        <img src="assets/takx.webp" width="1120" height="630" loading="lazy" alt="Two spectrograms on one colour scale. The upper one, of a synthesized piece of music, shows bright harmonic lines, drum hits and two crossing frequency sweeps. The lower one, of the same audio after linear prediction, is dim and nearly flat: the residual a lossless codec has left to encode.">
       </div>
       <div class="project-body">
         <div class="project-kicker"><span>AUDIO CODEC RESEARCH</span><span>C++20 · MIT / LGPL</span></div>
@@ -172,10 +170,11 @@
         <details>
           <summary>Benchmark context</summary>
           <p>Results are reported by the repository for eight 15-second commercial music excerpts (22.84 MB of PCM) at the −p4m preset, with FLAC −8 encoded through FFmpeg. They are specific to that corpus and are not a general codec ranking. The repository includes the benchmark script and a second table on synthetic files that anyone can regenerate.</p>
-          <p>The TAK-compatible layer extends FFmpeg's decoder and takdecomp (LGPL-2.1). CI checks it against the official TAK 2.3.3 binary with 810 encoder and 270 decoder cross-checks. It is an independent project, not affiliated with TAK's author.</p>
-          <p>CI builds and tests seven platform and compiler targets: Linux on x64, ARM64 and 32-bit x86, macOS on ARM64, and Windows on x64 and x86 with MSVC, plus an ASan and UBSan fuzzing job. Version 2.1.0 ships prebuilt binaries for Linux, macOS and Windows. No third-party libraries are linked; FFmpeg is an optional runtime helper for extra formats.</p>
+          <p>The TAK-X codec and audio I/O libraries are standalone and MIT-licensed, with a CMake package. The TAK-compatible layer extends takdecomp and FFmpeg's TAK decoder and stays under the LGPL. CI checks it against the official TAK 2.3.3 binary with 810 encoder and 270 decoder cross-checks. It is an independent project, not affiliated with TAK's author.</p>
+          <p>CI builds and tests seven platform and compiler targets: Linux on x64 with GCC and Clang, Linux on ARM64 and 32-bit x86, macOS on ARM64, and Windows on x64 and x86 with MSVC, plus an ASan and UBSan fuzzing job. Version 2.1.1 ships prebuilt binaries for Linux, macOS and Windows, and adds a written specification of the TAK-X format with conformance test vectors. No third-party libraries are linked; FFmpeg is an optional runtime helper for extra formats.</p>
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec#benchmarks">Benchmark tables ↗</a>
-          <a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.1.0">Release 2.1.0 ↗</a>
+          <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/main/docs/TAKX_FORMAT.md">Format specification ↗</a>
+          <a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.1.1">Release 2.1.1 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/TAKX-Audio-Codec">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
@@ -196,13 +195,13 @@
         <ul class="tags" aria-label="Technologies"><li>C++23</li><li>Vulkan</li><li>GLSL / SPIR-V</li><li>Surface Nets</li><li>Fixed-point simulation</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. The simulation runs in Q16.16 fixed point with a counter-based random number generator, on one thread or many with identical results. For five fixed seeds, CI hashes world generation, the simulation on one and four threads, and the terrain meshes with MSVC, GCC 14 and Clang 18, and requires all three compilers to match bit for bit.</p>
+          <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. The simulation runs in Q16.16 fixed point with a counter-based random number generator, on one thread or many with identical results. For five fixed seeds, CI hashes world generation, light and heavy simulation runs on one and four threads, the terrain meshes and the offline audio mix with MSVC, GCC 14 and Clang 18, and requires all three compilers to match bit for bit.</p>
           <p>Seventeen engine libraries sit in eight dependency layers that CMake enforces at configure time. The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The renderer uses Vulkan 1.3 dynamic rendering and synchronization2 where the device supports them.</p>
-          <p>Windows x64 is the primary platform. The Linux build (native Wayland and XCB windows, ALSA audio) is compiled in CI with GCC 14 and Clang 18; CI launches the game and editor under headless Weston and Xvfb and runs offscreen render tests on Mesa's software Vulkan driver with validation layers. The headless test gates also run under ASan and UBSan, and CI records a scripted session, replays it and checks the final world hash.</p>
-          <p>A status document maps each of the specification's 20 parts to the source files and tests behind it. Version 2.1.0 ships a Windows build with SHA-256 checksums.</p>
+          <p>Windows x64 is the primary platform. The Linux build (native Wayland and XCB windows, ALSA audio) is compiled in CI with GCC 14 and Clang 18; CI launches the game, the editor and the packaged Linux release under headless Weston and Xvfb, and runs offscreen render tests on Mesa's software Vulkan driver with validation layers. The test gates also run under ASan, LSan and UBSan, and CI records a scripted session, replays it and checks the final world hash.</p>
+          <p>A status document maps each of the specification's 20 parts to the source files and tests behind it, and says separately how each part is verified. Version 2.2.0 ships Windows and Linux builds with SHA-256 checksums.</p>
           <a href="https://github.com/mkduncan/Procedural-Dungeons#visual-gallery">Screenshots ↗</a>
           <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/docs/STATUS.md">Implementation status ↗</a>
-          <a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.1.0">Release 2.1.0 ↗</a>
+          <a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.2.0">Release 2.2.0 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Procedural-Dungeons">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
