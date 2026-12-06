@@ -127,26 +127,26 @@
   <div class="project-grid">
 
     <article class="project" data-category="systems" id="packer">
-      <div class="project-art packer-art" aria-hidden="true">
-        <span class="art-code">01 / DATA SYSTEMS</span>
-        <svg viewBox="0 0 480 140" fill="none"><g stroke="currentColor" stroke-width="1.4"><rect x="28" y="29" width="70" height="82" rx="5"/><path d="M39 44h48m-48 12h35m-35 12h48m-48 12h27m-27 12h42" opacity=".55"/><path d="M98 70h43m-7-5 7 5-7 5"/><rect x="143" y="29" width="89" height="82" rx="5"/><path d="M152 42h21v20h-21zm29 0h21v20h-21zm-29 28h50v29h-50z" fill="currentColor" fill-opacity=".12"/><path d="M232 70h43m-7-5 7 5-7 5"/><rect x="277" y="29" width="83" height="82" rx="5"/><path d="M287 47h63m-63 10h38m-38 10h49m-49 10h25m-25 10h54" opacity=".55"/><path d="M360 70h40m-7-5 7 5-7 5"/><rect x="402" y="50" width="49" height="40" rx="5" fill="currentColor" fill-opacity=".16"/><path d="M414 60h25m-25 10h18m-18 10h25"/></g></svg>
-        <span class="art-caption">IDENTIFY → UNPACK → COMPRESS → VERIFY</span>
+      <div class="project-art shot">
+        <img src="assets/packer.webp" width="1120" height="630" loading="lazy" alt="Packer desktop application: archive settings and compression results on the left, and on the right an archive browser showing how one file was unpacked through deflate, container and JPEG transforms.">
       </div>
       <div class="project-body">
         <div class="project-kicker"><span>LOSSLESS DATA COMPRESSION</span><span>C++23 · MIT</span></div>
         <h3><a href="https://github.com/mkduncan/Packer">Packer <span aria-hidden="true">↗</span></a></h3>
         <p>A content-aware lossless archiver. It identifies file formats, unpacks containers and existing compression layers so the raw data can be recompressed, deduplicates, and picks a filter and codec pipeline per block. Every transform is inverted and checked before it is committed. Command-line tool and native desktop GUI.</p>
         <div class="project-stats">
-          <div><strong>600+</strong><small>Automated tests</small></div>
-          <div><strong>5 of 5</strong><small>Benchmark corpora with the smallest archive</small></div>
+          <div><strong>650+</strong><small>Automated tests</small></div>
+          <div><strong>6 of 6</strong><small>Benchmark corpora with the smallest archive</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C++23</li><li>CMake</li><li>SDL3</li><li>Dear ImGui</li><li>libFuzzer</li><li>Zstandard / LZMA2</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>Ten bit-exact stream rebuilders (deflate, zstd, xz, bzip2, brotli and others) recover the raw data inside already-compressed files, and content-defined chunking with BLAKE3 addressing handles deduplication. Verification includes six libFuzzer targets, ASan and UBSan builds, and CI on Windows (MSVC, clang-cl) and Ubuntu (GCC 14).</p>
-          <p>In the project's own benchmarks the maximum profile produced archives 1.2% to 15.6% smaller than the best external tool on each of five corpora. They were measured on one laptop and favor ratio over speed: 7-Zip is several times faster. Windows x64 is the primary platform.</p>
+          <p>Ten bit-exact stream rebuilders (deflate, zstd, xz, bzip2, brotli and others) recover the raw data inside already-compressed files, and content-defined chunking with BLAKE3 addressing handles deduplication. Verification includes six libFuzzer targets, ASan and UBSan builds, 90% line coverage of first-party code, and CI on Windows (MSVC, clang-cl) and Ubuntu (GCC 14).</p>
+          <p>In the project's own benchmarks the maximum profile produced the smallest archive on all six corpora, 0.5% to 16.2% below the best external tool on each. On the public Silesia corpus it was 7.7% smaller than 7-Zip −mx=9. The runs were measured on one laptop and favor ratio over speed: 7-Zip creates archives about 3 to 13 times faster on three of the corpora and extracts Silesia about four times faster.</p>
+          <p>Version 0.2.0 ships Windows and Linux binaries with SHA-256 checksums and SPDX bills of materials. Windows x64 is the primary platform.</p>
           <a href="https://github.com/mkduncan/Packer#highlights--benchmark-results">Benchmark results ↗</a>
           <a href="https://github.com/mkduncan/Packer#verification--quality">Verification and quality ↗</a>
+          <a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.0">Release 0.2.0 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Packer">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
@@ -188,15 +188,16 @@
         <h3><a href="https://github.com/mkduncan/Procedural-Dungeons">Procedural Dungeons <span aria-hidden="true">↗</span></a></h3>
         <p>A first-person underground exploration game and engine. It generates dungeons, mines and caves from a 128-bit seed, streams them in chunks on a 1 mm integer coordinate grid, and draws them with its own Vulkan renderer. Meshes, textures and audio are all synthesized at run time, with no pre-made assets.</p>
         <div class="project-stats">
-          <div><strong>0</strong><small>Third-party libraries beyond the Vulkan SDK</small></div>
+          <div><strong>0</strong><small>Third-party libraries beyond OS system libraries and Vulkan</small></div>
           <div><strong>3</strong><small>Compilers producing bit-identical world-state hashes in CI</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C++23</li><li>Vulkan</li><li>GLSL / SPIR-V</li><li>Surface Nets</li><li>Fixed-point simulation</li></ul>
         <details>
           <summary>Engineering details</summary>
           <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. The simulation runs in Q16.16 fixed point with a counter-based random number generator. CI computes world-state hashes for five fixed seeds with MSVC, GCC 14 and Clang 18 and requires all three to match bit for bit.</p>
-          <p>Seventeen engine libraries sit in eight dependency layers that CMake enforces at configure time. The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The game, editor and QA showcase run on Windows x64; the headless tools and test gates also build on Linux and run under ASan and UBSan.</p>
-          <p>A status document maps the specification to the code: 12 of its 20 parts are implemented and 8 are partial.</p>
+          <p>Seventeen engine libraries sit in eight dependency layers that CMake enforces at configure time. The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The renderer uses Vulkan 1.3 dynamic rendering where the device supports it.</p>
+          <p>Windows x64 is the primary platform. A Linux desktop build (XCB window, ALSA audio) is compiled in CI with GCC 14 and Clang 18; CI starts the game and editor under a virtual display and runs offscreen render tests on Mesa's software Vulkan driver. The headless test gates also run under ASan and UBSan, and CI records a scripted session, replays it and checks the final world hash.</p>
+          <p>A status document maps each of the specification's 20 parts to the source files and tests behind it.</p>
           <a href="https://github.com/mkduncan/Procedural-Dungeons#visual-gallery">Screenshots ↗</a>
           <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/docs/STATUS.md">Implementation status ↗</a>
         </details>
@@ -231,7 +232,7 @@
 
   </div>
 
-  <p class="source-note">Figures come from the linked repositories' documentation and source as of December 2026. Benchmarks are project-reported and workload-specific. The Procedural Dungeons and Media Player images are screenshots from their repositories; the Packer and TAKX graphics are conceptual diagrams.</p>
+  <p class="source-note">Figures come from the linked repositories' documentation and source as of December 2026. Benchmarks are project-reported and workload-specific. The Packer, Procedural Dungeons and Media Player images are screenshots from their repositories; the TAKX graphic is a conceptual diagram.</p>
 
   <div class="product-callout">
     <div>
