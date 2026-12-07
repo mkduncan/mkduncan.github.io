@@ -151,11 +151,11 @@
         <ul class="tags" aria-label="Technologies"><li>C++23</li><li>CMake</li><li>SDL3</li><li>Dear ImGui</li><li>libFuzzer</li><li>Zstandard / LZMA2</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>Ten bit-exact stream rebuilders (deflate, zstd, xz, bzip2, brotli and others) recover the raw data inside already-compressed files, and content-defined chunking with BLAKE3 addressing handles deduplication. Verification includes 91 reference archives that must keep extracting bit-exactly, six libFuzzer targets, ASan and UBSan builds, 94% function coverage of first-party code, and CI on Windows (MSVC, clang-cl) and Ubuntu (GCC 14).</p>
+          <p>Ten bit-exact stream rebuilders (deflate, zstd, xz, bzip2, brotli and others) recover the raw data inside already-compressed files, and content-defined chunking with BLAKE3 addressing handles deduplication. For release 0.2.1, verification included 91 reference archives that must keep extracting bit-exactly, six libFuzzer targets, ASan and UBSan builds, 94% function coverage of first-party code, and the 650+ tests passing in CI on Windows (MSVC, clang-cl) and Ubuntu (GCC 14).</p>
           <p>In the project's own benchmarks the maximum profile produced the smallest archive on all six corpora, 0.5% to 16.2% below the best external tool on each. On the public Silesia corpus it was 7.7% smaller than 7-Zip −mx=9. The runs were measured on one laptop and favor ratio over speed: 7-Zip creates archives about 3 to 13 times faster on three of the corpora and extracts Silesia about four times faster.</p>
           <p>Version 0.2.1 ships Windows and Linux binaries with SHA-256 checksums and SPDX bills of materials. Windows x64 is the primary platform; the benchmark figures were measured on 0.2.0.</p>
-          <a href="https://github.com/mkduncan/Packer#highlights--benchmark-results">Benchmark results ↗</a>
-          <a href="https://github.com/mkduncan/Packer#verification--quality">Verification and quality ↗</a>
+          <a href="https://github.com/mkduncan/Packer/blob/v0.2.1/README.md#highlights--benchmark-results">Benchmark results ↗</a>
+          <a href="https://github.com/mkduncan/Packer/blob/v0.2.1/README.md#verification--quality">Verification and quality ↗</a>
           <a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">Release 0.2.1 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Packer">Source &amp; documentation <span aria-hidden="true">↗</span></a>
@@ -178,8 +178,8 @@
         <details>
           <summary>Benchmark context</summary>
           <p>Results are reported by the repository for eight 15-second commercial music excerpts (22.84 MB of PCM) at the −p4m preset, with FLAC −8 encoded through FFmpeg. They are specific to that corpus and are not a general codec ranking. The repository includes the benchmark script and a second table on synthetic files that anyone can regenerate.</p>
-          <p>The TAK-X codec and audio I/O libraries are standalone and MIT-licensed, with a CMake package. The TAK-compatible layer extends takdecomp and FFmpeg's TAK decoder and stays under the LGPL. CI checks it against the official TAK 2.3.3 binary with 810 encoder and 270 decoder cross-checks. It is an independent project, not affiliated with TAK's author.</p>
-          <p>CI builds and tests seven platform and compiler targets: Linux on x64 with GCC and Clang, Linux on ARM64 and 32-bit x86, macOS on ARM64, and Windows on x64 and x86 with MSVC, plus an ASan and UBSan job that decodes mutated streams. Version 2.1.1 ships prebuilt binaries for Linux, macOS and Windows, and adds a written specification of the TAK-X format with conformance test vectors. No third-party libraries are linked; FFmpeg is an optional runtime helper for extra formats.</p>
+          <p>The TAK-X codec and audio I/O libraries are standalone and MIT-licensed, with a CMake package. The TAK-compatible layer extends takdecomp and FFmpeg's TAK decoder and stays under the LGPL. For release 2.1.1, CI checked it against the official TAK 2.3.3 binary with 810 encoder and 270 decoder cross-checks. It is an independent project, not affiliated with TAK's author.</p>
+          <p>Release 2.1.1 was built and tested in CI on seven platform and compiler targets: Linux on x64 with GCC and Clang, Linux on ARM64 and 32-bit x86, macOS on ARM64, and Windows on x64 and x86 with MSVC, plus an ASan and UBSan job that decodes mutated streams. It ships prebuilt binaries for Linux, macOS and Windows, and adds a written specification of the TAK-X format with conformance test vectors. No third-party libraries are linked; FFmpeg is an optional runtime helper for extra formats.</p>
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec#benchmarks">Benchmark tables ↗</a>
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/main/docs/TAKX_FORMAT.md">Format specification ↗</a>
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.1.1">Release 2.1.1 ↗</a>
@@ -198,15 +198,15 @@
         <p>A first-person underground exploration engine and playable demo. It streams procedurally generated caves, mines and dungeon chambers in chunks, meshes them from signed-distance fields, and draws them with its own Vulkan renderer. Meshes, textures and audio are all synthesized at run time, with no pre-made assets.</p>
         <div class="project-stats">
           <div><strong>0</strong><small>Third-party libraries beyond OS system libraries and Vulkan</small></div>
-          <div><strong>3</strong><small>Compilers producing bit-identical world-state hashes in CI</small></div>
+          <div><strong>3</strong><small>Compilers producing identical world-state hashes in the v2.2.0 CI</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C++23</li><li>Vulkan</li><li>GLSL / SPIR-V</li><li>Surface Nets</li><li>Fixed-point simulation</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. A world simulation library runs in Q16.16 fixed point with a counter-based random number generator. For five fixed seeds, CI hashes world generation, light and heavy simulation runs on one and four threads, a reference mesh and the offline audio mix with MSVC, GCC 14 and Clang 18, and requires all three compilers to produce the same hashes.</p>
+          <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. A world simulation library runs in Q16.16 fixed point with a counter-based random number generator. Through version 2.2.0, CI hashed world generation, light and heavy simulation runs on one and four threads, a reference mesh and the offline audio mix for five fixed seeds with MSVC, GCC 14 and Clang 18, and required all three compilers to agree.</p>
           <p>Seventeen engine libraries sit in eight dependency layers that CMake enforces at configure time. The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The renderer uses Vulkan 1.3 dynamic rendering and synchronization2 where the device supports them.</p>
-          <p>Windows x64 is the primary platform. The Linux build (native Wayland and XCB windows, ALSA audio) is compiled in CI with GCC 14 and Clang 18; CI launches the game, the editor and the packaged Linux release under headless Weston and Xvfb, and runs offscreen render tests on Mesa's software Vulkan driver with validation layers. The test gates also run under ASan, LSan and UBSan, and CI records a scripted session, replays it and checks the final world hash.</p>
-          <p>The written specification is broader than what is built so far. The foundation libraries, build layering, renderer data layouts, save format and simulation kernels follow it closely; the playable demo still uses a simplified world path and does not yet draw on most of the simulation. Version 2.2.0 ships Windows and Linux builds with SHA-256 checksums.</p>
+          <p>Windows x64 is the primary platform. In the v2.2.0 CI, the Linux build (native Wayland and XCB windows, ALSA audio) was compiled with GCC 14 and Clang 18; CI launched the game, the editor and the packaged Linux release under headless Weston and Xvfb and ran offscreen render tests on Mesa's software Vulkan driver with validation layers. The test gates also ran under ASan, LSan and UBSan, and CI recorded a scripted session, replayed it and checked the final world hash.</p>
+          <p>The written specification is broader than what is built so far. Terrain meshing and collision share one seeded, plan-driven signed-distance field, and the player's movement is integrated by the engine's integer-millimetre character controller on a fixed 20 Hz simulation step. Creatures, props, hazards and most gameplay state still run in a separate floating-point path rather than in the fixed-point simulation. Version 2.2.0, the last release built and tested in CI, ships Windows and Linux builds with SHA-256 checksums.</p>
           <a href="https://github.com/mkduncan/Procedural-Dungeons#visual-gallery">Screenshots ↗</a>
           <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/SPECIFICATION.md">Specification ↗</a>
           <a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.2.0">Release 2.2.0 ↗</a>
@@ -224,15 +224,15 @@
         <h3><a href="https://github.com/mkduncan/Media-Player">Media Player <span aria-hidden="true">↗</span></a></h3>
         <p>A keyboard-friendly Windows video player and library browser built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist with M3U, XSPF and JSON import and export.</p>
         <div class="project-stats">
-          <div><strong>310+</strong><small>xUnit test cases passing in CI</small></div>
+          <div><strong>310+</strong><small>xUnit test cases passing in the v1.2.0 CI</small></div>
           <div><strong>.NET 10</strong><small>Self-contained single-file release</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C#</li><li>.NET 10</li><li>WinForms</li><li>LibVLC</li><li>SQLite</li><li>ONNX Runtime</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>The build treats warnings as errors with the latest analyzers and checked arithmetic, and CI fails on any dependency with a known vulnerability. Tagged releases are built behind the same gates, take their notes from the changelog, and ship with a SHA-256 checksum and third-party license notices.</p>
+          <p>The build treats warnings as errors with the latest analyzers and checked arithmetic, and the CI configuration fails on any dependency with a known vulnerability. Release 1.2.0 was built by GitHub Actions behind the same gates, takes its notes from the changelog, and ships with a SHA-256 checksum and third-party license notices.</p>
           <p>A second launch hands its files to the running instance over a current-user named pipe, background work runs through a cancellable serialized queue, and a corrupt cache database is quarantined and rebuilt automatically. Tests run against an isolated profile and cover accessible names for screen readers.</p>
-          <p>Optional face analysis, off by default, runs entirely on the device with ONNX Runtime and SHA-256-verified model downloads. It detects faces in sampled frames, groups them into subjects, and estimates age, gender and ethnicity, marking low-confidence results as uncertain. An evaluation harness and a CI accuracy check exist; their benchmarks are still being strengthened. The models are downloaded separately and are not covered by the project's MIT license.</p>
+          <p>Optional face analysis, off by default, runs entirely on the device with ONNX Runtime and SHA-256-verified model downloads. It detects faces in sampled frames, groups them into subjects, and estimates age, gender and ethnicity, marking low-confidence results as uncertain. An evaluation harness and a CI accuracy check exist; their benchmarks are still being strengthened. The models are downloaded separately and are not covered by the project's MIT license: the age and gender model is licensed for non-commercial research only, and the ethnicity model has no published license.</p>
           <a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions ↗</a>
           <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.2.0">Release 1.2.0 ↗</a>
         </details>
