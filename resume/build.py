@@ -28,8 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check=True, capture_output=True,
     )
     reader = PdfReader(raw)
-    writer = PdfWriter()
-    writer.append(reader)
+    writer = PdfWriter(clone_from=reader)  # keeps the accessibility tags and document language
     writer.add_metadata({
         "/Title": "Michael Kirkland Duncan — Software Engineer Résumé",
         "/Author": "Michael Kirkland Duncan",

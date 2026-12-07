@@ -32,6 +32,25 @@
   color-scheme: light;
 }
 
+/* Without JavaScript no data-theme is set, so follow the system theme. Keep in step with the block above. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f6f8f7;
+    --surface: #fff;
+    --surface2: #eaf0ef;
+    --ink: #17262c;
+    --muted: #455d66;
+    --subtle: #526b73;
+    --border: #c9d7d7;
+    --accent: #086b58;
+    --accent-dark: #fff;
+    --header: rgba(246,248,247,.96);
+    --shadow: 0 16px 40px #152e3210;
+    --art-bg: #e5efee;
+    color-scheme: light;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -797,6 +816,21 @@ p.project-link span {
   color: var(--accent);
 }
 
+/* Standalone links and disclosure rows: a touch target at least 24 CSS pixels tall. */
+.nav-wrap nav a,
+.text-link,
+.footer a,
+.email-address,
+.company a {
+  padding-block: 7px;
+}
+
+.project summary,
+.project details a,
+a.project-link {
+  padding-block: 5px;
+}
+
 @media (max-width: 950px) {
   .hero {
     gap: 28px;
@@ -924,9 +958,6 @@ p.project-link span {
   }
   .project-body > p {
     min-height: 0;
-  }
-  .project-kicker {
-    font-size: 9px;
   }
   .filter-bar {
     gap: 6px;

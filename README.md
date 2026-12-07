@@ -2,7 +2,7 @@
 
 Source for my engineering portfolio at <https://mkduncan.github.io/>.
 
-It is a static site: plain HTML, CSS and a small script, with no framework, build step, web fonts or tracking. The page works without JavaScript; the script adds the theme toggle and project filters.
+It is a static site: plain HTML, CSS and a small script, with no framework, build step, web fonts or tracking. The page works without JavaScript, following the system's light or dark theme; the script adds the theme toggle and project filters.
 
 ## Layout
 
@@ -11,10 +11,14 @@ It is a static site: plain HTML, CSS and a small script, with no framework, buil
 | `index.html` | All page content: open-source projects, mobile apps, experience, expertise and contact. |
 | `style.css` | Layout, dark and light themes, print and reduced-motion styles. |
 | `app.js` | Theme toggle and project filters. |
-| `assets/` | Favicon, social preview image, project screenshots, app artwork and `resume.pdf`. |
+| `404.html` | Not-found page served by GitHub Pages. |
+| `robots.txt`, `sitemap.xml` | Crawler instructions and the one-page sitemap. Update `lastmod` when the content changes. |
+| `favicon.ico` | Icon fallback for browsers and crawlers that do not use the SVG icon. |
+| `assets/` | SVG and touch icons, social preview image, project screenshots, app artwork and `resume.pdf`. |
 | `resume/resume.html` | Source for the résumé PDF. |
 | `resume/build.py` | Rebuilds `assets/resume.pdf` from the HTML source. |
 | `tools/takx-art.py` | Regenerates `assets/takx.webp`, the spectrogram on the TAKX card (needs NumPy and Pillow). |
+| `tools/icons.py` | Regenerates `favicon.ico` and `assets/apple-touch-icon.png` (needs Pillow). |
 
 ## Preview
 
@@ -32,7 +36,7 @@ Edit `resume/resume.html`, then run:
 python resume/build.py
 ```
 
-The script prints the page through headless Edge or Chrome and needs `pypdf` and the Carlito font installed.
+The script prints the page through headless Edge or Chrome and needs `pypdf` and the Carlito font installed. The PDF keeps the browser's accessibility tags and must stay at two pages.
 
 ## Project figures
 

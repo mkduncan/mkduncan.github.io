@@ -1,32 +1,37 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Michael Kirkland Duncan | Systems Software Engineer</title>
   <meta name="description" content="Michael Kirkland Duncan is a software engineer working on native systems, device integration, compression, mobile apps and agentic AI. Open-source projects, mobile apps, professional experience and résumé.">
+  <meta name="author" content="Michael Kirkland Duncan">
   <meta property="og:title" content="Michael Kirkland Duncan | Systems Software Engineer">
   <meta property="og:description" content="Native systems software, device integration, compression, Flutter mobile apps and specification-driven AI engineering. Open-source projects, apps and résumé.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Michael Kirkland Duncan">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://mkduncan.github.io/">
   <meta property="og:image" content="https://mkduncan.github.io/assets/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Michael Kirkland Duncan, systems software engineer: engineering portfolio.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#101820">
   <link rel="canonical" href="https://mkduncan.github.io/">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>
-    // Apply the saved or system theme before first paint.
-    try {
-      var t = localStorage.getItem('mkduncan-theme');
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      document.documentElement.dataset.theme = t;
-    } catch (e) { /* keep the default theme */ }
+    // Apply the saved theme, or the system theme, before first paint. Without JavaScript the stylesheet follows the system theme.
+    var t = null;
+    try { t = localStorage.getItem('mkduncan-theme'); } catch (e) { /* storage unavailable */ }
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
   </script>
-  <link rel="stylesheet" href="style.css?v=20261207">
-  <script src="app.js?v=20261207" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261208">
+  <script src="app.js?v=20261208" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,9 +40,12 @@
       "@type": "Person",
       "name": "Michael Kirkland Duncan",
       "jobTitle": "Software Engineer",
+      "description": "Software engineer working on native systems software, device integration, data compression, mobile apps and specification-driven AI engineering.",
       "url": "https://mkduncan.github.io/",
+      "image": "https://mkduncan.github.io/assets/social-card.png",
       "sameAs": ["https://github.com/mkduncan"],
-      "alumniOf": "Cornell University",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Cornell University" },
+      "address": { "@type": "PostalAddress", "addressRegion": "PA", "addressCountry": "US" },
       "knowsAbout": ["C++", "Systems software", "Device integration", "Data compression", "Audio codecs", "Vulkan", "Flutter", "Mobile applications", "Software testing", "Agentic AI"]
     }
   }
@@ -79,7 +87,7 @@
     <div class="hero-actions">
       <a class="button primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
       <a class="button secondary" href="assets/resume.pdf" download="Michael-Kirkland-Duncan-Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
-      <a class="text-link" href="https://github.com/mkduncan">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="https://github.com/mkduncan" rel="me">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </div>
   <aside class="hero-panel" aria-label="Engineering focus">
@@ -209,7 +217,7 @@
 
     <article class="project" data-category="media" id="media-player">
       <div class="project-art shot">
-        <img src="assets/media-player.webp" width="1120" height="626" loading="lazy" alt="Media Player main window in its dark theme: a playlist with duration, resolution and codec columns on the left, a fractal video playing on the right, and transport controls along the bottom.">
+        <img src="assets/media-player.webp" width="1120" height="630" loading="lazy" alt="Media Player main window in its dark theme: a playlist with duration, resolution and codec columns on the left, a fractal video playing on the right, and transport controls along the bottom.">
       </div>
       <div class="project-body">
         <div class="project-kicker"><span>NATIVE DESKTOP APPLICATION</span><span>C# · MIT</span></div>
