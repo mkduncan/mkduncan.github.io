@@ -216,7 +216,7 @@
         <h3><a href="https://github.com/mkduncan/Media-Player">Media Player <span aria-hidden="true">↗</span></a></h3>
         <p>A keyboard-friendly Windows video player and library browser built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist with M3U, XSPF and JSON import and export.</p>
         <div class="project-stats">
-          <div><strong>230+</strong><small>xUnit test cases passing in CI</small></div>
+          <div><strong>310+</strong><small>xUnit test cases passing in CI</small></div>
           <div><strong>.NET 10</strong><small>Self-contained single-file release</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C#</li><li>.NET 10</li><li>WinForms</li><li>LibVLC</li><li>SQLite</li><li>ONNX Runtime</li></ul>
@@ -224,9 +224,9 @@
           <summary>Engineering details</summary>
           <p>The build treats warnings as errors with the latest analyzers and checked arithmetic, and CI fails on any dependency with a known vulnerability. Tagged releases are built behind the same gates, take their notes from the changelog, and ship with a SHA-256 checksum and third-party license notices.</p>
           <p>A second launch hands its files to the running instance over a current-user named pipe, background work runs through a cancellable serialized queue, and a corrupt cache database is quarantined and rebuilt automatically. Tests run against an isolated profile, cover accessible names for screen readers, and include a 25,000-item library.</p>
-          <p>An optional on-device face detection and tracking overlay uses ONNX Runtime with SHA-256-verified model downloads. It is off by default, and its models are downloaded separately under their own licenses.</p>
+          <p>Optional face analysis, off by default, runs entirely on the device with ONNX Runtime and SHA-256-verified model downloads. It detects and tracks faces, groups them into subjects, and estimates age, gender and ethnicity with calibrated confidences, marking uncertain results instead of guessing. An evaluation harness publishes the measured accuracy, and CI fails if it drops below a recorded floor. The models are downloaded separately and are not covered by the project's MIT license.</p>
           <a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions ↗</a>
-          <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.1.0">Release 1.1.0 ↗</a>
+          <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.2.0">Release 1.2.0 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Media-Player">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
