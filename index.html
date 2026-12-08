@@ -30,7 +30,7 @@
     if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
   </script>
-  <link rel="stylesheet" href="style.css?v=20261208">
+  <link rel="stylesheet" href="style.css?v=20261208b">
   <script src="app.js?v=20261208" defer></script>
   <script type="application/ld+json">
   {
@@ -142,7 +142,7 @@
       </div>
       <div class="project-body">
         <div class="project-kicker"><span>LOSSLESS DATA COMPRESSION</span><span>C++23 · MIT</span></div>
-        <h3><a href="https://github.com/mkduncan/Packer">Packer <span aria-hidden="true">↗</span></a></h3>
+        <h3><a href="projects/packer/">Packer <span aria-hidden="true">→</span></a></h3>
         <p>A content-aware lossless archiver. It identifies file formats, unpacks containers and existing compression layers so the raw data can be recompressed, deduplicates, and picks a filter and codec pipeline per block. Every transform is inverted and checked before it is committed. Command-line tool and native desktop GUI.</p>
         <div class="project-stats">
           <div><strong>650+</strong><small>Automated tests</small></div>
@@ -158,7 +158,7 @@
           <a href="https://github.com/mkduncan/Packer/blob/v0.2.1/README.md#verification--quality">Verification and quality ↗</a>
           <a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">Release 0.2.1 ↗</a>
         </details>
-        <a class="project-link" href="https://github.com/mkduncan/Packer">Source &amp; documentation <span aria-hidden="true">↗</span></a>
+        <div class="project-links"><a href="projects/packer/">Project page <span aria-hidden="true">→</span></a><a href="https://github.com/mkduncan/Packer">Source on GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 
@@ -168,7 +168,7 @@
       </div>
       <div class="project-body">
         <div class="project-kicker"><span>AUDIO CODEC RESEARCH</span><span>C++20 · MIT / LGPL</span></div>
-        <h3><a href="https://github.com/mkduncan/TAKX-Audio-Codec">TAKX Audio Codec <span aria-hidden="true">↗</span></a></h3>
+        <h3><a href="projects/takx/">TAKX Audio Codec <span aria-hidden="true">→</span></a></h3>
         <p>A lossless and hybrid audio codec suite behind one command-line tool. TAK-X is an original format that pairs a stacked linear-prediction and adaptive-filter predictor with rANS entropy coding. The suite also includes a TAK 2.3.3-compatible encoder and decoder and multi-format transcoding.</p>
         <div class="project-stats">
           <div><strong>59.42%</strong><small>Of PCM size, TAK-X v2.1</small></div>
@@ -185,7 +185,7 @@
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/main/docs/TAKX_FORMAT.md">Format specification ↗</a>
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.2.1">Release 2.2.1 ↗</a>
         </details>
-        <a class="project-link" href="https://github.com/mkduncan/TAKX-Audio-Codec">Source &amp; documentation <span aria-hidden="true">↗</span></a>
+        <div class="project-links"><a href="projects/takx/">Project page <span aria-hidden="true">→</span></a><a href="https://github.com/mkduncan/TAKX-Audio-Codec">Source on GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 
@@ -195,7 +195,7 @@
       </div>
       <div class="project-body">
         <div class="project-kicker"><span>PROCEDURAL GAME ENGINE</span><span>C++23 · MIT</span></div>
-        <h3><a href="https://github.com/mkduncan/Procedural-Dungeons">Procedural Dungeons <span aria-hidden="true">↗</span></a></h3>
+        <h3><a href="projects/procedural-dungeons/">Procedural Dungeons <span aria-hidden="true">→</span></a></h3>
         <p>A first-person underground exploration engine and playable demo. It streams procedurally generated caves, mines and dungeon chambers in chunks, meshes them from signed-distance fields, and draws them with its own Vulkan renderer. Meshes, textures and audio are all synthesized at run time, with no pre-made assets.</p>
         <div class="project-stats">
           <div><strong>0</strong><small>Third-party libraries beyond OS system libraries and Vulkan</small></div>
@@ -207,12 +207,12 @@
           <p>Terrain is meshed with QEF-regularized Surface Nets over signed-distance fields at three levels of detail. A world simulation library runs in Q16.16 fixed point with a counter-based random number generator. Through version 2.2.0, CI hashed world generation, light and heavy simulation runs on one and four threads, a reference mesh and the offline audio mix for five fixed seeds with MSVC, GCC 14 and Clang 18, and required all three compilers to agree.</p>
           <p>Seventeen engine libraries sit in eight dependency layers that CMake enforces at configure time. The save format uses dual superblocks with CRC32C and BLAKE3 integrity checks. The renderer uses Vulkan 1.3 dynamic rendering and synchronization2 where the device supports them.</p>
           <p>Windows x64 is the primary platform. In the v2.2.0 CI, the Linux build (native Wayland and XCB windows, ALSA audio) was compiled with GCC 14 and Clang 18; CI launched the game, the editor and the packaged Linux release under headless Weston and Xvfb and ran offscreen render tests on Mesa's software Vulkan driver with validation layers. The test gates also ran under ASan, LSan and UBSan, and CI recorded a scripted session, replayed it and checked the final world hash.</p>
-          <p>The written specification is broader than what is built so far. Terrain meshing and collision share one seeded, plan-driven signed-distance field, and the player's movement is integrated by the engine's integer-millimetre character controller on a fixed 20 Hz simulation step. Creatures, props, hazards and most gameplay state still run in a separate floating-point path rather than in the fixed-point simulation. Version 2.2.0, the last release built and tested in CI, ships Windows and Linux builds with SHA-256 checksums.</p>
+          <p>The written specification is broader than what is built so far. In version 2.2.0 the terrain is meshed from a fast analytic field rather than the specified plan-driven signed-distance graph, the specified integer-millimetre character controller runs alongside the floating-point one rather than moving the player, and creatures, props, hazards and most gameplay state run in a separate floating-point path rather than in the fixed-point simulation. Version 2.2.0, the last release built and tested in CI, ships Windows and Linux builds with SHA-256 checksums; version 2.3.0 is a Windows build made locally while CI was switched off.</p>
           <a href="https://github.com/mkduncan/Procedural-Dungeons#visual-gallery">Screenshots ↗</a>
           <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/SPECIFICATION.md">Specification ↗</a>
           <a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.2.0">Release 2.2.0 ↗</a>
         </details>
-        <a class="project-link" href="https://github.com/mkduncan/Procedural-Dungeons">Source &amp; documentation <span aria-hidden="true">↗</span></a>
+        <div class="project-links"><a href="projects/procedural-dungeons/">Project page <span aria-hidden="true">→</span></a><a href="https://github.com/mkduncan/Procedural-Dungeons">Source on GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 
@@ -222,7 +222,7 @@
       </div>
       <div class="project-body">
         <div class="project-kicker"><span>NATIVE DESKTOP APPLICATION</span><span>C# · MIT</span></div>
-        <h3><a href="https://github.com/mkduncan/Media-Player">Media Player <span aria-hidden="true">↗</span></a></h3>
+        <h3><a href="projects/media-player/">Media Player <span aria-hidden="true">→</span></a></h3>
         <p>A keyboard-friendly Windows video player and library browser built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist with M3U, XSPF and JSON import and export.</p>
         <div class="project-stats">
           <div><strong>400+</strong><small>xUnit test cases passing in the recorded v1.3.1 run</small></div>
@@ -237,7 +237,7 @@
           <a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions ↗</a>
           <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.1">Release 1.3.1 ↗</a>
         </details>
-        <a class="project-link" href="https://github.com/mkduncan/Media-Player">Source &amp; documentation <span aria-hidden="true">↗</span></a>
+        <div class="project-links"><a href="projects/media-player/">Project page <span aria-hidden="true">→</span></a><a href="https://github.com/mkduncan/Media-Player">Source on GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 

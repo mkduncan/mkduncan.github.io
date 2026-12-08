@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Procedural Dungeons | Michael Kirkland Duncan</title>
+  <meta name="description" content="Procedural Dungeons: a first-person underground exploration engine in C++23 with its own Vulkan renderer, Surface Nets terrain, a fixed-point simulation library and synthesized audio, with no pre-made assets. Architecture, determinism testing, specification status and releases.">
+  <meta name="author" content="Michael Kirkland Duncan">
+  <meta property="og:title" content="Procedural Dungeons | Michael Kirkland Duncan">
+  <meta property="og:description" content="A first-person underground exploration engine with streamed procedural caves, its own Vulkan renderer and cross-compiler determinism tests. No third-party libraries beyond the OS and Vulkan.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Michael Kirkland Duncan">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://mkduncan.github.io/projects/procedural-dungeons/">
+  <meta property="og:image" content="https://mkduncan.github.io/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101820">
+  <link rel="canonical" href="https://mkduncan.github.io/projects/procedural-dungeons/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>
+    // Apply the saved theme, or the system theme, before first paint. Without JavaScript the stylesheet follows the system theme.
+    var t = null;
+    try { t = localStorage.getItem('mkduncan-theme'); } catch (e) { /* storage unavailable */ }
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261208b">
+  <link rel="stylesheet" href="/project.css?v=20261208b">
+  <script src="/app.js?v=20261208" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Procedural Dungeons",
+        "description": "A first-person underground exploration engine and playable demo with procedurally generated caves, a Vulkan renderer and a fixed-point simulation library.",
+        "codeRepository": "https://github.com/mkduncan/Procedural-Dungeons",
+        "programmingLanguage": "C++",
+        "license": "https://opensource.org/licenses/MIT",
+        "version": "2.2.0",
+        "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://mkduncan.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://mkduncan.github.io/#work" },
+          { "@type": "ListItem", "position": 3, "name": "Procedural Dungeons", "item": "https://mkduncan.github.io/projects/procedural-dungeons/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="/" aria-label="Michael Kirkland Duncan, home">
+      <span class="monogram" aria-hidden="true">MK<span>D</span></span>
+      <span class="brand-text">Michael Duncan<small>Engineering portfolio</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/#work">Projects</a>
+      <a href="/#apps">Apps</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#expertise">Expertise</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <a class="nav-resume" href="/assets/resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Procedural Dungeons</span></nav>
+
+  <section class="p-hero" aria-labelledby="page-title">
+    <div>
+      <div class="project-kicker"><span>PROCEDURAL GAME ENGINE</span><span>C++23 · Vulkan · MIT</span></div>
+      <h1 id="page-title">Procedural Dungeons</h1>
+      <p class="lede">A first-person underground exploration engine and playable demo. It streams procedurally generated caves, mines, dungeon chambers and settlements in chunks, meshes them from signed-distance fields, and draws them with its own Vulkan renderer. Meshes, surface detail, sound effects, music and speech are all synthesized at run time; nothing ships as a pre-made asset, and the only libraries linked are the C++ standard library, operating-system libraries and Vulkan.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/mkduncan/Procedural-Dungeons">Source on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.2.0">Release 2.2.0 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <figure class="shot-frame">
+      <img src="/assets/procedural-dungeons.webp" width="1120" height="630" alt="In-game view of a procedurally generated blue crystal cavern with glowing mushrooms and a character standing near a tunnel mouth.">
+      <figcaption>Crystal rift cavern, captured from the 2.2.0 build.</figcaption>
+    </figure>
+  </section>
+
+  <div class="facts" role="list" aria-label="Key figures">
+    <div role="listitem"><strong>0</strong><small>Third-party libraries beyond OS system libraries and Vulkan</small></div>
+    <div role="listitem"><strong>3</strong><small>Compilers required to produce identical hashes in the 2.2.0 CI</small></div>
+    <div role="listitem"><strong>5</strong><small>World seeds hashed per compiler, over generation, simulation, meshes and audio</small></div>
+    <div role="listitem"><strong>17</strong><small>Engine libraries in eight dependency layers enforced at configure time</small></div>
+  </div>
+  <p class="facts-note">Verification figures are from the CI for version 2.2.0, the last release built and tested in CI.</p>
+
+  <div class="p-layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#demo">The demo</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#determinism">Determinism</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#specification">Specification</a></li>
+        <li><a href="#releases">Releases</a></li>
+        <li><a href="#limits">Limitations</a></li>
+        <li><a href="#links">Documents</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+
+      <section id="demo" aria-labelledby="demo-title">
+        <p class="eyebrow">01 / The demo</p>
+        <h2 id="demo-title">Explore, survey and find the way back.</h2>
+        <p>Every world comes from one 128-bit seed. A geological model of rock units, depth regimes, faults, a water table, cave-forming processes and ore bodies drives what is generated: vaulted stone dungeons, historical mines, karst caverns, flooded grottoes, selenite crystal rifts and a settlement with an arched bridge and a waterwheel forge. Chunks of 32.768 m stream around the player at three levels of detail, on an integer-millimetre coordinate system with a floating origin.</p>
+        <p>The player can walk, crouch, crawl, climb, swim and dive with keyboard and mouse or a gamepad; talk to characters; work sluices, levers and a counterweight mine hoist; carry a safety lamp whose flame reacts to methane and low oxygen; probe walls with a survey hammer and excavate; throw flares; drop a checkpoint and follow a return beacon that routes only through explored space; and quick-save, record and replay a session. A built-in formant speech synthesizer reads out status, and the interface can be rescaled, remapped and switched to Arabic.</p>
+        <div class="gallery">
+          <figure class="shot-frame">
+            <img src="/assets/projects/dungeons-hud-dungeon.webp" width="1120" height="630" loading="lazy" alt="Game view at the dungeon spawn: a vaulted stone chamber with a tunnel mouth, a surveyor character with a speak prompt, the player's lamp and hammer, a status bar and a radar minimap.">
+            <figcaption>The game's HUD at the dungeon spawn.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="/assets/projects/dungeons-mine-hoist.webp" width="1120" height="630" loading="lazy" alt="A mine tunnel with a counterweight hoist cage over a shaft, haulage rails, timber shoring and glowing ore veins.">
+            <figcaption>The Delver mine and its hoist.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="/assets/projects/dungeons-settlement.webp" width="1120" height="630" loading="lazy" alt="An underground settlement with an arched stone bridge over a canal, a sluice and a waterwheel forge.">
+            <figcaption>The settlement's bridge, canal and waterwheel forge.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="/assets/projects/dungeons-world-editor.webp" width="1120" height="630" loading="lazy" alt="The world editor with a provenance panel explaining a chunk's rock, cave process, ore and dungeon plan, and carve, undo and redo controls over a scene with a shaft, ladder and brazier.">
+            <figcaption>The world editor's “why does this exist” panel.</figcaption>
+          </figure>
+        </div>
+        <p>Images are test and gameplay captures from the 2.2.0 build, made by the repository's capture script.</p>
+      </section>
+
+      <section id="architecture" aria-labelledby="architecture-title">
+        <p class="eyebrow">02 / Architecture</p>
+        <h2 id="architecture-title">Seventeen libraries, eight layers, one direction.</h2>
+        <p>A library may link only libraries in lower layers, and the lower layers and the headless tools never include Vulkan, windowing or audio code. CMake checks every link edge when the project is configured.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="layers-caption">
+          <table>
+            <caption id="layers-caption">Engine layers, from the repository's architecture document.</caption>
+            <thead><tr><th scope="col">Layer</th><th scope="col">Libraries and responsibilities</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0 · Core</th><td>Checked 64- and 128-bit integer math, CRC32C, BLAKE3, the Philox counter-based generator, integer coordinates, canonical JSON and a deterministic job system</td></tr>
+              <tr><th scope="row">1 · Math, config</th><td>Q16.16 fixed point with polynomial and CORDIC transcendentals, noise, exact geometric predicates; rule catalog, presets and input bindings</td></tr>
+              <tr><th scope="row">2 · Geometry</th><td>Signed-distance graph, sparse voxel bricks and QEF-regularized Surface Nets at three levels of detail</td></tr>
+              <tr><th scope="row">3 · World</th><td>Typed world channels, asynchronous streaming and sandboxed asset paths</td></tr>
+              <tr><th scope="row">4 · Generation, persistence, physics, navigation</th><td>Stratigraphy, faults, cave processes and dungeon and mine planners; the transactional save container; the millimetre character controller, integer rigid bodies and ropes; two-tier 3D pathfinding</td></tr>
+              <tr><th scope="row">5 · Simulation, media</th><td>World genesis and a parallel deterministic world tick with flood and gas grids, rock mechanics, ecology, economy and AI; procedural meshes, materials, sound effects, music and speech</td></tr>
+              <tr><th scope="row">6 · Audio, text, platform, support</th><td>Fixed-point 48 kHz mixer with diffraction and reverb; localization and Arabic shaping; Win32, Wayland and XCB windows and input; crash handling</td></tr>
+              <tr><th scope="row">7 · Renderer, tools</th><td>The Vulkan renderer; command-line tools for asset packs and save inspection, repair and compaction</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Terrain</h3>
+        <p>Each chunk samples a 35×35×35 lattice at global integer-millimetre positions, so samples on a chunk border match the neighbour's bit for bit. Quads are triangulated with exact 256-bit orientation predicates, and empty cells are skipped using a Lipschitz bound.</p>
+        <h3>Simulation and randomness</h3>
+        <p>The simulation library runs in Q16.16 fixed point with overflow-free transcendentals. Randomness is derived, never stored: the master seed is turned into a world key with BLAKE3, and each domain's stream is a keyed hash that seeds a Philox-4x32-10 counter. The world advances in fixed 50 ms steps, and water and gas are conserved by construction.</p>
+        <h3>Rendering and sound</h3>
+        <p>The renderer uses Vulkan 1.3 dynamic rendering, synchronization2 and <code>vkQueueSubmit2</code>, with a fallback for 1.2 drivers: GGX lighting, a point-light shadow cubemap, water reflections, an underwater Snell's window, GPU timestamps and memory-budget tracking. Audio is synthesized at 48 kHz from physical models, with dynamic-programming music, early reflections and a feedback-delay-network reverb, portal diffraction, and a fixed-point Klatt speech synthesizer.</p>
+        <h3>Saves</h3>
+        <p>The save container uses dual superblocks written alternately, CRC32C and BLAKE3 checks that reject tampering, a seven-phase commit order and reverse-scan crash recovery.</p>
+        <figure class="shot-frame">
+          <img src="/assets/projects/dungeons-qa-workbench.webp" width="1120" height="630" loading="lazy" alt="The QA workbench: a tabbed diagnostics panel with shading, shadow, gas and water controls and a click-to-teleport radar, over the dungeon scene.">
+          <figcaption>The QA workbench used to inspect rendering, assets, audio, geology and saves.</figcaption>
+        </figure>
+      </section>
+
+      <section id="determinism" aria-labelledby="determinism-title">
+        <p class="eyebrow">03 / Determinism</p>
+        <h2 id="determinism-title">Three compilers, one answer.</h2>
+        <div class="callout">
+          <span class="eyebrow">Release 2.2.0 · CI build</span>
+          <p>All six CI jobs passed on the release tag, and the release workflow built and published the Windows and Linux archives.</p>
+        </div>
+        <p>For each of five fixed seeds, the MSVC, GCC 14 and Clang 18 jobs each produced hashes of:</p>
+        <ul>
+          <li>200 years of world genesis;</li>
+          <li>a simulation run on one thread and on four threads, which had to match;</li>
+          <li>a heavier run with fire, coupled flood and gas grids, collapses and rigid bodies, also on one and four threads;</li>
+          <li>signed-distance samples and meshes at all three levels of detail for four chunks, through two independent code paths;</li>
+          <li>the offline 48 kHz audio mix.</li>
+        </ul>
+        <p>A final job compared the three compilers' hash files byte for byte and failed on any difference. Each compiler job also recorded and replayed a headless session and a game session, checked performance budgets, and confirmed that different seeds give different results.</p>
+        <p>The Linux jobs launched the game, the editor and the workbench under both Xvfb (XCB) and headless Weston (Wayland), smoke-tested the packaged Linux release, and ran offscreen render tests on Mesa's software Vulkan driver with the validation layers required. A sanitizer job ran the test gates under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer, and clang-format and clang-tidy ran with warnings as errors.</p>
+        <p>Not in the 2.2.0 CI: thread sanitizer, fuzzing, ARM64, rendering on a hardware GPU, and the 60 frames-per-second target.</p>
+      </section>
+
+      <section id="performance" aria-labelledby="performance-title">
+        <p class="eyebrow">04 / Performance</p>
+        <h2 id="performance-title">Budgets that are checked, and one that is not.</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="perf-caption">
+          <table>
+            <caption id="perf-caption">From a commit shortly before the 2.2.0 tag. CI figures are from hosted runners without a GPU; the laptop is an Intel Core i5-1135G7 with Iris Xe graphics on Windows 10, median of three runs.</caption>
+            <thead><tr><th scope="col">Measure (budget)</th><th scope="col" class="num">MSVC CI</th><th scope="col" class="num">GCC 14 CI</th><th scope="col" class="num">Laptop</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mesh one chunk, finest level (≤ 85 ms)</th><td class="num">26.1 ms</td><td class="num">22.2 ms</td><td class="num">83.5 ms</td></tr>
+              <tr><th scope="row">Full world tick, 4 threads (≤ 4 ms)</th><td class="num">70 µs</td><td class="num">86 µs</td><td class="num">200 µs</td></tr>
+              <tr><th scope="row">Reverb block at 48 kHz (≤ 600 µs)</th><td class="num">10 µs</td><td class="num">12 µs</td><td class="num">36 µs</td></tr>
+              <tr><th scope="row">Main-thread mesh stalls (0)</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+              <tr><th scope="row">Frame time at 1280×720, median</th><td class="num">—</td><td class="num">software only</td><td class="num">59.2 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>On the laptop's integrated graphics the game renders about 17 frames per second at 1280×720, well short of the 60 frames-per-second target, which the project states is not verified in CI. Frame times on the software Vulkan driver are functional telemetry, not GPU performance.</p>
+      </section>
+
+      <section id="specification" aria-labelledby="specification-title">
+        <p class="eyebrow">05 / Specification</p>
+        <h2 id="specification-title">A specification ahead of the build.</h2>
+        <p>The <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.2.0/SPECIFICATION.md">specification</a> is a twenty-part design document covering numerics, geometry, generation, simulation, physics, rendering, audio, text, saves and tooling. A requirement-by-requirement review against the 2.2.0 code found the foundations sound: the integer and fixed-point math, hashing and random-number derivation match the specification with known answers asserted; the library layering, renderer data layouts, save byte layouts and the Surface Nets steps match; and the audio, music, speech and Arabic text shaping run in the game.</p>
+        <p>The larger systems are where the 2.2.0 build falls short of the document:</p>
+        <ul>
+          <li>The game's terrain is meshed from a fast analytic field rather than the specified plan-driven signed-distance graph.</li>
+          <li>The specified integer-millimetre character controller runs alongside the floating-point one rather than moving the player.</li>
+          <li>Creatures, props, hazards and most gameplay state run in a separate floating-point path, so the player sees little of the fixed-point world simulation.</li>
+          <li>The dungeon, mine and settlement planners run, but the places the player visits are hand-authored templates.</li>
+          <li>The editor cannot yet open or save a world, and quality tiers do not yet change rendering.</li>
+        </ul>
+        <p>Closing these gaps, starting with moving gameplay into the authoritative simulation, is the main open work.</p>
+      </section>
+
+      <section id="releases" aria-labelledby="releases-title">
+        <p class="eyebrow">06 / Releases</p>
+        <h2 id="releases-title">Release history.</h2>
+        <ol class="releases">
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.0">2.3.0</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge">Local build · Windows</span></div>
+            <p>Work toward the specification, including play-state persistence, a renderer depth pre-pass, quality tiers, a settings and rebinding menu, editor world loading and saving, and fuzz targets. Built locally on Windows while CI was switched off, without a recorded test run; its cross-compiler determinism has not been re-verified, and no Linux build was made.</p>
+          </li>
+          <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.2.0">2.2.0</a><time datetime="2026-12-06">6 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>The offline audio audit and its cross-compiler hash, the heavy determinism run, Linux gamepads, GPU timestamps and memory budgets, an enforced meshing budget, render reference images, and Linux release archives. The last release built and tested in CI; Windows and Linux builds with SHA-256 checksums.</p>
+          </li>
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.1.0">2.1.0</a><time datetime="2026-12-06">6 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>Native Linux support (Wayland, XCB and ALSA), deterministic multi-threaded simulation, integer rigid bodies and 3D gas grids, Vulkan 1.3 dynamic rendering, checksummed session replay, and cross-compiler hashes in CI. Windows build.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="limits" aria-labelledby="limits-title">
+        <p class="eyebrow">07 / Limitations</p>
+        <h2 id="limits-title">Known limits and open work.</h2>
+        <ul>
+          <li>The gap between the specification and the build described above.</li>
+          <li>Interactive play on a physical Linux desktop, Linux audio hardware and USB gamepads are tested by hand only.</li>
+          <li>Floods use 2.5D grids and gases coarse 3D grids, not full fluid dynamics.</li>
+          <li>Replay checksums detect corruption but are not signatures.</li>
+          <li>The specification asks for identical results on ARM64, which has never been built.</li>
+          <li>Single-player and offline only.</li>
+        </ul>
+      </section>
+
+      <section id="links" aria-labelledby="links-title">
+        <p class="eyebrow">08 / Documents</p>
+        <h2 id="links-title">Read the source material.</h2>
+        <ul class="link-list">
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.2.0/SPECIFICATION.md">Specification <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.2.0/docs/ARCHITECTURE.md">Architecture <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.2.0/docs/CONTROLS.md">Controls and tools <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.2.0/docs/REPLAY_FORMAT.md">Replay format <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.2.0/README.md#visual-gallery">Screenshot gallery <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/actions/runs/47704226712">CI run for the 2.2.0 tag <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="/projects/takx/"><small>← Previous project</small><b>TAKX Audio Codec</b></a>
+    <a class="next" href="/projects/media-player/"><small>Next project →</small><b>Media Player</b></a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="wrap footer">
+  <div>© 2026 Michael Kirkland Duncan <span>·</span> <a href="https://github.com/mkduncan/mkduncan.github.io">Website source ↗</a></div>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

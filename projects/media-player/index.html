@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Media Player | Michael Kirkland Duncan</title>
+  <meta name="description" content="Media Player: a keyboard-friendly Windows video player and library browser on LibVLC and .NET 10, with optional on-device face analysis behind consent. Architecture, evaluation, verification and releases.">
+  <meta name="author" content="Michael Kirkland Duncan">
+  <meta property="og:title" content="Media Player | Michael Kirkland Duncan">
+  <meta property="og:description" content="A keyboard-friendly Windows video player and library browser with optional, consent-gated on-device face analysis and a pinned evaluation harness.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Michael Kirkland Duncan">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://mkduncan.github.io/projects/media-player/">
+  <meta property="og:image" content="https://mkduncan.github.io/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101820">
+  <link rel="canonical" href="https://mkduncan.github.io/projects/media-player/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>
+    // Apply the saved theme, or the system theme, before first paint. Without JavaScript the stylesheet follows the system theme.
+    var t = null;
+    try { t = localStorage.getItem('mkduncan-theme'); } catch (e) { /* storage unavailable */ }
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261208b">
+  <link rel="stylesheet" href="/project.css?v=20261208b">
+  <script src="/app.js?v=20261208" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Media Player",
+        "description": "A keyboard-friendly Windows video player and media library browser built on LibVLC and .NET 10, with optional on-device face analysis.",
+        "codeRepository": "https://github.com/mkduncan/Media-Player",
+        "programmingLanguage": "C#",
+        "runtimePlatform": ".NET 10",
+        "license": "https://opensource.org/licenses/MIT",
+        "version": "1.3.1",
+        "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://mkduncan.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://mkduncan.github.io/#work" },
+          { "@type": "ListItem", "position": 3, "name": "Media Player", "item": "https://mkduncan.github.io/projects/media-player/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="/" aria-label="Michael Kirkland Duncan, home">
+      <span class="monogram" aria-hidden="true">MK<span>D</span></span>
+      <span class="brand-text">Michael Duncan<small>Engineering portfolio</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/#work">Projects</a>
+      <a href="/#apps">Apps</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#expertise">Expertise</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <a class="nav-resume" href="/assets/resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Media Player</span></nav>
+
+  <section class="p-hero" aria-labelledby="page-title">
+    <div>
+      <div class="project-kicker"><span>NATIVE DESKTOP APPLICATION</span><span>C# · .NET 10 · MIT</span></div>
+      <h1 id="page-title">Media Player</h1>
+      <p class="lede">A keyboard-friendly video player and library browser for Windows 10 and 11, built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist. Optional face analysis runs entirely on the device, stays off until the user consents, and is measured by an evaluation harness with pinned data and enforced accuracy floors.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/mkduncan/Media-Player">Source on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.1">Release 1.3.1 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <figure class="shot-frame">
+      <img src="/assets/media-player.webp" width="1120" height="630" alt="Media Player main window in its dark theme: a playlist with duration, resolution and codec columns on the left, a fractal video playing on the right, and transport controls along the bottom.">
+      <figcaption>Main window, dark theme. Screenshot from the repository.</figcaption>
+    </figure>
+  </section>
+
+  <div class="facts" role="list" aria-label="Key figures">
+    <div role="listitem"><strong>409</strong><small>xUnit test cases passing in the recorded v1.3.1 run (315 test methods)</small></div>
+    <div role="listitem"><strong>21 of 21</strong><small>Face-analysis accuracy floors passed, measured on one laptop</small></div>
+    <div role="listitem"><strong>0 of 30</strong><small>Interactive controls without an accessible name in the release check</small></div>
+    <div role="listitem"><strong>47</strong><small>Video and animated-image file types accepted for playback</small></div>
+  </div>
+  <p class="facts-note">Figures are from the repository at release 1.3.1 and its verification log. Release 1.3.1 was built and tested locally while GitHub Actions was paused.</p>
+
+  <div class="p-layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#player">The player</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#faces">Face analysis</a></li>
+        <li><a href="#evaluation">Evaluation</a></li>
+        <li><a href="#verification">Verification</a></li>
+        <li><a href="#releases">Releases</a></li>
+        <li><a href="#limits">Limitations</a></li>
+        <li><a href="#links">Documents</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+
+      <section id="player" aria-labelledby="player-title">
+        <p class="eyebrow">01 / The player</p>
+        <h2 id="player-title">A library-first player, driven from the keyboard.</h2>
+        <p>Playback goes through LibVLC: play and pause, live seek scrubbing with time previews, 5- and 30-second jumps, speeds from 0.25× to 4×, a volume normalizer or ReplayGain, subtitle and audio track menus, rotation, four display modes and shuffle and repeat modes. An unplayable file is skipped with a status notice, and playback stops after repeated failures instead of looping through a broken folder.</p>
+        <p>Files can be added one at a time, as whole folders, or by drag and drop. Folders are enumerated and probed with <code>ffprobe</code> in the background with live progress and cancellation, and a per-volume SQLite cache means a rescan only probes new or changed files. Without FFmpeg the player still works; the metadata columns and thumbnails stay empty and a banner explains how to install it.</p>
+        <ul>
+          <li><strong>Playlist.</strong> 19 default and 42 extended metadata columns, drag-reorderable and hideable, with a multi-level sort of up to three keys. The visible, filtered order is always the play order.</li>
+          <li><strong>Filtering.</strong> <kbd>Ctrl</kbd>+<kbd>F</kbd> filters by field, with <code>;</code>-separated clauses, <code>tag:value</code> aliases and numeric ranges.</li>
+          <li><strong>Thumbnails.</strong> Details, Thumbnails and Hidden views. Visible rows load first, and the disk cache is capped at 2 GB with least-recently-used pruning.</li>
+          <li><strong>Import and export.</strong> M3U, M3U8, XSPF and JSON, with local-only path validation, atomic writes, size and entry limits, and XSPF parsed with DTDs prohibited.</li>
+          <li><strong>Keyboard.</strong> 19 shortcuts in five groups, listed in an F1 reference dialog. Single-key shortcuts are ignored while the user types in the filter box.</li>
+          <li><strong>Themes and accessibility.</strong> Five themes with matching title bars and menus, vector icons, complete keyboard navigation, accessible names on every control, and a seek bar that exposes the native UI Automation slider role with a formatted position.</li>
+        </ul>
+        <div class="gallery">
+          <figure class="shot-frame">
+            <img src="/assets/projects/media-player-thumbnails-filter.webp" width="1120" height="626" loading="lazy" alt="Thumbnails view filtered by codec h264, showing four abstract test clips: a radial gradient, a Mandelbrot fractal, a colour gradient and SMPTE colour bars.">
+            <figcaption>Thumbnails view filtered by codec.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="/assets/projects/media-player-light-theme.webp" width="1120" height="626" loading="lazy" alt="Light theme with metadata columns for audio presence and video codec, and a cellular-automaton clip playing.">
+            <figcaption>Light theme with extended metadata columns.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="architecture" aria-labelledby="architecture-title">
+        <p class="eyebrow">02 / Architecture</p>
+        <h2 id="architecture-title">One serialized work queue, recoverable storage, strict builds.</h2>
+        <p>The application is a single WinForms project organized by concern (<code>App</code>, <code>UI</code>, <code>Playback</code>, <code>Playlist</code>, <code>Library</code>, <code>Infrastructure</code>, <code>FaceAnalysis</code>), with an xUnit test project and a separate evaluation tool. Code that does not need WinForms lives in standalone types so it can be unit-tested, and playback sits behind an interface with LibVLC as its implementation.</p>
+        <h3>Background work</h3>
+        <p>A <code>BackgroundWorkCoordinator</code> runs media scans, thumbnail generation, cache cleanup and face scans through one serialized, cancellable queue. Cancelling a job kind drains its queued items and cancels the active token in one step, and new folder additions queue behind an active scan instead of cancelling it. Controls are touched only on the UI thread, playback commands are serialized, and the playlist lock is never held across an <code>await</code>. LibVLC callbacks never call back into LibVLC; they post work to the UI thread.</p>
+        <h3>Single instance</h3>
+        <p>A per-user mutex decides which process is first. A second launch forwards its file arguments to the running window over a named pipe restricted to the current user, with limits on path count and total payload and a 10-second read timeout.</p>
+        <h3>Storage</h3>
+        <p>The playlist database is SQLite in WAL mode at schema version 4 and upgrades the 1.0, 1.1 and 1.2 schemas automatically. A separate per-volume cache holds probe and face-scan results, using TRUNCATE journaling on network paths. If either database is found to be corrupt, at open or later, it is quarantined under a timestamped name and rebuilt with a status notice. Settings are saved atomically through a temporary file.</p>
+        <h3>Build and packaging</h3>
+        <p>Builds treat warnings as errors with the latest analyzers, enforce code style, check arithmetic for overflow and are deterministic, with package versions managed centrally. The release is a self-contained single-file <code>win-x64</code> executable with LibVLC embedded, so no runtime needs to be installed; the license and third-party notices ship beside it.</p>
+      </section>
+
+      <section id="faces" aria-labelledby="faces-title">
+        <p class="eyebrow">03 / Face analysis</p>
+        <h2 id="faces-title">Optional, on the device, and behind consent.</h2>
+        <p>Every face feature is off by default and runs on the local CPU through ONNX Runtime. There are separate switches for detection, age and gender, race and ethnicity, auto-scanning new videos, and linking subjects across videos. Nothing is downloaded until the user accepts a first-use notice that explains storage, clearing, model licenses and the user's legal responsibilities; the code checks consent before any switch is turned on and before a playlist scan, and switches restored from an older profile stay suspended until consent is given.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="models-caption">
+          <table>
+            <caption id="models-caption">Models are downloaded on demand and checked against a hard-coded SHA-256 before they are cached and every time a session opens. Unknown files fail closed.</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Role</th><th scope="col" class="num">Size</th><th scope="col">License</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">YuNet (OpenCV Zoo)</th><td>Default face detector</td><td class="num">~233 KB</td><td>MIT</td></tr>
+              <tr><th scope="row">SFace (OpenCV Zoo)</th><td>Default identity embeddings for grouping</td><td class="num">~37 MB</td><td>Apache-2.0</td></tr>
+              <tr><th scope="row">InsightFace buffalo_l</th><td>Age and gender, fallback detector; only if age and gender is on</td><td class="num">~288 MB</td><td>Non-commercial research only</td></tr>
+              <tr><th scope="row">FairFace</th><td>Race, gender and age buckets; only if those estimates are on</td><td class="num">~81 MB</td><td>No published license</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Default detection and subject grouping need neither of the restricted models.</p>
+        <h3>From frames to subjects</h3>
+        <ol class="pipeline">
+          <li><b>Sample</b><span>Bursts of three frames spread across the whole clip, up to 300 frames, streamed so that at most one decoded frame is in memory. Rotation, aspect ratio, letterboxing, HDR and full-range video are normalized first.</span></li>
+          <li><b>Detect</b><span>A full-frame YuNet pass plus an overlapping 2×2 tile pass for small faces during scans; a single pass during live playback, with smoothing and an on-screen warning if capture returns black frames.</span></li>
+          <li><b>Score quality</b><span>Each aligned face is scored for focus, exposure, contrast, detector confidence, pose and occlusion.</span></li>
+          <li><b>Track and cluster</b><span>Tracklets are built within each shot, first by overlap and then by embedding, and clustered with quality-weighted average linkage. Faces from the same frame can never be merged, and a cluster needs enough evidence to become a subject.</span></li>
+          <li><b>Estimate attributes</b><span>Calibrated estimates with abstention: a result below its confidence threshold is reported as uncertain, and search returns only confident results unless asked otherwise. The outputs are statistical estimates, not self-identified attributes.</span></li>
+        </ol>
+        <h3>Privacy and clearing</h3>
+        <p>Face embeddings are encrypted at rest for the current Windows user with DPAPI, and the schema 4 migration re-encrypts blobs written in plain text by older versions. Subject names stay searchable. <strong>Tools › Clear Face Data</strong> cancels any running scan, deletes subjects, embeddings and face tags with SQLite secure delete and a vacuum, and verifies that the write-ahead log was truncated. Clearing or replacing the playlist does not delete face subjects. The documentation states what deletion cannot reach, such as SSD wear-levelled blocks, shadow copies and files exported earlier.</p>
+      </section>
+
+      <section id="evaluation" aria-labelledby="evaluation-title">
+        <p class="eyebrow">04 / Evaluation</p>
+        <h2 id="evaluation-title">Measured on pinned data, gated by floors.</h2>
+        <p>The FaceEval tool measures detection, attributes and grouping on held-out data. Its FairFace data is pinned to a fixed dataset revision and checked against a committed manifest of 2,342 source files, the calibration constants were fitted on a split that the test set does not overlap, and it refuses to write an official record from a working tree with uncommitted changes.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="eval-caption">
+          <table>
+            <caption id="eval-caption">Official v1.3.1 run on a clean commit. Attribute test set: 700 FairFace validation images, 684 eligible after the quality gate. Timing is from one Intel Core i5-1135G7 laptop on the CPU and is provisional.</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Detection F1, scan mode</th><td>85.7% (precision 83.5%, recall 88.0%; no false positives on negative scenes)</td></tr>
+              <tr><th scope="row">Detection F1, live mode</th><td>77.2% (precision 86.1%, recall 70.0%)</td></tr>
+              <tr><th scope="row">Detector speed</th><td>3.22 frames/s tiled scan · 12.16 frames/s live</td></tr>
+              <tr><th scope="row">Gender</th><td>97.0% accurate on the 91.1% it answers; 92.4% overall; calibration error 0.006</td></tr>
+              <tr><th scope="row">Race and ethnicity (7 classes)</th><td>81.1% accurate on the 74.8% it answers; 69.5% overall; calibration error 0.033</td></tr>
+              <tr><th scope="row">Age (9 buckets)</th><td>62.8% accurate on the 85.0% it answers; 94.8% within one bucket; mean error 4.72 years</td></tr>
+              <tr><th scope="row">Subject grouping</th><td>12 of 12 subjects, no spurious or dropped clusters (synthetic clips; see below)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A committed file defines 21 accuracy floors, including detection F1 and recall, gender, race and age accuracy and coverage, calibration-error ceilings and grouping F1. After release 1.3.0 had lowered them, they were restored to at least the 1.2.0 levels. The official run passed all 21; the 1.3.0 configuration fails them; and a deliberately raised floor made the check fail with a non-zero exit code, which shows the gate can fail.</p>
+        <div class="callout">
+          <span class="eyebrow">Read with care</span>
+          <p>The grouping score saturates: each synthetic subject is built from one portrait, so the test cannot separate recognition models on real footage. Detection is measured on synthetic collages. All speeds come from a single laptop. Four changes after 1.3.0 were evaluated one at a time on clean commits, and the records are in the repository.</p>
+        </div>
+      </section>
+
+      <section id="verification" aria-labelledby="verification-title">
+        <p class="eyebrow">05 / Verification</p>
+        <h2 id="verification-title">What was run, and on which build.</h2>
+        <div class="callout">
+          <span class="eyebrow">Release 1.3.1 · local build</span>
+          <p>GitHub Actions was paused for this release. Every build, test run, evaluation and smoke test was run on a clean committed tree and recorded in the repository's <a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/docs/VERIFICATION.md">verification log</a>. The release carries no CI or provenance attestations.</p>
+        </div>
+        <ul>
+          <li><strong>Build:</strong> Release configuration with zero warnings and zero errors.</li>
+          <li><strong>Tests:</strong> the full, unfiltered xUnit suite passed 409 of 409 test cases with none skipped. Coverage was 64.46% of lines and 50.05% of branches.</li>
+          <li><strong>Package:</strong> the published zip's SHA-256 matches the checksum attached to the release, and a smoke test started the extracted executable, reached the ready state and shut it down cleanly.</li>
+          <li><strong>Clean-profile check:</strong> an automated two-session UI Automation pass on the released zip found consent off and no model downloads by default, 30 interactive controls with none unnamed, a scan blocked when consent was declined, only the MIT and Apache-2.0 models used when it was accepted, an encrypted stored embedding, face subjects kept when the playlist was cleared, and the face tables emptied by Clear Face Data.</li>
+          <li><strong>Revert proofs:</strong> for the privacy and data-loss fixes, each guarding test was shown to fail with its fix reverted, 18 in all.</li>
+        </ul>
+        <p>Not covered for 1.3.1: the NuGet vulnerability audit (the build used an offline package cache with the audit off), CodeQL scanning, timing on a second machine, grouping on real footage, and a listening pass with a screen reader; only the UI Automation tree was checked by script.</p>
+        <div class="callout">
+          <span class="eyebrow">Release 1.2.0 · CI build</span>
+          <p>The last release built by GitHub Actions. Its CI ran a vulnerable-package gate, a warnings-as-errors build, the tests with zero skipped, and a FaceEval accuracy-floor check, and its release workflow built, tested and published the package.</p>
+        </div>
+      </section>
+
+      <section id="releases" aria-labelledby="releases-title">
+        <p class="eyebrow">06 / Releases</p>
+        <h2 id="releases-title">Release history.</h2>
+        <ol class="releases">
+          <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.1">1.3.1</a><time datetime="2026-12-08">8 Dec 2026</time><span class="badge">Local build</span></div>
+            <p>Fixes the privacy and data-loss defects found in review, restores the accuracy floors, pins the evaluation data, streams frame extraction, and hardens the single-instance pipe and thumbnail cache. Supersedes 1.3.0.</p>
+          </li>
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.0">1.3.0</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge">Local build · superseded</span></div>
+            <p>Apache-2.0 SFace as the default recognizer, the consent notice, DPAPI encryption and track menus. Built locally without a recorded test run; its release notes open with a correction pointing to 1.3.1.</p>
+          </li>
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.2.0">1.2.0</a><time datetime="2026-12-06">6 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>YuNet detector, shot-aware tracking, the Subject Manager, calibrated attributes with abstention, playlist face scanning and the FaceEval harness.</p>
+          </li>
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.1.0">1.1.0</a><time datetime="2026-12-06">6 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>Separate age, gender and race switches, the missing-FFmpeg banner, accessibility documentation and tests, and fixes for large folders.</p>
+          </li>
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.0.0">1.0.0</a><time datetime="2026-12-05">5 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>First public release: the LibVLC player, library scanning, the SQLite cache, themes, single-instance handling and optional face detection.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="limits" aria-labelledby="limits-title">
+        <p class="eyebrow">07 / Limitations</p>
+        <h2 id="limits-title">Known limits and open work.</h2>
+        <ul>
+          <li>Local files only: network URLs, UNC, device and extended paths are rejected.</li>
+          <li>No chapter navigation, resume position across restarts, equalizer, or brightness, contrast and crop filters.</li>
+          <li>Face inference runs on the CPU only. Burst sampling can miss brief appearances, and demographic outputs are approximate.</li>
+          <li>Column widths are not saved, Windows High Contrast colours are not applied, and the interface is English only.</li>
+          <li>Open work: run the dependency audit for 1.3.1's packages, raise test coverage where it is weak, and reproduce the timing on another machine.</li>
+        </ul>
+        <figure class="shot-frame">
+          <img src="/assets/projects/media-player-keyboard-shortcuts.webp" width="1120" height="626" loading="lazy" alt="The Keyboard Shortcuts dialog listing 19 bindings in five groups over the dark main window.">
+          <figcaption>The F1 keyboard shortcut reference.</figcaption>
+        </figure>
+      </section>
+
+      <section id="links" aria-labelledby="links-title">
+        <p class="eyebrow">08 / Documents</p>
+        <h2 id="links-title">Read the source material.</h2>
+        <ul class="link-list">
+          <li><a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/docs/architecture.md">Architecture <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/docs/face-analysis.md">Face analysis report <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/docs/VERIFICATION.md">Verification log <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/docs/accessibility.md">Accessibility <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/THIRD-PARTY-NOTICES.txt">Third-party notices <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="page-note">The bundled LibVLC and LibVLCSharp are licensed under the LGPL-2.1 or later. Biometric and demographic inference is regulated in some jurisdictions; the project's documentation leaves lawful use to the user.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="/projects/procedural-dungeons/"><small>← Previous project</small><b>Procedural Dungeons</b></a>
+    <a class="next" href="/projects/packer/"><small>Next project →</small><b>Packer</b></a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="wrap footer">
+  <div>© 2026 Michael Kirkland Duncan <span>·</span> <a href="https://github.com/mkduncan/mkduncan.github.io">Website source ↗</a></div>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

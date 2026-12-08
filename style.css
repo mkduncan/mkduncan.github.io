@@ -623,6 +623,21 @@ p.project-link {
   gap: 12px;
 }
 
+.project-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-links a {
+  color: var(--accent);
+  padding-block: 5px;
+}
+
 p.project-link span {
   color: var(--subtle);
   font-weight: 500;

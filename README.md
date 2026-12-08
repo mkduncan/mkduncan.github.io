@@ -8,11 +8,13 @@ It is a static site: plain HTML, CSS and a small script, with no framework, buil
 
 | Path | Purpose |
 |---|---|
-| `index.html` | All page content: open-source projects, mobile apps, experience, expertise and contact. |
+| `index.html` | Main page: open-source projects, mobile apps, experience, expertise and contact. |
+| `projects/<name>/index.html` | One detail page per open-source project (Packer, TAKX, Procedural Dungeons, Media Player): design, verification, benchmarks, releases and limitations. |
 | `style.css` | Layout, dark and light themes, print and reduced-motion styles. |
+| `project.css` | Extra components for the project pages (contents list, tables, release timeline); uses the tokens in `style.css`. |
 | `app.js` | Theme toggle and project filters. |
 | `404.html` | Not-found page served by GitHub Pages. |
-| `robots.txt`, `sitemap.xml` | Crawler instructions and the one-page sitemap. Update `lastmod` when the content changes. |
+| `robots.txt`, `sitemap.xml` | Crawler instructions and the sitemap of the main page and project pages. Update `lastmod` when a page's content changes. |
 | `favicon.ico` | Icon fallback for browsers and crawlers that do not use the SVG icon. |
 | `assets/` | SVG and touch icons, social preview image, project screenshots, app artwork and `resume.pdf`. |
 | `resume/resume.html` | Source for the résumé PDF. |
