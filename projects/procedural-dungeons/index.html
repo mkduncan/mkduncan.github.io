@@ -207,6 +207,10 @@
         <p>A final job compared the three compilers' hash files byte for byte and failed on any difference. Each compiler job also recorded and replayed a headless session and a game session, checked performance budgets, and confirmed that different seeds give different results.</p>
         <p>The Linux jobs launched the game, the editor and the workbench under both Xvfb (XCB) and headless Weston (Wayland), smoke-tested the packaged Linux release, and ran offscreen render tests on Mesa's software Vulkan driver with the validation layers required. A sanitizer job ran the test gates under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer, and clang-format and clang-tidy ran with warnings as errors.</p>
         <p>Not in the 2.2.0 CI: thread sanitizer, fuzzing, ARM64, rendering on a hardware GPU, and the 60 frames-per-second target.</p>
+        <div class="callout">
+          <span class="eyebrow">Release 2.3.1 · local build</span>
+          <p>The current release was tested on one Windows laptop, not in CI. Its hashes matched between MSVC and clang-cl, two compilers that share the same Windows runtime, which is a much weaker check than the 2.2.0 comparison across Windows and Linux standard libraries. Cross-platform determinism has not been re-verified since 2.2.0.</p>
+        </div>
       </section>
 
       <section id="performance" aria-labelledby="performance-title">
@@ -240,13 +244,18 @@
           <li>The dungeon, mine and settlement planners run, but the places the player visits are hand-authored templates.</li>
           <li>The editor cannot yet open or save a world, and quality tiers do not yet change rendering.</li>
         </ul>
-        <p>Closing these gaps, starting with moving gameplay into the authoritative simulation, is the main open work.</p>
+        <p>Release 2.3.1 closes part of this. The integer-millimetre controller now moves the player on a fixed step, and planner rooms and cave passages are carved into the single signed-distance field that meshing and collision share. The terrain distance itself is still computed in single-precision floating point rather than the specified integer millimetres, and creatures and props still run outside the fixed-point simulation.</p>
+        <p>Closing the remaining gaps, starting with moving gameplay into the authoritative simulation, is the main open work.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.1">2.3.1</a><time datetime="2026-12-08">8 Dec 2026</time><span class="badge">Local build · Windows</span></div>
+            <p>The player now moves only through the integer-millimetre controller on a fixed 20 Hz step, gas is conserved when regions change level of detail, distant terrain and GPU memory eviction are restored, and an unsound meshing shortcut from 2.3.0 was reverted. Saves moved to a new version that does not load 2.2.0 saves. Built and tested locally on one Windows laptop while CI was switched off: all eight test gates passed with MSVC, and the world, simulation and audio hashes matched between MSVC and clang-cl. There was no Linux build, sanitizer run or Vulkan validation run, and the raw test logs are not in the repository. Windows download with SHA-256 checksums.</p>
+          </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.0">2.3.0</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge">Local build · Windows</span></div>
             <p>Work toward the specification, including play-state persistence, a renderer depth pre-pass, quality tiers, a settings and rebinding menu, editor world loading and saving, and fuzz targets. Built locally on Windows while CI was switched off, without a recorded test run; its cross-compiler determinism has not been re-verified, and no Linux build was made.</p>

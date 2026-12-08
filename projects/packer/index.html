@@ -241,13 +241,21 @@
           <li><strong>Coverage:</strong> 94% of first-party functions and 87% of lines.</li>
           <li><strong>Release assets:</strong> SHA-256 checksums for every archive and an SPDX software bill of materials for each package.</li>
         </ul>
-        <p>Not covered for 0.2.1: sanitizers on Linux, thread sanitizer, macOS, and interactive Linux desktop sessions. GitHub Actions has since been paused, so the scheduled fuzzing campaign is not currently running; the next release is to be built and tested locally with its runs recorded.</p>
+        <p>Not covered for 0.2.1: sanitizers on Linux, thread sanitizer, macOS, and interactive Linux desktop sessions. GitHub Actions has since been paused, so the scheduled fuzzing campaign is not currently running.</p>
+        <div class="callout">
+          <span class="eyebrow">Unreleased work on main · local runs</span>
+          <p>Fixes merged since 0.2.1 were verified locally on one laptop while CI is paused, with each run recorded in the repository: 706 of 706 tests on Windows with clang-cl and with MSVC, AddressSanitizer and UndefinedBehaviorSanitizer builds, replay of nine fuzz corpora, the core suite on Linux with GCC 15, and a ThreadSanitizer run over the stress, determinism and parallel tests. Archives from clang-cl and MSVC builds came out byte-identical on one and eight threads for all seven profiles. None of this is in a release yet.</p>
+        </div>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/tree/main">Unreleased</a><time datetime="2026-12-08">8 Dec 2026</time><span class="badge">Local runs · main</span></div>
+            <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, three more fuzz targets and six more reference archives written by the released binaries. Archive format 1.1 is unchanged. The next release waits until the Linux GUI and fully static musl builds can be produced.</p>
+          </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">0.2.1</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>A deterministic mode that omits file timestamps, new formatting and coverage jobs in CI, gating fuzzing split into deterministic replay plus scheduled campaigns, and test reliability fixes. No archive format or method changes. Windows and Linux binaries with checksums and SBOMs.</p>
@@ -264,7 +272,7 @@
         <p class="eyebrow">07 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li><strong>Deterministic output:</strong> as the 0.2.1 release notes state, deterministic archive creation has known defects (an owner and group name lookup on Linux, and how the Zopfli work budget is shared across threads). Fixes are in progress and not yet verified in a released build.</li>
+          <li><strong>Deterministic output:</strong> as the 0.2.1 release notes state, deterministic archive creation has known defects (an owner and group name lookup on Linux, and how the Zopfli work budget is shared across threads). The fixes are on main and verified locally, but not yet in a release.</li>
           <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract.</li>
           <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are.</li>
           <li>Extraction writes files on one thread, and archive creation cannot be resumed after an interruption.</li>
