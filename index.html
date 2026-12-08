@@ -180,9 +180,10 @@
           <p>Results are reported by the repository for eight 15-second commercial music excerpts (22.84 MB of PCM) at the −p4m preset, with FLAC −8 encoded through FFmpeg. They are specific to that corpus and are not a general codec ranking. The repository includes the benchmark script and a second table on synthetic files that anyone can regenerate.</p>
           <p>The TAK-X codec and audio I/O libraries are standalone and MIT-licensed, with a CMake package. The TAK-compatible layer extends takdecomp and FFmpeg's TAK decoder and stays under the LGPL. For release 2.1.1, CI checked it against the official TAK 2.3.3 binary with 810 encoder and 270 decoder cross-checks. It is an independent project, not affiliated with TAK's author.</p>
           <p>Release 2.1.1 was built and tested in CI on seven platform and compiler targets: Linux on x64 with GCC and Clang, Linux on ARM64 and 32-bit x86, macOS on ARM64, and Windows on x64 and x86 with MSVC, plus an ASan and UBSan job that decodes mutated streams. It ships prebuilt binaries for Linux, macOS and Windows, and adds a written specification of the TAK-X format with conformance test vectors. No third-party libraries are linked; FFmpeg is an optional runtime helper for extra formats.</p>
+          <p>Version 2.2.1 (December 2026) fixes memory-safety and input-validation defects found in review, makes the format specification self-contained, and adds an independent reference decoder that is checked against the conformance vectors. It was built and tested locally on Windows while CI was paused, with every run recorded in the repository, and ships Windows x64 and x86 binaries.</p>
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec#benchmarks">Benchmark tables ↗</a>
           <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/main/docs/TAKX_FORMAT.md">Format specification ↗</a>
-          <a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.1.1">Release 2.1.1 ↗</a>
+          <a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.2.1">Release 2.2.1 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/TAKX-Audio-Codec">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
@@ -224,17 +225,17 @@
         <h3><a href="https://github.com/mkduncan/Media-Player">Media Player <span aria-hidden="true">↗</span></a></h3>
         <p>A keyboard-friendly Windows video player and library browser built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist with M3U, XSPF and JSON import and export.</p>
         <div class="project-stats">
-          <div><strong>310+</strong><small>xUnit test cases passing in the v1.2.0 CI</small></div>
+          <div><strong>400+</strong><small>xUnit test cases passing in the recorded v1.3.1 run</small></div>
           <div><strong>.NET 10</strong><small>Self-contained single-file release</small></div>
         </div>
         <ul class="tags" aria-label="Technologies"><li>C#</li><li>.NET 10</li><li>WinForms</li><li>LibVLC</li><li>SQLite</li><li>ONNX Runtime</li></ul>
         <details>
           <summary>Engineering details</summary>
-          <p>The build treats warnings as errors with the latest analyzers and checked arithmetic, and the CI configuration fails on any dependency with a known vulnerability. Release 1.2.0 was built by GitHub Actions behind the same gates, takes its notes from the changelog, and ships with a SHA-256 checksum and third-party license notices.</p>
+          <p>The build treats warnings as errors with the latest analyzers and checked arithmetic, and the CI configuration fails on any dependency with a known vulnerability. Release 1.2.0 was built by GitHub Actions behind the same gates. Release 1.3.1 (December 2026) was built and tested locally while CI was paused; the full test suite, a smoke test of the packaged executable and a UI Automation check of a clean profile are recorded in the repository, and it ships with a SHA-256 checksum and third-party license notices.</p>
           <p>A second launch hands its files to the running instance over a current-user named pipe, background work runs through a cancellable serialized queue, and a corrupt cache database is quarantined and rebuilt automatically. Tests run against an isolated profile and cover accessible names for screen readers.</p>
-          <p>Optional face analysis, off by default, runs entirely on the device with ONNX Runtime and SHA-256-verified model downloads. It detects faces in sampled frames, groups them into subjects, and estimates age, gender and ethnicity, marking low-confidence results as uncertain. An evaluation harness and a CI accuracy check exist; their benchmarks are still being strengthened. The models are downloaded separately and are not covered by the project's MIT license: the age and gender model is licensed for non-commercial research only, and the ethnicity model has no published license.</p>
+          <p>Optional face analysis, off by default, runs entirely on the device with ONNX Runtime and SHA-256-verified model downloads. It detects faces in sampled frames, groups them into subjects, and estimates age, gender and ethnicity, marking low-confidence results as uncertain. Nothing is downloaded until the user accepts a consent notice, and stored face embeddings are encrypted for the current Windows user. Detection and subject grouping use MIT and Apache-2.0 models. The evaluation harness runs on pinned FairFace data checked against a committed manifest, and version 1.3.1 passed accuracy floors no lower than version 1.2.0's, measured on one laptop. The optional age, gender and ethnicity models are not covered by the project's MIT license: the age and gender model is licensed for non-commercial research only, and the ethnicity model has no published license.</p>
           <a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions ↗</a>
-          <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.2.0">Release 1.2.0 ↗</a>
+          <a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.1">Release 1.3.1 ↗</a>
         </details>
         <a class="project-link" href="https://github.com/mkduncan/Media-Player">Source &amp; documentation <span aria-hidden="true">↗</span></a>
       </div>
