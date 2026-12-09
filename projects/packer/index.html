@@ -241,10 +241,10 @@
           <li><strong>Coverage:</strong> 94% of first-party functions and 87% of lines.</li>
           <li><strong>Release assets:</strong> SHA-256 checksums for every archive and an SPDX software bill of materials for each package.</li>
         </ul>
-        <p>Not covered for 0.2.1: sanitizers on Linux, thread sanitizer, macOS, and interactive Linux desktop sessions. GitHub Actions has since been paused, so the scheduled fuzzing campaign is not currently running.</p>
+        <p>Not covered for 0.2.1: sanitizers on Linux, thread sanitizer, macOS, and interactive Linux desktop sessions. The weekly fuzzing campaign is scheduled again, now that GitHub Actions is back, but has not run yet.</p>
         <div class="callout">
-          <span class="eyebrow">Unreleased work on main · local runs</span>
-          <p>Fixes merged since 0.2.1 were verified locally on one laptop while CI is paused, with each run recorded in the repository: 706 of 706 tests on Windows with clang-cl and with MSVC, AddressSanitizer and UndefinedBehaviorSanitizer builds, replay of nine fuzz corpora, the core suite on Linux with GCC 15, and a ThreadSanitizer run over the stress, determinism and parallel tests. Archives from clang-cl and MSVC builds came out byte-identical on one and eight threads for all seven profiles. None of this is in a release yet.</p>
+          <span class="eyebrow">Unreleased work on main · local runs, then CI</span>
+          <p>Fixes merged since 0.2.1 were verified locally on one laptop while CI was paused, with each run recorded in the repository: 706 of 706 tests on Windows with clang-cl and with MSVC, AddressSanitizer and UndefinedBehaviorSanitizer builds, replay of nine fuzz corpora, the core suite on Linux with GCC 15, and a ThreadSanitizer run over the stress, determinism and parallel tests. Archives from clang-cl and MSVC builds came out byte-identical on one and eight threads for all seven profiles. With CI back, the jobs carried over from 0.2.1 pass on the current main, but the jobs added since do not pass yet: Linux sanitizer and clang-tidy builds, a fully static musl build and macOS. None of this is in a release yet.</p>
         </div>
       </section>
 
@@ -253,8 +253,8 @@
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
           <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/tree/main">Unreleased</a><time datetime="2026-12-08">8 Dec 2026</time><span class="badge">Local runs · main</span></div>
-            <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, three more fuzz targets and six more reference archives written by the released binaries. Archive format 1.1 is unchanged. The next release waits until the Linux GUI and fully static musl builds can be produced.</p>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/tree/main">Unreleased</a><time datetime="2026-12-08">8 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, three more fuzz targets and six more reference archives written by the released binaries. Archive format 1.1 is unchanged. The next release waits until the new CI jobs pass.</p>
           </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">0.2.1</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge ci">CI build</span></div>

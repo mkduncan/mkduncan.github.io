@@ -99,8 +99,8 @@
       </div>
     </div>
     <figure class="shot-frame">
-      <img src="/assets/peripherallink.webp" width="1120" height="630" alt="PeripheralLink Studio's device explorer in a dark theme: simulated serial, Wi-Fi and RFC 2217 devices on the left, and two physical host devices, redacted and marked read-only, on the right.">
-      <figcaption>Studio's device explorer: simulated devices on the left, physical host devices listed read-only on the right. Screenshot from the repository, cropped.</figcaption>
+      <img src="/assets/peripherallink.webp" width="1120" height="630" alt="PeripheralLink Studio 0.1.0's device explorer in a dark theme: a simulated serial printer and a virtual Wi-Fi radio on the left, and two physical host devices, redacted and marked read-only, on the right.">
+      <figcaption>Studio's device explorer: simulated devices on the left, physical host devices listed read-only on the right. Screenshot from the repository, captured locally for version 0.1.0.</figcaption>
     </figure>
   </section>
 
@@ -108,9 +108,9 @@
     <div role="listitem"><strong>4</strong><small>Repositories: SDK, wire contract, RFC 2217 plugin, virtual-device lab</small></div>
     <div role="listitem"><strong>2 of 6</strong><small>Transport families with native I/O so far: serial and TCP/UDP</small></div>
     <div role="listitem"><strong>5</strong><small>MCP tools, limited to simulated devices unless explicitly allowed</small></div>
-    <div role="listitem"><strong>3</strong><small>Compilers in the recorded test runs: MSVC, Clang with sanitizers, GCC</small></div>
+    <div role="listitem"><strong>23</strong><small>GitHub Actions jobs passing across the four repositories on Windows, Linux and macOS</small></div>
   </div>
-  <p class="facts-note">Figures are from the published repositories at version 0.1.0 and their verification records. All runs were made locally on one laptop; CI has not run yet.</p>
+  <p class="facts-note">Figures are from the version 0.1.0 pre-releases and the CI runs on the commits they tag.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -133,7 +133,7 @@
       <section id="sdk" aria-labelledby="sdk-title">
         <p class="eyebrow">01 / The SDK</p>
         <h2 id="sdk-title">One API over six kinds of connection.</h2>
-        <p>Applications open devices through a capability-based API instead of transport-specific code. Each connection type is a provider, and out-of-tree providers load through a plugin interface. The same functions are exposed to C through a stable interface of about 30 functions, and to Java through a JNI binding compiled for Java 8 bytecode.</p>
+        <p>Applications open devices through a capability-based API instead of transport-specific code. Each connection type is a provider, and out-of-tree providers load through a plugin interface. The same functions are exposed to C through a stable interface of about 30 functions, and to Java through a JNI binding compiled for Java 8 bytecode and run on OpenJDK 17 and 21.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="providers-caption">
           <table>
             <caption id="providers-caption">Built-in providers at version 0.1.0. "Simulated" means the provider runs against the bundled reference device; native code paths are named where they exist.</caption>
@@ -157,17 +157,17 @@
         <h2 id="tools-title">A command line, a viewer, and a fenced-in MCP server.</h2>
         <ul>
           <li><strong>Command line (<code>pl-cli</code>):</strong> 14 working commands, including list, discover, inspect, connect, send, receive, monitor, simulate, verify, benchmark and doctor. Four more (virtual, fault, record and replay) are placeholders that report "not implemented". The built-in simulator binds only to loopback or reserved documentation addresses.</li>
-          <li><strong>Studio (<code>pl-studio</code>):</strong> a read-only Windows viewer that gathers providers, devices, schemas and a sample session when it starts and shows them in four tabs.</li>
+          <li><strong>Studio (<code>pl-studio</code>):</strong> a read-only Windows viewer that gathers providers, devices, schemas and a sample session when it starts and shows them in four tabs. CI builds it; it has been run only locally, to capture the screenshots.</li>
           <li><strong>MCP server (<code>pl-mcp-server</code>):</strong> JSON-RPC over standard input and output with five tools: list providers, discover devices, send a command, run a scenario and inject a fault. Writes go only to simulated devices unless the server is started with an explicit flag. Requests are capped at 64 KiB, calls are limited by a quota, every call is logged, and device output is marked as untrusted before it reaches the agent.</li>
         </ul>
         <div class="gallery">
           <figure class="shot-frame">
-            <img src="/assets/projects/peripherallink-schema-config.webp" width="1120" height="630" loading="lazy" alt="Studio's transport configuration tab: six built-in providers and the out-of-tree RFC 2217 plugin on the left, and a form generated from the plugin's JSON schema, with baud rate, data bits, flow control, host, parity, port and stop bits, on the right.">
-            <figcaption>Providers, with a form generated from the RFC 2217 plugin's JSON schema.</figcaption>
+            <img src="/assets/projects/peripherallink-schema-config.webp" width="1120" height="630" loading="lazy" alt="Studio's transport configuration tab: the six built-in providers at version 0.1.0 on the left, and a form generated from the Wi-Fi provider's JSON schema, with adapter, explicit-association and virtual fields, on the right.">
+            <figcaption>The built-in providers, with a form generated from the Wi-Fi provider's JSON schema.</figcaption>
           </figure>
           <figure class="shot-frame">
-            <img src="/assets/projects/peripherallink-traffic-console.webp" width="1120" height="630" loading="lazy" alt="Studio's traffic console: a command and response session with the simulated reference printer over TCP on the left, and a list of fault scenarios for the simulated device on the right.">
-            <figcaption>A session with the simulated reference printer, and its fault scenarios.</figcaption>
+            <img src="/assets/projects/peripherallink-traffic-console.webp" width="1120" height="630" loading="lazy" alt="Studio's startup traffic log: a read-only snapshot of a command and response session with the simulated reference printer over TCP on the left, and a list of fault scenarios for the simulated device on the right.">
+            <figcaption>A session with the simulated reference printer, recorded at start-up, and its fault scenarios.</figcaption>
           </figure>
         </div>
       </section>
@@ -182,7 +182,7 @@
           <li>Thirteen payload codecs cover the handshake and capability negotiation, cancellation, serial line settings and modem lines, USB request headers, device creation and removal, network link state and impairment, and fault injection. Strings are validated as UTF-8.</li>
           <li>Windows control codes are defined once and cross-checked at compile time against the Windows headers when they are present. Golden byte vectors pin the handshake and serial-settings encodings.</li>
         </ul>
-        <p>The specification also describes operation families that have no codec yet, including Bluetooth, Wi-Fi and parallel. A fuzzing harness is in the tree but has not been run.</p>
+        <p>The specification marks the operation families that have no codec yet, including Bluetooth, Wi-Fi and parallel, as reserved. A fuzzing harness covers the frame decoder and all thirteen codecs; it runs briefly in CI and detects crashes, not round-trip mismatches.</p>
       </section>
 
       <section id="rfc2217" aria-labelledby="rfc2217-title">
@@ -195,7 +195,7 @@
           <li>Break and purge, escaping of the Telnet command byte in both directions, a streaming parser, dual-stack address lookup, and a short probe that marks a silent server as unverified instead of hanging.</li>
           <li>C++ exceptions are converted to error codes before they can cross the C interface.</li>
         </ul>
-        <p>It has been tested against its own loopback test server and the in-process simulator, not yet against a third-party RFC 2217 server or real serial hardware.</p>
+        <p>Besides its own loopback test server and the simulator, CI tests it against the upstream ser2net 4.6.0 server on Linux, bridged to a pseudo-terminal with a scripted device on the far end: 27 of 27 checks, including COM-port negotiation and a literal 0xFF byte in both directions. A fuzz target feeds each input to the parser whole and byte by byte and fails if the results differ. It has not been run against real serial hardware.</p>
       </section>
 
       <section id="lab" aria-labelledby="lab-title">
@@ -203,28 +203,28 @@
         <h2 id="lab-title">Virtual devices, and drivers still in prototype.</h2>
         <p><a href="https://github.com/mkduncan/PeripheralLink-Virtualization">PeripheralLink-Virtualization</a> is the most experimental of the four repositories.</p>
         <ul>
-          <li><strong>Linux:</strong> a bridge that opens a real pseudo-terminal in raw mode and answers as a simple device. A verification script checks it three ways (with <code>stty</code>, an independent Python client and <code>pl-cli</code>) and then sends TCP traffic across a virtual Ethernet pair between two unprivileged network namespaces. That run passed and is recorded with its packet counters.</li>
+          <li><strong>Linux:</strong> a bridge that opens a real pseudo-terminal in raw mode and answers as a simple device. A verification script checks it three ways (with <code>stty</code>, an independent Python client and <code>pl-cli</code>) and then sends TCP traffic across a virtual Ethernet pair between two unprivileged network namespaces. It passes in CI, with and without a 10 ms simulated network delay.</li>
           <li><strong>QEMU:</strong> a dependency-free C++23 client for the QEMU machine protocol that can add and remove character devices, network back ends and devices, query status, reset and quit. It has been tested only against a mock server.</li>
-          <li><strong>Windows drivers:</strong> prototypes of a user-mode serial driver and kernel-mode network, USB and HID drivers built on the Windows driver frameworks. Each has a platform-independent core that is compiled and unit-tested; the parts that need the Windows Driver Kit, about 1,400 lines, have not been compiled yet, and the network driver's packet path is a stub.</li>
+          <li><strong>Windows drivers:</strong> prototypes of a user-mode serial driver and kernel-mode network, USB and HID drivers built on the Windows driver frameworks. Each has a platform-independent core that is compiled and unit-tested. CI installs the Windows Driver Kit and compiles the five driver source files to object files, but nothing is linked, signed or loaded; one file still calls a function the kit's headers do not declare, so it would not link as written, and the network driver's packet path is a stub.</li>
         </ul>
         <p>Scripts for Linux USB-gadget, Bluetooth and Wi-Fi virtualization and for building QEMU guest images have been run only in their read-only preflight mode.</p>
       </section>
 
       <section id="verification" aria-labelledby="verification-title">
         <p class="eyebrow">06 / Verification</p>
-        <h2 id="verification-title">What was run, and where.</h2>
+        <h2 id="verification-title">What CI runs on every commit.</h2>
         <div class="callout">
-          <span class="eyebrow">Version 0.1.0 · local runs</span>
-          <p>Every run was made on one Windows 10 laptop, with Linux runs under WSL2, and is recorded in each repository's <code>docs/VERIFICATION.md</code> with the commit it tested. The published commits change only documentation and comments after those runs. The raw logs stay on the machine; the records are what is public.</p>
+          <span class="eyebrow">Version 0.1.0 · CI on the tagged commits</span>
+          <p>GitHub Actions builds and tests all four repositories on standard hosted runners, and every job passed on the commits the 0.1.0 tags point to. The first macOS run found undefined behaviour in the SDK's JSON value type, which was fixed before the tag.</p>
         </div>
         <ul>
-          <li><strong>SDK:</strong> 8 of 8 test suites (seven C++ suites and a JSON-schema check) with MSVC, and 8 of 8 with Clang under AddressSanitizer and UBSan; 7 of 7 C++ suites with GCC 15.2 on Linux, built by script rather than CMake; the Java binding on OpenJDK 21; and scripted checks of the CLI, loading the RFC 2217 plugin, loopback TCP and the MCP server end to end.</li>
-          <li><strong>Wire contract:</strong> the conformance suite with MSVC at the highest warning level with warnings as errors, with Clang under AddressSanitizer and UBSan, and a freestanding build and test with GCC 15.2.</li>
-          <li><strong>RFC 2217 plugin:</strong> 111 assertions with MSVC, a sanitizer run with Clang, and 108 assertions with GCC on Linux plus the SDK's provider conformance kit.</li>
-          <li><strong>Virtual-device lab:</strong> 3 of 3 suites with MSVC, Clang with sanitizers and GCC, and the live Linux pseudo-terminal and two-namespace network run.</li>
-          <li><strong>Revert proofs:</strong> for the fixes made before publication, the guarding tests were shown to fail with each fix reverted.</li>
+          <li><strong>SDK, 11 of 11 jobs:</strong> 8 of 8 test suites (seven C++ suites and a JSON-schema check) on Windows x64 and x86 with MSVC, including builds targeting Windows 7, on Linux with GCC 13, a static-runtime GCC build and Clang 19 under AddressSanitizer and UBSan, and on macOS 15 on Apple silicon and Intel. The Windows jobs also run the MCP server end to end and the Java binding on OpenJDK 17; every platform runs a loopback TCP check; three fuzz targets get a short smoke run.</li>
+          <li><strong>Wire contract, 4 of 4:</strong> freestanding C99 and C11 builds with warnings as errors, Clang 18 under AddressSanitizer and UBSan, a short fuzz run, MSVC x64 and x86, and macOS 15.</li>
+          <li><strong>RFC 2217 plugin, 6 of 6:</strong> the ser2net interop test, Clang 18 with sanitizers and a short fuzz run, Windows x64, x86 and a Windows 7 target, and macOS.</li>
+          <li><strong>Virtual-device lab, 2 of 2:</strong> 3 of 3 suites on Linux with GCC and on Windows with MSVC, the live pseudo-terminal check and the two-namespace network run on Linux, and the driver object-file compile on Windows.</li>
         </ul>
-        <p>Not covered: continuous integration (the workflows exist but have not run), physical devices, native USB, Bluetooth and Wi-Fi, Windows COM ports, the Windows drivers and their signing, live QEMU, Linux kernel virtual-device modules, macOS, Clang on Linux, leak checking, fuzzing campaigns and coverage.</p>
+        <p>Earlier local runs, recorded in each repository's <code>docs/VERIFICATION.md</code>, add the Java binding on OpenJDK 21 and revert proofs for the fixes made before publication. The fuzz runs last about a second per target; the UBSan builds report problems without failing the job; "Windows 7" means only that the executables are built for it, not that they have run on it.</p>
+        <p>Not covered: physical devices, native USB, Bluetooth and Wi-Fi, Windows COM ports, linking, signing or loading the Windows drivers, live QEMU, Linux kernel virtual-device modules, long fuzzing campaigns and coverage.</p>
       </section>
 
       <section id="status" aria-labelledby="status-title">
@@ -232,8 +232,8 @@
         <h2 id="status-title">Pre-release.</h2>
         <ol class="releases">
           <li class="current">
-            <div class="rel-head"><a href="https://github.com/mkduncan/PeripheralLink">0.1.0</a><time datetime="2026-12-08">8 Dec 2026</time><span class="badge">Published · not tagged</span></div>
-            <p>All four repositories were published under the MIT license with version 0.1.0 in their trees. There is no tagged release or binary download yet; build instructions are in each README. The RFC 2217 plugin and the virtual-device lab build only with the SDK or the wire contract checked out beside them.</p>
+            <div class="rel-head"><a href="https://github.com/mkduncan/PeripheralLink/releases/tag/v0.1.0">0.1.0</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge">Pre-release · source only</span></div>
+            <p>All four repositories are tagged v0.1.0 and published as GitHub pre-releases under the MIT license. The releases carry software bills of materials, a notice file and, for the SDK, SHA-256 checksums, but no binaries; build instructions are in each README. The RFC 2217 plugin and the virtual-device lab build only with the SDK or the wire contract checked out beside them, and CI checks them out from their main branches rather than from the tags.</p>
           </li>
         </ol>
       </section>
@@ -243,11 +243,11 @@
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
           <li>Four of the six transport families are simulated, and the protocol layers are tested only against the simulator.</li>
-          <li>Discovery reads the simulated device and the host's address table; its active network probe is not implemented yet.</li>
+          <li>Active discovery is a bounded TCP connect probe limited to loopback and private address ranges, at most 254 hosts. It is a library function that neither the CLI nor the MCP server calls yet, and it has been tested only against a loopback server.</li>
           <li>Studio is a read-only viewer for Windows, and four CLI commands are placeholders.</li>
-          <li>The Java binding targets Java 8 bytecode but has been run only on Java 21.</li>
+          <li>The Java binding targets Java 8 bytecode but has been run only on Java 17 and 21, and only as a 64-bit build.</li>
           <li>Several design documents describe components that are not in the code yet; the READMEs and verification records are the accurate account.</li>
-          <li>Open work: native USB, Bluetooth and Wi-Fi, compiling and testing the Windows drivers in a test-signing virtual machine, live QEMU runs, and a first CI run.</li>
+          <li>Open work: native USB, Bluetooth and Wi-Fi, linking and testing the Windows drivers in a test-signing virtual machine, live QEMU runs, binary releases and coverage.</li>
         </ul>
       </section>
 
