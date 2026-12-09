@@ -241,11 +241,20 @@
           <li><strong>Coverage:</strong> 94% of first-party functions and 87% of lines.</li>
           <li><strong>Release assets:</strong> SHA-256 checksums for every archive and an SPDX software bill of materials for each package.</li>
         </ul>
-        <p>Not covered for 0.2.1: sanitizers on Linux, thread sanitizer, macOS, and interactive Linux desktop sessions. The weekly fuzzing campaign is scheduled again, now that GitHub Actions is back, but has not run yet.</p>
+        <p>Not covered for 0.2.1: sanitizers on Linux, thread sanitizer, macOS, and interactive Linux desktop sessions. The unreleased work described next adds all of these except interactive desktop sessions.</p>
         <div class="callout">
-          <span class="eyebrow">Unreleased work on main · local runs, then CI</span>
-          <p>Fixes merged since 0.2.1 were verified locally on one laptop while CI was paused, with each run recorded in the repository: 706 of 706 tests on Windows with clang-cl and with MSVC, AddressSanitizer and UndefinedBehaviorSanitizer builds, replay of nine fuzz corpora, the core suite on Linux with GCC 15, and a ThreadSanitizer run over the stress, determinism and parallel tests. Archives from clang-cl and MSVC builds came out byte-identical on one and eight threads for all seven profiles. With CI back, the jobs carried over from 0.2.1 pass on the current main, but the jobs added since do not pass yet: Linux sanitizer and clang-tidy builds, a fully static musl build and macOS. None of this is in a release yet.</p>
+          <span class="eyebrow">Unreleased work on main · CI</span>
+          <p>All 17 CI jobs pass on the current main, which is not yet released.</p>
         </div>
+        <ul>
+          <li><strong>Tests:</strong> 710 of 710 on the Windows release, MSVC, C++26, debug and coverage builds; 701 of 701 on Linux with GCC 14 and the GUI and with Clang 19; 661 of 661 for the static core and a fully static musl build; and 660 of 660 on macOS 15 on Apple silicon, command line and engine only.</li>
+          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, AddressSanitizer with LeakSanitizer and UBSan on Linux, and ThreadSanitizer on Linux over the full suite, with no reports. The Windows debug build also checks for heap leaks.</li>
+          <li><strong>Reference archives:</strong> 166, including archives written by the released 0.1.0, 0.2.0 and 0.2.1 binaries and a set covering all 49 compiled methods, must extract bit-exactly.</li>
+          <li><strong>Determinism:</strong> archives are byte-identical between clang-cl and MSVC builds on one and eight threads for all seven profiles.</li>
+          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run, and a separate workflow fuzzed each target for five minutes on Windows and on Linux, about 27 million executions in total, with no crashes, hangs or timeouts.</li>
+          <li><strong>Coverage:</strong> 87.5% of lines, 94.6% of functions and 74.6% of branches in <code>src/</code>.</li>
+        </ul>
+        <p>These changes were first verified locally while CI was paused, and that record is kept in the repository.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
@@ -253,8 +262,8 @@
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
           <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/tree/main">Unreleased</a><time datetime="2026-12-08">8 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, three more fuzz targets and six more reference archives written by the released binaries. Archive format 1.1 is unchanged. The next release waits until the new CI jobs pass.</p>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/tree/main">Unreleased</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, macOS support for the command line and engine, a fully static musl Linux build, three more fuzz targets and 75 more reference archives. Archive format 1.1 is unchanged. All CI jobs pass; it has not been tagged as a release yet.</p>
           </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">0.2.1</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -272,12 +281,12 @@
         <p class="eyebrow">07 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li><strong>Deterministic output:</strong> as the 0.2.1 release notes state, deterministic archive creation has known defects (an owner and group name lookup on Linux, and how the Zopfli work budget is shared across threads). The fixes are on main and verified locally, but not yet in a release.</li>
+          <li><strong>Deterministic output:</strong> as the 0.2.1 release notes state, deterministic archive creation has known defects (an owner and group name lookup on Linux, and how the Zopfli work budget is shared across threads). The fixes are on main and pass CI, but are not yet in a release.</li>
           <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract.</li>
           <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are.</li>
           <li>Extraction writes files on one thread, and archive creation cannot be resumed after an interruption.</li>
           <li>Third-party decoders run in the same process, not in a sandbox.</li>
-          <li>The GUI has no screen-reader support or complex-script text shaping, release binaries are unsigned, and macOS is untested.</li>
+          <li>The GUI has no screen-reader support or complex-script text shaping, release binaries are unsigned, and macOS is tested only for the command line and engine on unreleased main.</li>
         </ul>
       </section>
 
