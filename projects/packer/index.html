@@ -43,7 +43,7 @@
         "codeRepository": "https://github.com/mkduncan/Packer",
         "programmingLanguage": "C++",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -94,8 +94,8 @@
       <h1 id="page-title">Packer</h1>
       <p class="lede">A lossless archiver that looks inside files before compressing them. It recognises formats, unpacks containers and existing compression layers back to the raw data whenever it can rebuild the original compressed bytes exactly, deduplicates across files, and chooses a filter and codec pipeline for each block. Every transform is inverted and compared with the original before it is used. It ships as a scriptable command-line tool and a native desktop GUI.</p>
       <div class="hero-actions">
-        <a class="button primary" href="https://github.com/mkduncan/Packer/tree/v0.2.1">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">Release 0.2.1 <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="https://github.com/mkduncan/Packer/tree/v0.2.2">Source on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Packer/releases/tag/v0.2.2">Release 0.2.2 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -107,10 +107,10 @@
   <div class="facts" role="list" aria-label="Key figures">
     <div role="listitem"><strong>6 of 6</strong><small>Benchmark corpora where the Maximum profile made the smallest archive</small></div>
     <div role="listitem"><strong>−7.7%</strong><small>Archive size versus 7-Zip −mx=9 on the public Silesia corpus</small></div>
-    <div role="listitem"><strong>650+</strong><small>Automated tests passing in CI for release 0.2.1</small></div>
-    <div role="listitem"><strong>91</strong><small>Reference archives that must keep extracting bit-exactly</small></div>
+    <div role="listitem"><strong>700+</strong><small>Automated tests passing in CI for release 0.2.2</small></div>
+    <div role="listitem"><strong>166</strong><small>Reference archives that must keep extracting bit-exactly</small></div>
   </div>
-  <p class="facts-note">Benchmarks were measured on version 0.2.0 on one laptop and favour ratio over speed. Test figures are from the CI run on the 0.2.1 release commit.</p>
+  <p class="facts-note">Benchmarks were measured on version 0.2.0 on one laptop and favour ratio over speed. Test figures are from the CI run on the 0.2.2 release commit.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -175,13 +175,13 @@
       <section id="format" aria-labelledby="format-title">
         <p class="eyebrow">03 / Archive format</p>
         <h2 id="format-title">A format written down to be read for decades.</h2>
-        <p>The <a href="https://github.com/mkduncan/Packer/blob/v0.2.1/docs/format/format-v1.md">format specification</a> and a separate document of method bitstreams define the <code>.pkra</code> file:</p>
+        <p>The <a href="https://github.com/mkduncan/Packer/blob/v0.2.2/docs/format/format-v1.md">format specification</a> and a separate document of method bitstreams define the <code>.pkra</code> file:</p>
         <ul>
           <li>Little-endian integers and minimal variable-length integers, so every value has exactly one encoding; readers must reject anything else.</li>
           <li>A 64-byte header, an optional encryption record, the blocks, a primary index, an optional byte-identical secondary index and a 64-byte trailer that detects truncation and appended data. A corrupt primary index falls back to the copy with a warning.</li>
           <li>Each block repeats its index descriptor and carries its own checksums, so a salvage tool can find blocks without the index. A block pipeline is up to eight stages: filters followed by exactly one codec.</li>
           <li>BLAKE3-256 digests for content and XXH3-64 checksums for structure.</li>
-          <li>Method identifiers are permanent, and an incompatible change needs a new major version. Releases 0.2.0 and 0.2.1 write format 1.1 and read 1.0 and 1.1.</li>
+          <li>Method identifiers are permanent, and an incompatible change needs a new major version. Releases 0.2.0 to 0.2.2 write format 1.1 and read 1.0 and 1.1.</li>
         </ul>
       </section>
 
@@ -228,44 +228,33 @@
 
       <section id="verification" aria-labelledby="verification-title">
         <p class="eyebrow">05 / Verification</p>
-        <h2 id="verification-title">What was tested for release 0.2.1.</h2>
+        <h2 id="verification-title">What was tested for release 0.2.2.</h2>
         <div class="callout">
-          <span class="eyebrow">Release 0.2.1 · CI build</span>
-          <p>The gating CI run on the release commit passed all ten jobs, and the tag-triggered release workflow rebuilt, retested and packaged the Windows and Linux binaries.</p>
-        </div>
-        <ul>
-          <li><strong>Tests:</strong> 656 of 656 on the Windows release and coverage builds and 645 of 645 on Linux with the GUI, on Windows (MSVC and clang-cl) and Ubuntu (GCC 14).</li>
-          <li><strong>Reference archives:</strong> 91 archives in format versions 1.0 and 1.1 must extract bit-exactly on every run.</li>
-          <li><strong>Fuzzing:</strong> six libFuzzer targets (archive reader, codecs, identification, index, profiles and transforms) with their corpora replayed deterministically in gating CI, plus randomized campaigns under AddressSanitizer in a separate workflow.</li>
-          <li><strong>Sanitizers:</strong> AddressSanitizer and UndefinedBehaviorSanitizer builds on Windows.</li>
-          <li><strong>Coverage:</strong> 94% of first-party functions and 87% of lines.</li>
-          <li><strong>Release assets:</strong> SHA-256 checksums for every archive and an SPDX software bill of materials for each package.</li>
-        </ul>
-        <p>Not covered for 0.2.1: sanitizers on Linux, thread sanitizer, macOS, and interactive Linux desktop sessions. The unreleased work described next adds all of these except interactive desktop sessions.</p>
-        <div class="callout">
-          <span class="eyebrow">Unreleased work on main · CI</span>
-          <p>All 17 CI jobs pass on the current main, which is not yet released.</p>
+          <span class="eyebrow">Release 0.2.2 · CI build</span>
+          <p>The gating CI run on the release commit passed all 17 jobs, and the tag-triggered release workflow re-ran that gate, then rebuilt, retested and packaged the Windows, Linux and static musl Linux binaries.</p>
         </div>
         <ul>
           <li><strong>Tests:</strong> 710 of 710 on the Windows release, MSVC, C++26, debug and coverage builds; 701 of 701 on Linux with GCC 14 and the GUI and with Clang 19; 661 of 661 for the static core and a fully static musl build; and 660 of 660 on macOS 15 on Apple silicon, command line and engine only.</li>
           <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, AddressSanitizer with LeakSanitizer and UBSan on Linux, and ThreadSanitizer on Linux over the full suite, with no reports. The Windows debug build also checks for heap leaks.</li>
           <li><strong>Reference archives:</strong> 166, including archives written by the released 0.1.0, 0.2.0 and 0.2.1 binaries and a set covering all 49 compiled methods, must extract bit-exactly.</li>
           <li><strong>Determinism:</strong> archives are byte-identical between clang-cl and MSVC builds on one and eight threads for all seven profiles.</li>
-          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run, and a separate workflow fuzzed each target for five minutes on Windows and on Linux, about 27 million executions in total, with no crashes, hangs or timeouts.</li>
-          <li><strong>Coverage:</strong> 87.5% of lines, 94.6% of functions and 74.6% of branches in <code>src/</code>.</li>
+          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run, and a separate workflow fuzzed each target for five minutes on Windows and on Linux on the release commit, with no crashes, hangs or timeouts.</li>
+          <li><strong>Coverage:</strong> 87.5% of lines, 94.6% of functions and 74.5% of branches in <code>src/</code>.</li>
+          <li><strong>Release assets:</strong> SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
         </ul>
-        <p>These changes were first verified locally while CI was paused, and that record is kept in the repository.</p>
+        <p>Not covered for 0.2.2: interactive Linux desktop sessions and the GUI on macOS.</p>
+        <p>Parts of 0.2.2 were first verified locally while CI was paused, and that record is kept in the repository.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
-          <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/tree/main">Unreleased</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, macOS support for the command line and engine, a fully static musl Linux build, three more fuzz targets and 75 more reference archives. Archive format 1.1 is unchanged. All CI jobs pass; it has not been tagged as a release yet.</p>
-          </li>
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.2">0.2.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, macOS support for the command line and engine, a fully static musl Linux build, three more fuzz targets and 75 more reference archives. Archive format 1.1 is unchanged. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">0.2.1</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>A deterministic mode that omits file timestamps, new formatting and coverage jobs in CI, gating fuzzing split into deterministic replay plus scheduled campaigns, and test reliability fixes. No archive format or method changes. Windows and Linux binaries with checksums and SBOMs.</p>
           </li>
@@ -281,12 +270,11 @@
         <p class="eyebrow">07 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li><strong>Deterministic output:</strong> as the 0.2.1 release notes state, deterministic archive creation has known defects (an owner and group name lookup on Linux, and how the Zopfli work budget is shared across threads). The fixes are on main and pass CI, but are not yet in a release.</li>
           <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract.</li>
           <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are.</li>
           <li>Extraction writes files on one thread, and archive creation cannot be resumed after an interruption.</li>
           <li>Third-party decoders run in the same process, not in a sandbox.</li>
-          <li>The GUI has no screen-reader support or complex-script text shaping, release binaries are unsigned, and macOS is tested only for the command line and engine on unreleased main.</li>
+          <li>The GUI has no screen-reader support or complex-script text shaping, release binaries are unsigned, and macOS is tested only for the command line and engine, and no macOS binary is published.</li>
         </ul>
       </section>
 
@@ -294,12 +282,12 @@
         <p class="eyebrow">08 / Documents</p>
         <h2 id="links-title">Read the source material.</h2>
         <ul class="link-list">
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.1/docs/format/format-v1.md">Archive format specification <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.1/docs/optimizer.md">Optimizer design <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.1/docs/benchmarks.md">Benchmarks and method <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.1/docs/known-limitations.md">Known limitations <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.1/docs/threat-model.md">Threat model <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.1/docs/dependency-audit.md">Dependency audit <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.2/docs/format/format-v1.md">Archive format specification <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.2/docs/optimizer.md">Optimizer design <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.2/docs/benchmarks.md">Benchmarks and method <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.2/docs/known-limitations.md">Known limitations <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.2/docs/threat-model.md">Threat model <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.2/docs/dependency-audit.md">Dependency audit <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
 

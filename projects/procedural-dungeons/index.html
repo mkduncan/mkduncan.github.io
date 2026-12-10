@@ -43,7 +43,7 @@
         "codeRepository": "https://github.com/mkduncan/Procedural-Dungeons",
         "programmingLanguage": "C++",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "2.3.2",
+        "version": "2.3.3",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -95,7 +95,7 @@
       <p class="lede">A first-person underground exploration engine and playable demo. It streams procedurally generated caves, mines, dungeon chambers and settlements in chunks, meshes them from signed-distance fields, and draws them with its own Vulkan renderer. Meshes, surface detail, sound effects, music and speech are all synthesized at run time; nothing ships as a pre-made asset, and the only libraries linked are the C++ standard library, operating-system libraries and Vulkan.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/mkduncan/Procedural-Dungeons">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.2">Release 2.3.2 <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.3">Release 2.3.3 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -106,11 +106,11 @@
 
   <div class="facts" role="list" aria-label="Key figures">
     <div role="listitem"><strong>0</strong><small>Third-party libraries beyond OS system libraries and Vulkan</small></div>
-    <div role="listitem"><strong>3</strong><small>Compilers required to produce identical hashes in CI for 2.3.2</small></div>
+    <div role="listitem"><strong>3</strong><small>Compilers required to produce identical hashes in CI for 2.3.3</small></div>
     <div role="listitem"><strong>5</strong><small>World seeds hashed per compiler, over generation, simulation, meshes and audio</small></div>
     <div role="listitem"><strong>17</strong><small>Engine libraries in eight dependency layers enforced at configure time</small></div>
   </div>
-  <p class="facts-note">Verification figures are from the GitHub Actions run on the 2.3.2 release commit. Screenshots and performance figures are from 2.2.0.</p>
+  <p class="facts-note">Verification figures are from the GitHub Actions run on the 2.3.3 release commit. Screenshots and performance figures are from 2.2.0.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -193,8 +193,8 @@
         <p class="eyebrow">03 / Determinism</p>
         <h2 id="determinism-title">Three compilers, one answer.</h2>
         <div class="callout">
-          <span class="eyebrow">Release 2.3.2 · CI build</span>
-          <p>All nine CI jobs passed on the release commit, and the release workflow built, smoke-tested and published the Windows and Linux archives with SHA-256 checksums. Release 2.2.0 was the previous CI build, with six jobs.</p>
+          <span class="eyebrow">Release 2.3.3 · CI build</span>
+          <p>All nine CI jobs passed on the release commit, and the release workflow built, smoke-tested and published the Windows and Linux archives with SHA-256 checksums. Release 2.3.2 was the previous CI build, also with nine jobs.</p>
         </div>
         <p>For each of five fixed seeds, the MSVC, GCC 14 and Clang 18 jobs each produce hashes of:</p>
         <ul>
@@ -235,7 +235,7 @@
       <section id="specification" aria-labelledby="specification-title">
         <p class="eyebrow">05 / Specification</p>
         <h2 id="specification-title">A specification ahead of the build.</h2>
-        <p>The <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.2/SPECIFICATION.md">specification</a> is a twenty-part design document covering numerics, geometry, generation, simulation, physics, rendering, audio, text, saves and tooling. A requirement-by-requirement review against the 2.2.0 code found the foundations sound: the integer and fixed-point math, hashing and random-number derivation match the specification with known answers asserted; the library layering, renderer data layouts, save byte layouts and the Surface Nets steps match; and the audio, music, speech and Arabic text shaping run in the game.</p>
+        <p>The <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/SPECIFICATION.md">specification</a> is a twenty-part design document covering numerics, geometry, generation, simulation, physics, rendering, audio, text, saves and tooling. A requirement-by-requirement review against the 2.2.0 code found the foundations sound: the integer and fixed-point math, hashing and random-number derivation match the specification with known answers asserted; the library layering, renderer data layouts, save byte layouts and the Surface Nets steps match; and the audio, music, speech and Arabic text shaping run in the game.</p>
         <p>The larger systems are where the 2.2.0 build falls short of the document:</p>
         <ul>
           <li>The game's terrain is meshed from a fast analytic field rather than the specified plan-driven signed-distance graph.</li>
@@ -253,10 +253,14 @@
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
           <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/tree/main">Unreleased</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>Gameplay fixes on main since 2.3.2: a freeze after the first frame at the default quality setting, caused by the chunk-plan cache evicting entries it still needed; hammer strikes that now hit creatures in front of the player, including low ones, before carving rock; a capped mining reach; and falling-stone damage limited to ceiling rock directly overhead. All nine CI jobs pass, and the world hashes are unchanged. Not yet released.</p>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/tree/main">Unreleased</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>A revised specification, version 3.0.3, is being drafted alongside the current one; documents only, with no code changes. Not yet adopted.</p>
           </li>
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.3">2.3.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>Fixes a freeze after the first frame at the default quality setting, caused by the chunk-plan cache evicting entries it still needed; hammer strikes now hit creatures in front of the player, including low ones, before carving rock; mining reach is capped; and falling-stone damage is limited to ceiling rock directly overhead. World hashes are unchanged from 2.3.2. Windows and Linux downloads with SHA-256 checksums.</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.2">2.3.2</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>Fixes what the first CI run on 2.3.1 found: the GCC 14 build, terrain meshes that differed between compilers, a signed overflow, and a Vulkan push-constant bug on Mesa's driver. The terrain distance moves to double precision and collider sizes to integer millimetres, so world and mesh hashes, and therefore worlds, differ from 2.3.1's. The bidirectional-text claim is narrowed to a stated set of scripts and checked against the Unicode 16.0.0 test files, and the cited verification logs are now in the repository. Windows and Linux downloads with SHA-256 checksums.</p>
           </li>
@@ -296,12 +300,12 @@
         <p class="eyebrow">08 / Documents</p>
         <h2 id="links-title">Read the source material.</h2>
         <ul class="link-list">
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.2/SPECIFICATION.md">Specification <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.2/docs/ARCHITECTURE.md">Architecture <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.2/docs/CONTROLS.md">Controls and tools <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.2/docs/REPLAY_FORMAT.md">Replay format <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.2/README.md#visual-gallery">Screenshot gallery <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/actions/runs/48203567890">CI run for the 2.3.2 release commit <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/SPECIFICATION.md">Specification <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/docs/ARCHITECTURE.md">Architecture <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/docs/CONTROLS.md">Controls and tools <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/docs/REPLAY_FORMAT.md">Replay format <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/README.md#visual-gallery">Screenshot gallery <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/actions/runs/48493201120">CI run for the 2.3.3 release commit <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
 

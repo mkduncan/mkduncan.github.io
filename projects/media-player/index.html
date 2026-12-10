@@ -44,7 +44,7 @@
         "programmingLanguage": "C#",
         "runtimePlatform": ".NET 10",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "1.3.2",
+        "version": "1.3.3",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -96,7 +96,7 @@
       <p class="lede">A keyboard-friendly video player and library browser for Windows 10 and 11, built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist. Optional face analysis runs entirely on the device, stays off until the user consents, and is measured by an evaluation harness with pinned data and enforced accuracy floors.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/mkduncan/Media-Player">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.2">Release 1.3.2 <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.3">Release 1.3.3 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -106,12 +106,12 @@
   </section>
 
   <div class="facts" role="list" aria-label="Key figures">
-    <div role="listitem"><strong>427</strong><small>xUnit test cases passing in CI for v1.3.2 (330 test methods)</small></div>
+    <div role="listitem"><strong>445</strong><small>xUnit test cases passing in CI for v1.3.3 (348 test methods)</small></div>
     <div role="listitem"><strong>21 of 21</strong><small>Face-analysis accuracy floors passed, measured on one laptop</small></div>
-    <div role="listitem"><strong>0 of 30</strong><small>Interactive controls without an accessible name in the release check</small></div>
+    <div role="listitem"><strong>0 of 21</strong><small>Interactive controls without an accessible name in the 1.3.3 release check</small></div>
     <div role="listitem"><strong>47</strong><small>Video and animated-image file types accepted for playback</small></div>
   </div>
-  <p class="facts-note">The test count is from the CI and release runs for 1.3.2. The accuracy, accessibility and file-type figures are from the 1.3.1 records; 1.3.2 ships the same application code.</p>
+  <p class="facts-note">The test, accuracy-floor and accessibility figures are from the CI and release runs for 1.3.3. The accuracy table and file-type figures are from the 1.3.1 records; 1.3.3 ships the same application code.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -228,8 +228,8 @@
         <p class="eyebrow">05 / Verification</p>
         <h2 id="verification-title">What was run, and on which build.</h2>
         <div class="callout">
-          <span class="eyebrow">Release 1.3.2 · CI build</span>
-          <p>Release 1.3.2 republishes the 1.3.1 application, with 15 added test methods aimed at weakly covered code, and was built and published by GitHub Actions. On the release commit, CI and the release workflow both ran a live NuGet vulnerability audit (no known vulnerable packages), a warnings-as-errors build, all 427 test cases with none skipped, the 21-threshold accuracy-floor gate and a smoke test of the published executable. The download carries a SHA-256 checksum and a signed SLSA build-provenance attestation, and CodeQL reported no alerts. Line coverage rose to about 66.6%, measured on the fix branch shortly before the release.</p>
+          <span class="eyebrow">Release 1.3.3 · CI build</span>
+          <p>Release 1.3.3 adds tests and verification to the 1.3.1 application and was built and published by GitHub Actions. On the release commit, CI and the release workflow both ran a live NuGet vulnerability audit (no known vulnerable packages), a warnings-as-errors build, all 445 test cases with none skipped, the 21-threshold accuracy-floor gate, a smoke test of the published executable, and a two-session clean-profile UI Automation check of the extracted release zip on a Windows Server 2025 runner. Coverage on the release commit was 72.0% of lines and 58.4% of branches. The download carries a SHA-256 checksum and a signed build-provenance attestation, and CodeQL reported no alerts.</p>
         </div>
         <div class="callout">
           <span class="eyebrow">Release 1.3.1 · local build</span>
@@ -239,10 +239,10 @@
           <li><strong>Build:</strong> Release configuration with zero warnings and zero errors.</li>
           <li><strong>Tests:</strong> the full, unfiltered xUnit suite passed 409 of 409 test cases with none skipped. Coverage was 64.46% of lines and 50.05% of branches.</li>
           <li><strong>Package:</strong> the published zip's SHA-256 matches the checksum attached to the release, and a smoke test started the extracted executable, reached the ready state and shut it down cleanly.</li>
-          <li><strong>Clean-profile check:</strong> an automated two-session UI Automation pass on the released zip found consent off and no model downloads by default, 30 interactive controls with none unnamed, a scan blocked when consent was declined, only the MIT and Apache-2.0 models used when it was accepted, an encrypted stored embedding, face subjects kept when the playlist was cleared, and the face tables emptied by Clear Face Data.</li>
+          <li><strong>Clean-profile check:</strong> an automated two-session UI Automation pass on the 1.3.1 zip found consent off and no model downloads by default, 30 interactive controls with none unnamed, a scan blocked when consent was declined, only the MIT and Apache-2.0 models used when it was accepted, an encrypted stored embedding, face subjects kept when the playlist was cleared, and the face tables emptied by Clear Face Data.</li>
           <li><strong>Revert proofs:</strong> for the privacy and data-loss fixes, each guarding test was shown to fail with its fix reverted, 18 in all.</li>
         </ul>
-        <p>Not covered: the clean-profile UI Automation check has not been repeated on the 1.3.2 package, timing has not been reproduced on a second machine, grouping has not been measured on real footage, and there has been no listening pass with a screen reader; only the UI Automation tree was checked by script. The 1.3.1 build itself ran with the dependency audit off; the 1.3.2 audit covers the same packages.</p>
+        <p>Not covered: timing has not been reproduced on a second machine, grouping has not been measured on real footage, and there has been no listening pass with a screen reader; only the UI Automation tree was checked by script. The 1.3.1 build itself ran with the dependency audit off; the 1.3.3 audit covers the same packages.</p>
         <div class="callout">
           <span class="eyebrow">Release 1.2.0 · CI build</span>
           <p>The last release built by GitHub Actions before CI was paused. Its CI ran a vulnerable-package gate, a warnings-as-errors build, the tests with zero skipped, and a FaceEval accuracy-floor check, and its release workflow built, tested and published the package.</p>
@@ -254,6 +254,10 @@
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.3">1.3.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>The 1.3.1 application with a committed clean-profile UI Automation check that runs in CI and the release workflow, coverage reporting in CI, and 18 added test methods.</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.2">1.3.2</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>The 1.3.1 application rebuilt and published by GitHub Actions, with the dependency audit, CodeQL, the accuracy floors and build provenance back in the release path, and 15 added test methods.</p>
           </li>
@@ -288,7 +292,7 @@
           <li>No chapter navigation, resume position across restarts, equalizer, or brightness, contrast and crop filters.</li>
           <li>Face inference runs on the CPU only. Burst sampling can miss brief appearances, and demographic outputs are approximate.</li>
           <li>Column widths are not saved, Windows High Contrast colours are not applied, and the interface is English only.</li>
-          <li>Open work: raise test coverage further where it is weak, repeat the clean-profile accessibility check on the current package, and reproduce the timing on another machine.</li>
+          <li>Open work: raise test coverage further where it is weak, and reproduce the timing on another machine.</li>
         </ul>
         <figure class="shot-frame">
           <img src="/assets/projects/media-player-keyboard-shortcuts.webp" width="1120" height="626" loading="lazy" alt="The Keyboard Shortcuts dialog listing 19 bindings in five groups over the dark main window.">
@@ -303,7 +307,7 @@
           <li><a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/docs/architecture.md">Architecture <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/docs/face-analysis.md">Face analysis report <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.2/docs/VERIFICATION.md">Verification log <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.3/docs/VERIFICATION.md">Verification log <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/docs/accessibility.md">Accessibility <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.3.1/THIRD-PARTY-NOTICES.txt">Third-party notices <span aria-hidden="true">↗</span></a></li>
         </ul>
