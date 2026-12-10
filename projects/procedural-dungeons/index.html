@@ -206,7 +206,7 @@
         </ul>
         <p>A final job compares the three compilers' hash files byte for byte and fails on any difference, and another requires the development, release, determinism and headless builds to agree. In 2.2.0 each compiler job also recorded and replayed a headless session and a game session, checked performance budgets, and confirmed that different seeds give different results.</p>
         <p>The Linux jobs launch the game, the editor and the workbench under both Xvfb (XCB) and headless Weston (Wayland), smoke-test the packaged Linux release, and run offscreen render tests on Mesa's software Vulkan driver with the validation layers required. A sanitizer job runs the test gates under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer, and clang-format and clang-tidy run with warnings as errors. For 2.3.2 CI added ThreadSanitizer, five libFuzzer targets in the sanitizer job, and source coverage.</p>
-        <p>Since the release, main adds two CI jobs: a GCC 14 build on ARM64 whose hashes must match the three x64 compilers, and a job that reverts the 2.3.3 fixes and requires their tests to fail. A weekly fuzz workflow (five targets, ten minutes each) has been run once by hand.</p>
+        <p>Since the release, main adds two CI jobs: a GCC 14 build on ARM64 whose hashes must match the three x64 compilers, and a job that reverts the 2.3.3 fixes and requires their tests to fail. A weekly fuzz workflow (five targets, ten minutes each) has so far been run only by hand, twice.</p>
         <p>Not in CI: rendering on a hardware GPU and the 60 frames-per-second target.</p>
         <div class="callout">
           <span class="eyebrow">What CI found in 2.3.1</span>
@@ -255,7 +255,7 @@
         <ol class="releases">
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/tree/main">Unreleased</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>The 3.0 specification (version 3.0.4) replaced the earlier one on main, and the conformance ledger, tooling and source citations were rebuilt around it. CI gained an ARM64 determinism job, a regression guard for the 2.3.3 fixes, a pinned shader compiler and a weekly fuzz workflow. No engine behaviour changed, and world hashes are the same as 2.3.3's.</p>
+            <p>The 3.0 specification (version 3.0.4) replaced the earlier one on main, and the conformance ledger, tooling and source citations were rebuilt around it. CI gained an ARM64 determinism job, a regression guard for the 2.3.3 fixes, a pinned shader compiler and a weekly fuzz workflow. The source tree was then reorganized into the layered <code>libs/</code> and <code>apps/</code> layout the specification calls for, with stricter conversion warnings and include-boundary checks. No engine behaviour changed, and world hashes are the same as 2.3.3's.</p>
           </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.3">2.3.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
