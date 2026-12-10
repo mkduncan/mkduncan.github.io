@@ -250,6 +250,10 @@
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/tree/main">Unreleased</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>Version 0.2.3 is merged but not yet tagged. The memory limit now counts each compressor's working memory as well as the data buffers, and finished blocks are written out promptly, so memory use on very large inputs stays bounded. The archive being written is flushed to disk every 64 MiB. A hang on Windows when the process runs under a tight memory cap is fixed, Ctrl+C at the password prompt on Linux and macOS ends the program cleanly, and a file that changes while it is being read is detected sooner. Archive format 1.1 is unchanged. Its pull request passed all 17 CI jobs, with 731 of 731 tests on the main Windows builds.</p>
+          </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.2">0.2.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, macOS support for the command line and engine, a fully static musl Linux build, three more fuzz targets and 75 more reference archives. Archive format 1.1 is unchanged. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>

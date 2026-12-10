@@ -176,7 +176,7 @@
           </table>
         </div>
         <h3>Terrain</h3>
-        <p>Each chunk samples a 35×35×35 lattice at global integer-millimetre positions, so samples on a chunk border match the neighbour's bit for bit. Quads are triangulated with exact 256-bit orientation predicates, and empty cells are skipped using a Lipschitz bound.</p>
+        <p>Each chunk samples a 37×37×37 lattice at its finest level of detail, at global integer-millimetre positions, so samples on a chunk border match the neighbour's bit for bit. Quads are triangulated with exact 256-bit orientation predicates, and empty cells are skipped using a Lipschitz bound.</p>
         <h3>Simulation and randomness</h3>
         <p>The simulation library runs in Q16.16 fixed point with overflow-free transcendentals. Randomness is derived, never stored: the master seed is turned into a world key with BLAKE3, and each domain's stream is a keyed hash that seeds a Philox-4x32-10 counter. The world advances in fixed 50 ms steps, and water and gas are conserved by construction.</p>
         <h3>Rendering and sound</h3>
@@ -206,7 +206,8 @@
         </ul>
         <p>A final job compares the three compilers' hash files byte for byte and fails on any difference, and another requires the development, release, determinism and headless builds to agree. In 2.2.0 each compiler job also recorded and replayed a headless session and a game session, checked performance budgets, and confirmed that different seeds give different results.</p>
         <p>The Linux jobs launch the game, the editor and the workbench under both Xvfb (XCB) and headless Weston (Wayland), smoke-test the packaged Linux release, and run offscreen render tests on Mesa's software Vulkan driver with the validation layers required. A sanitizer job runs the test gates under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer, and clang-format and clang-tidy run with warnings as errors. For 2.3.2 CI added ThreadSanitizer, five libFuzzer targets in the sanitizer job, and source coverage.</p>
-        <p>Not in CI: ARM64, rendering on a hardware GPU, a long-running fuzzing campaign, and the 60 frames-per-second target.</p>
+        <p>Since the release, main adds two CI jobs: a GCC 14 build on ARM64 whose hashes must match the three x64 compilers, and a job that reverts the 2.3.3 fixes and requires their tests to fail. A weekly fuzz workflow (five targets, ten minutes each) has been run once by hand.</p>
+        <p>Not in CI: rendering on a hardware GPU and the 60 frames-per-second target.</p>
         <div class="callout">
           <span class="eyebrow">What CI found in 2.3.1</span>
           <p>Release 2.3.1 was tested only on one Windows laptop, where its hashes matched between MSVC and clang-cl, two compilers that share the same Windows runtime. When CI returned, its first run on the 2.3.1 code showed that it did not compile with GCC 14. With build fixes only, the GCC meshes at the finest level of detail differed from MSVC's on every seed, because some mesh templates called the platform's maths library, and UBSan found a signed overflow in the physics code. Release 2.3.2 fixes all three.</p>
@@ -235,7 +236,7 @@
       <section id="specification" aria-labelledby="specification-title">
         <p class="eyebrow">05 / Specification</p>
         <h2 id="specification-title">A specification ahead of the build.</h2>
-        <p>The <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/SPECIFICATION.md">specification</a> is a twenty-part design document covering numerics, geometry, generation, simulation, physics, rendering, audio, text, saves and tooling. A requirement-by-requirement review against the 2.2.0 code found the foundations sound: the integer and fixed-point math, hashing and random-number derivation match the specification with known answers asserted; the library layering, renderer data layouts, save byte layouts and the Surface Nets steps match; and the audio, music, speech and Arabic text shaping run in the game.</p>
+        <p>The <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/SPECIFICATION.md">specification</a> the 2.x releases were built against is a twenty-part design document covering numerics, geometry, generation, simulation, physics, rendering, audio, text, saves and tooling. A requirement-by-requirement review against the 2.2.0 code found the foundations sound: the integer and fixed-point math, hashing and random-number derivation match the specification with known answers asserted; the library layering, renderer data layouts, save byte layouts and the Surface Nets steps match; and the audio, music, speech and Arabic text shaping run in the game.</p>
         <p>The larger systems are where the 2.2.0 build falls short of the document:</p>
         <ul>
           <li>The game's terrain is meshed from a fast analytic field rather than the specified plan-driven signed-distance graph.</li>
@@ -245,7 +246,7 @@
           <li>The editor cannot yet open or save a world, and quality tiers do not yet change rendering.</li>
         </ul>
         <p>Release 2.3.1 closes part of this. The integer-millimetre controller now moves the player on a fixed step, and planner rooms and cave passages are carved into the single signed-distance field that meshing and collision share. Release 2.3.2 computes the terrain distance in double precision and stores collider sizes in integer millimetres. The distance is still not the specified integer millimetres, and creatures and props still run outside the fixed-point simulation.</p>
-        <p>Closing the remaining gaps, starting with moving gameplay into the authoritative simulation, is the main open work.</p>
+        <p>Since 2.3.3 the specification on main has been replaced by a unified <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/SPECIFICATION.md">3.0 design</a> in sixteen parts. It sets a different target architecture, including a new save container, a visibility-buffer renderer and eleven pinned third-party libraries behind adapters, which will end the 2.x line's no-third-party-library property. The 2.3.3 code is its baseline. The repository's <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/docs/CONFORMANCE.md">conformance ledger</a> tracks 121 items against it: 12 verified, 104 open, 3 that need specific hardware or review panels, and 2 deferred. Working through that ledger in phased releases is the main open work.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
@@ -254,7 +255,7 @@
         <ol class="releases">
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/tree/main">Unreleased</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>A revised specification, version 3.0.3, is being drafted alongside the current one; documents only, with no code changes. Not yet adopted.</p>
+            <p>The 3.0 specification (version 3.0.4) replaced the earlier one on main, and the conformance ledger, tooling and source citations were rebuilt around it. CI gained an ARM64 determinism job, a regression guard for the 2.3.3 fixes, a pinned shader compiler and a weekly fuzz workflow. No engine behaviour changed, and world hashes are the same as 2.3.3's.</p>
           </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.3">2.3.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -288,10 +289,10 @@
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
           <li>The gap between the specification and the build described above.</li>
-          <li>Interactive play on a physical Linux desktop, Linux audio hardware and USB gamepads are tested by hand only.</li>
+          <li>Interactive play on a physical Linux desktop, Linux audio hardware and USB gamepads are not covered by CI.</li>
           <li>Floods use 2.5D grids and gases coarse 3D grids, not full fluid dynamics.</li>
           <li>Replay checksums detect corruption but are not signatures.</li>
-          <li>The specification asks for identical results on ARM64, which has never been built.</li>
+          <li>ARM64 is built and tested in CI on main, with hashes identical to x64, but there is no ARM64 release build.</li>
           <li>Single-player and offline only.</li>
         </ul>
       </section>
