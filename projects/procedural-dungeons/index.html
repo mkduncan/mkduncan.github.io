@@ -252,6 +252,10 @@
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/tree/main">Unreleased</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>Gameplay fixes on main since 2.3.2: a freeze after the first frame at the default quality setting, caused by the chunk-plan cache evicting entries it still needed; hammer strikes that now hit creatures in front of the player, including low ones, before carving rock; a capped mining reach; and falling-stone damage limited to ceiling rock directly overhead. All nine CI jobs pass, and the world hashes are unchanged. Not yet released.</p>
+          </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.2">2.3.2</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>Fixes what the first CI run on 2.3.1 found: the GCC 14 build, terrain meshes that differed between compilers, a signed overflow, and a Vulkan push-constant bug on Mesa's driver. The terrain distance moves to double precision and collider sizes to integer millimetres, so world and mesh hashes, and therefore worlds, differ from 2.3.1's. The bidirectional-text claim is narrowed to a stated set of scripts and checked against the Unicode 16.0.0 test files, and the cited verification logs are now in the repository. Windows and Linux downloads with SHA-256 checksums.</p>
