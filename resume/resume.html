@@ -142,8 +142,8 @@
   </div>
 
   <div class="project">
-    <p><span class="name">TAKX Audio Codec</span> — C++20, DSP, AVX2 <span class="link">| <a href="https://github.com/mkduncan/TAKX-Audio-Codec">github.com/mkduncan/TAKX-Audio-Codec</a></span></p>
-    <p>Lossless and hybrid audio codec suite. TAK-X, an original format, pairs stacked linear prediction and cascaded NLMS filters with rANS entropy coding; on the project’s music corpus v2.1 reaches 59.42% of PCM size versus 62.57% for FLAC -8. Includes a TAK 2.3.3-compatible encoder and decoder (extending FFmpeg’s decoder and takdecomp, LGPL) checked in CI against the official binary, and no third-party library dependencies. v2.2 adds security fixes, a self-contained specification, and an independent reference decoder; v2.3.0 makes the encoder byte-identical on seven CI targets, with attested binaries.</p>
+    <p><span class="name">TAKX Audio Codec</span> — C++20, DSP, AVX2/NEON <span class="link">| <a href="https://github.com/mkduncan/TAKX-Audio-Codec">github.com/mkduncan/TAKX-Audio-Codec</a></span></p>
+    <p>Lossless and hybrid audio codec suite. TAK-X, an original format, pairs stacked linear prediction and cascaded NLMS filters with rANS entropy coding; on a public six-track corpus measured in CI, v2.5.0 reaches 44.26% of PCM size versus 44.92% for TAK 2.3.3 and 46.03% for FLAC -8. Includes a TAK 2.3.3-compatible encoder and decoder (extending FFmpeg’s decoder and takdecomp, LGPL) checked in CI against the official binary, and no third-party library dependencies. v2.2 adds security fixes, a self-contained specification, and an independent reference decoder; v2.3–2.5 make the encoder byte-identical on seven CI targets and add ARM64 NEON decoding and damaged-file recovery, with attested binaries.</p>
   </div>
 
   <div class="project">

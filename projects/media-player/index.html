@@ -230,7 +230,7 @@
         <h2 id="verification-title">What was run, and on which build.</h2>
         <div class="callout">
           <span class="eyebrow">Release 1.3.3 · CI build</span>
-          <p>Release 1.3.3 adds tests and verification to the 1.3.1 application, with no feature changes, and was built and published by GitHub Actions. On the release commit, CI and the release workflow both ran a live NuGet vulnerability audit (no known vulnerable packages), a warnings-as-errors build, all 445 test cases with none skipped, the 21-threshold accuracy-floor gate, a smoke test, and a two-session clean-profile UI Automation check on a Windows Server 2025 runner. CI ran the last two on the published executable, and the release workflow on the executable extracted from the release zip. Coverage on the release commit was 72.0% of lines and 58.4% of branches. The download carries a SHA-256 checksum and a signed build-provenance attestation, and CodeQL reported no alerts.</p>
+          <p>Release 1.3.3 adds tests and verification to the 1.3.1 application, with no feature changes, and was built and published by GitHub Actions. On the release commit, CI and the release workflow both ran a live NuGet vulnerability audit (no known vulnerable packages), a warnings-as-errors build, all 445 test cases with none skipped, the 21-threshold accuracy-floor gate, a smoke test, and a two-session clean-profile UI Automation check on a Windows Server 2025 runner. The CI run passed on its second attempt, after one process-timeout test failed on the first; the release workflow passed on its first. CI ran the last two on the published executable, and the release workflow on the executable extracted from the release zip. Coverage on the release commit was 72.0% of lines and 58.4% of branches. The download carries a SHA-256 checksum and a signed build-provenance attestation, and CodeQL reported no alerts.</p>
         </div>
         <div class="callout">
           <span class="eyebrow">Release 1.3.1 · local build</span>
@@ -254,6 +254,10 @@
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/commits/main">Unreleased</a><time datetime="2026-12-11">11 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>On main, not released. Library column widths are remembered between sessions, and Windows High Contrast system colours are applied and follow the setting while the program runs. 536 test cases pass in CI, with coverage at 77.8% of lines and 64.8% of branches. The UI Automation check gains a third session that forces the high-contrast palette: 22 controls, none unnamed. That session checks names and focusability, not colours, and it is not a real Windows High Contrast session. A weekly mutation-testing workflow reports without gating; its first full run detected 52.65% of 2,053 mutants in twelve non-UI source files.</p>
+          </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.3.3">1.3.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>No feature changes from 1.3.1; the application sources gain only test hooks and one small menu refactor. Adds a committed clean-profile UI Automation check that runs in CI and the release workflow, coverage reporting in CI, and 18 added test methods.</p>
@@ -292,10 +296,10 @@
           <li>Local files only: network URLs, UNC, device and extended paths are rejected.</li>
           <li>No chapter navigation, resume position across restarts, equalizer, or brightness, contrast and crop filters.</li>
           <li>Face inference runs on the CPU only. Burst sampling can miss brief appearances, and demographic outputs are approximate.</li>
-          <li>Column widths are not saved, Windows High Contrast colours are not applied, and the interface is English only.</li>
+          <li>In 1.3.3, column widths are not saved and Windows High Contrast colours are not applied; both are done on main and not yet released. The interface is English only.</li>
           <li>The cache tools inspect fixed local drives only, and recursive folder scanning stops at depth 20 and skips links and protected Windows folders.</li>
           <li>Manual checks have been run on Windows 10 only, and CI runs on Windows Server 2025; nothing has been run on Windows 11.</li>
-          <li>Open work: raise test coverage further where it is weak, and reproduce the timing on another machine.</li>
+          <li>Open work: release the changes on main, add tests for the mutants that survive, and reproduce the timing on another machine.</li>
         </ul>
         <figure class="shot-frame">
           <img src="/assets/projects/media-player-keyboard-shortcuts.webp" width="1120" height="626" loading="lazy" alt="The Keyboard Shortcuts dialog listing 19 bindings in five groups over the dark main window.">

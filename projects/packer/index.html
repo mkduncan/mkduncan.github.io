@@ -239,12 +239,12 @@
           <li><strong>Hardening:</strong> the built binaries are checked for ASLR, DEP, Control Flow Guard and CET compatibility on Windows, and for position-independent code, a non-executable stack and full RELRO on Linux.</li>
           <li><strong>Reference archives:</strong> 166, including archives written by a build of the unreleased 0.1.0 commit and by the released 0.2.0 and 0.2.1 binaries, and a set covering all 49 compiled methods, must extract bit-exactly.</li>
           <li><strong>Determinism:</strong> archives are byte-identical between clang-cl and MSVC builds on one and eight threads for all seven profiles.</li>
-          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run. The last timed campaign, five minutes per target on Windows and on Linux with no crashes, hangs or timeouts, ran on the 0.2.2 release commit; none has run on 0.2.3 yet.</li>
+          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run. The last timed campaign, five minutes per target on Windows and on Linux with no crashes, hangs or timeouts, ran on the 0.2.2 release commit. After 0.2.3 the same campaign ran on a later commit of main whose source code is identical to the release, again with no crashes; it did not run on the release commit itself.</li>
           <li><strong>Coverage:</strong> 88.0% of lines, 94.8% of functions and 75.1% of branches in <code>src/</code>, from the release run.</li>
           <li><strong>Release assets:</strong> SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
         </ul>
         <p>The repository's conformance ledger has no open items for 0.2.3: 169 are verified, 15 are closed by documentation and 1 is closed.</p>
-        <p>Not covered for 0.2.3: interactive Linux desktop sessions, the GUI on macOS, and a timed fuzzing campaign on the release commit. One macOS interrupt-handling test is intermittent, as the release run showed.</p>
+        <p>Not covered for 0.2.3: interactive Linux desktop sessions, the GUI on macOS, and a timed fuzzing campaign on the release commit itself. One macOS interrupt-handling test is intermittent, as the release run showed; a fix is in an open pull request and is not released. The 0.2.2 and 0.2.3 release notes now carry dated corrections to figures they misquoted, and the README inside the 0.2.3 tag still has the uncorrected text.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
