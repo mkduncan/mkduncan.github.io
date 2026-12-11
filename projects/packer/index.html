@@ -92,7 +92,7 @@
     <div>
       <div class="project-kicker"><span>LOSSLESS DATA COMPRESSION</span><span>C++23 · MIT</span></div>
       <h1 id="page-title">Packer</h1>
-      <p class="lede">A lossless archiver that looks inside files before compressing them. It recognises formats, unpacks containers and existing compression layers back to the raw data whenever it can rebuild the original compressed bytes exactly, deduplicates across files, and chooses a filter and codec pipeline for each block. Every transform is inverted and compared with the original before it is used. It ships as a scriptable command-line tool and a native desktop GUI.</p>
+      <p class="lede">A lossless archiver that looks inside files before compressing them. It recognizes formats, unpacks containers and existing compression layers back to the raw data whenever it can rebuild the original compressed bytes exactly, deduplicates across files, and chooses a filter and codec pipeline for each block. Every transform is inverted and compared with the original before it is used. It ships as a scriptable command-line tool and a native desktop GUI.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/mkduncan/Packer/tree/v0.2.3">Source on GitHub <span aria-hidden="true">↗</span></a>
         <a class="button secondary" href="https://github.com/mkduncan/Packer/releases/tag/v0.2.3">Release 0.2.3 <span aria-hidden="true">↗</span></a>
@@ -132,7 +132,7 @@
       <section id="what" aria-labelledby="what-title">
         <p class="eyebrow">01 / What it does</p>
         <h2 id="what-title">Recompress what is already compressed, without losing a bit.</h2>
-        <p>Most real data is already partly compressed: ZIP-based documents, PNG images, gzip-wrapped tarballs, installers. A general-purpose compressor sees those bytes as noise. Packer instead undoes the existing layer, compresses the raw data with stronger methods, and stores enough to rebuild the original compressed bytes exactly. If a stream cannot be rebuilt byte for byte, it is stored as it is, so restoration is always bit-exact.</p>
+        <p>Packer identifies files by content, using 1,979 format keys of which about 94 select format-specific processing. Most real data is already partly compressed: ZIP-based documents, PNG images, gzip-wrapped tarballs, installers. A general-purpose compressor sees those bytes as noise. Packer instead undoes the existing layer, compresses the raw data with stronger methods, and stores enough to rebuild the original compressed bytes exactly. If a stream cannot be rebuilt byte for byte, it is stored as it is, so restoration is bit-exact in every built-in profile. An opt-in content-fidelity mode can instead re-encode a few formats canonically, restoring the same decoded content rather than the same bytes.</p>
         <h3>Stream rebuilders</h3>
         <p>Ten rebuilders reproduce compressed streams against pinned versions of the reference encoders: deflate (ZIP, PNG, zlib and gzip, through zlib, libdeflate and Zopfli), Zstandard, LZ4, XZ, bzip2, Brotli, Snappy, LZMA and lzip, lossless WebP and lossless JPEG XL. Seven further reversible transforms include lossless JPEG repacking, PNG unfiltering, image and audio prediction (through JPEG-LS and FLAC), x86 branch separation, and recursive container splitting.</p>
         <h3>Containers</h3>
@@ -179,7 +179,7 @@
         <ul>
           <li>Little-endian integers and minimal variable-length integers, so every value has exactly one encoding; readers must reject anything else.</li>
           <li>A 64-byte header, an optional encryption record, the blocks, a primary index, an optional byte-identical secondary index and a 64-byte trailer that detects truncation and appended data. A corrupt primary index falls back to the copy with a warning.</li>
-          <li>Each block repeats its index descriptor and carries its own checksums, so a salvage tool can find blocks without the index. A block pipeline is up to eight stages: filters followed by exactly one codec.</li>
+          <li>Each block repeats its index descriptor and carries its own checksums, so blocks can be found and checked without the index; no salvage tool ships yet. A block pipeline is up to eight stages: filters followed by exactly one codec.</li>
           <li>BLAKE3-256 digests for content and XXH3-64 checksums for structure.</li>
           <li>Method identifiers are permanent, and an incompatible change needs a new major version. Releases 0.2.0 to 0.2.3 write format 1.1 and read 1.0 and 1.1.</li>
         </ul>
@@ -231,19 +231,20 @@
         <h2 id="verification-title">What was tested for release 0.2.3.</h2>
         <div class="callout">
           <span class="eyebrow">Release 0.2.3 · CI build</span>
-          <p>The gating CI run on the release commit passed all 17 jobs, after the macOS job was re-run because no hosted runner picked it up, and the tag-triggered release workflow re-ran that gate, then rebuilt, retested and packaged the Windows, Linux and static musl Linux binaries.</p>
+          <p>The gating CI run on the release commit passed all 17 jobs, after the macOS job was re-run because no hosted runner picked it up. The tag-triggered release workflow re-ran that gate, where the macOS job failed one interrupt-handling test on its first attempt and passed when re-run, then rebuilt, retested and packaged the Windows, Linux and static musl Linux binaries.</p>
         </div>
         <ul>
           <li><strong>Tests:</strong> 731 of 731 on the Windows release, MSVC, C++26, debug and coverage builds; 723 of 723 on Linux with GCC 14 and the GUI and with Clang 19; 678 of 678 for the static core and a fully static musl build; and 677 of 677 on macOS 15 on Apple silicon, command line and engine only.</li>
-          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, AddressSanitizer with LeakSanitizer and UBSan on Linux, and ThreadSanitizer on Linux over the full suite, with no reports. The Windows debug build also checks for heap leaks.</li>
-          <li><strong>Reference archives:</strong> 166, including archives written by the released 0.1.0, 0.2.0 and 0.2.1 binaries and a set covering all 49 compiled methods, must extract bit-exactly.</li>
+          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, AddressSanitizer with LeakSanitizer and UBSan on Linux, and ThreadSanitizer on Linux, with no reports. The Linux sanitizer builds run the full test tier except one memory-limit test, and the Windows ones run without the GUI tests. The Windows debug build also checks for heap leaks.</li>
+          <li><strong>Hardening:</strong> the built binaries are checked for ASLR, DEP, Control Flow Guard and CET compatibility on Windows, and for position-independent code, a non-executable stack and full RELRO on Linux.</li>
+          <li><strong>Reference archives:</strong> 166, including archives written by a build of the unreleased 0.1.0 commit and by the released 0.2.0 and 0.2.1 binaries, and a set covering all 49 compiled methods, must extract bit-exactly.</li>
           <li><strong>Determinism:</strong> archives are byte-identical between clang-cl and MSVC builds on one and eight threads for all seven profiles.</li>
           <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run. The last timed campaign, five minutes per target on Windows and on Linux with no crashes, hangs or timeouts, ran on the 0.2.2 release commit; none has run on 0.2.3 yet.</li>
           <li><strong>Coverage:</strong> 88.0% of lines, 94.8% of functions and 75.1% of branches in <code>src/</code>, from the release run.</li>
           <li><strong>Release assets:</strong> SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
         </ul>
-        <p>Not covered for 0.2.3: interactive Linux desktop sessions, the GUI on macOS, and a timed fuzzing campaign on the release commit.</p>
-        <p>Parts of 0.2.2 were first verified locally while CI was paused, and that record is kept in the repository.</p>
+        <p>The repository's conformance ledger has no open items for 0.2.3: 169 are verified, 15 are closed by documentation and 1 is closed.</p>
+        <p>Not covered for 0.2.3: interactive Linux desktop sessions, the GUI on macOS, and a timed fuzzing campaign on the release commit. One macOS interrupt-handling test is intermittent, as the release run showed.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
@@ -256,7 +257,7 @@
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.2">0.2.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Deterministic output that no longer depends on thread count or compiler and omits owner identity, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, macOS support for the command line and engine, a fully static musl Linux build, three more fuzz targets and 75 more reference archives. Archive format 1.1 is unchanged. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
+            <p>Deterministic output that no longer depends on thread count and omits owner identity, a CI job that requires clang-cl and MSVC builds to write identical archives, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, macOS support for the command line and engine, a fully static musl Linux build, three more fuzz targets and 75 more reference archives. Archive format 1.1 is unchanged. Parts of it were first verified locally while CI was paused. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">0.2.1</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge ci">CI build</span></div>

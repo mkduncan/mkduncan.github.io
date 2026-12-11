@@ -136,9 +136,9 @@
         <ul>
           <li><strong>TAK-X</strong> (<code>.takx</code>) is the project's own format. It stores 8- to 32-bit integer and 32- or 64-bit floating-point audio bit-exactly, including negative zero, NaN payloads and peaks above full scale, for 1 to 32 channels at up to 768 kHz. It archives whole WAV and RF64 files, including RF64 above 4 GiB, with tags and a 64-bit seek table.</li>
           <li><strong>The TAK-compatible layer</strong> (<code>.tak</code>) reads and writes the closed TAK 2.3.3 format. It extends the open-source takdecomp project and FFmpeg's TAK decoder, and the encoder supports 1 to 6 channels at 6 to 192 kHz in 8-, 16- and 24-bit PCM.</li>
-          <li><strong>Transcoding</strong> reads and writes WAV, RF64, Wave64, AIFF, CAF, AU, FLAC, QOA, G.711 and ADPCM without external code. An optional FFmpeg bridge, found on <code>PATH</code> and started without a shell, adds formats such as WavPack, ALAC, MP3, Opus and AAC.</li>
+          <li><strong>Transcoding</strong> reads and writes WAV, RF64, Wave64, AIFF, CAF, AU, FLAC, QOA, G.711 and IMA ADPCM without external code, and reads MS ADPCM. Conversion is always to or from a TAK or TAK-X file. An optional FFmpeg bridge, found on <code>PATH</code> and started without a shell, adds formats such as WavPack, ALAC, MP3, Opus and AAC.</li>
         </ul>
-        <p>The tool encodes, decodes, tests integrity, prints file information and decodes sample-accurate ranges with <code>--seek</code>, including over standard input and output. Presets run from <code>-p0</code> to <code>-p4</code> with extra-search and maximum-compression variants. A psychoacoustic lossy mode can write a correction sidecar (<code>.takxc</code>) that restores bit-exact lossless audio. Full decodes always verify the frame checksums and the stored MD5 of the PCM. Encoding and decoding use a bounded worker pool with output identical across thread counts, and AVX2 and SSE2 kernels are chosen at run time with a scalar fallback that produces the same bits.</p>
+        <p>The tool encodes, decodes, tests integrity, prints file information and decodes sample-accurate ranges with <code>--seek</code>, including over standard input and output. Presets run from <code>-p0</code> to <code>-p4</code> with extra-search and maximum-compression variants. A psychoacoustic lossy mode can write a correction sidecar (<code>.takxc</code>) that restores bit-exact lossless audio. Full decodes of TAK-X files verify the frame checksums and, when one is stored, the MD5 of the PCM; for TAK files the frame checksums are always verified and the MD5 on request. Encoding and decoding use a bounded worker pool with output identical across thread counts, and AVX2 and SSE2 kernels are chosen at run time with a scalar fallback that produces the same bits.</p>
         <p>The TAK-X core and the audio I/O library are standalone MIT libraries with a CMake package, usable through <code>find_package</code> or FetchContent.</p>
       </section>
 
@@ -183,10 +183,10 @@
           </table>
         </div>
         <p>Decode speeds use automatic threading; the reference decoder (*) is single-threaded. The higher TAK-X presets compress best but encode slower than real time, while FLAC and the reference TAK encoder are far faster.</p>
-        <h3>Formats TAK and FLAC cannot store</h3>
+        <h3>Formats TAK 2.3.3 cannot store</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ext-caption">
           <table>
-            <caption id="ext-caption">Deterministic synthetic signals, measured with takc 2.2.1. “Unsupported” means the codec refused the input or failed a bit-exact round trip.</caption>
+            <caption id="ext-caption">Deterministic synthetic signals, measured with takc 2.2.1. “Unsupported” means the codec refused the input or failed a bit-exact round trip. TAK 2.3.3 accepts none of these inputs.</caption>
             <thead><tr><th scope="col">Input</th><th scope="col" class="num">TAK-X <code>-p4</code></th><th scope="col" class="num">WavPack</th><th scope="col" class="num">FLAC −8</th></tr></thead>
             <tbody>
               <tr><th scope="row">32-bit integer</th><td class="num">50.87%</td><td class="num">52.41%</td><td class="num">54.74%</td></tr>
@@ -221,7 +221,7 @@
           <p>Built and tested on Windows with GitHub Actions paused. Every run used a clean committed tree and is recorded, with its log, in the repository's <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.2.2/docs/VERIFICATION.md">verification record</a>.</p>
         </div>
         <ul>
-          <li><strong>Clang release build</strong> with warnings as errors: 18 of 18 test suites, including 43 unit tests, 611 conformance checks with SIMD and 611 without, 162 reference-decoder conformance checks, 82 stream hashes, 810 round trips and 456 fuzz-corpus replays.</li>
+          <li><strong>Clang release build</strong> with warnings as errors: 18 of 18 test suites, including 43 unit tests, 611 conformance checks with SIMD and 611 without, 162 reference-decoder conformance checks, 82 stream-hash checks over 37 pinned hashes, 810 round trips and 456 fuzz-corpus replays.</li>
           <li><strong>Against the official TAK 2.3.3 binary:</strong> 1,208 of 1,208, including the 810-case encoder matrix (encoded here, decoded by the original) and the 270-case decoder matrix (the reverse).</li>
           <li><strong>MSVC</strong> 64-bit and 32-bit builds with warnings as errors: unit tests on a real 32-bit <code>size_t</code>, the conformance vectors, and stream hashes identical to the Clang build.</li>
           <li><strong>AddressSanitizer and UBSan:</strong> 7 of 7 suites with no reports, including 336 mutated streams.</li>
@@ -262,7 +262,7 @@
         <ol class="releases">
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.3.0">2.3.0</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Deterministic TAK-X encoder: identical output on every platform. Output bytes differ from 2.2.x for some high presets; format and decoders unchanged. Binaries for six platforms with checksums and build provenance.</p>
+            <p>Deterministic TAK-X encoder: identical output on every platform. Output bytes differ from 2.2.x for some high presets (on the synthetic test set the maximum preset grew by 839 bytes, under 0.5%); format and decoders unchanged. Binaries for six platforms with checksums and build provenance.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.2.2">2.2.2</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -292,7 +292,8 @@
           <li>ARM64 has NEON versions of only four helper kernels, so TAK-X decoding on ARM64 runs on the scalar path.</li>
           <li><code>.takx</code> files are read only by this code base and its reference decoder.</li>
           <li>TAK compatibility is tested across standard matrices; complete conformance with an undocumented proprietary format is not claimed.</li>
-          <li>Fuzzing so far is corpus replays, a mutation suite and one 121-second libFuzzer run per target; the weekly campaign is scheduled but has not run yet.</li>
+          <li>Fuzzing so far is corpus replays, a mutation suite and two manually started libFuzzer runs per target, of about one and two minutes; the weekly campaign is scheduled but has not run yet.</li>
+          <li>The macOS binaries are for Apple Silicon only; Intel macOS is untested.</li>
         </ul>
       </section>
 
@@ -303,7 +304,7 @@
           <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.3.0/docs/TAKX_FORMAT.md">TAK-X format specification <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.3.0/tests/reference_decoder.py">Reference decoder <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/tree/v2.3.0/tests/conformance">Conformance vectors <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.3.0/docs/VERIFICATION.md">Verification record <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/main/docs/VERIFICATION.md">Verification record <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.3.0/README.md#benchmarks">Benchmark tables and method <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.3.0/NOTICE">Licensing notice <span aria-hidden="true">↗</span></a></li>
         </ul>

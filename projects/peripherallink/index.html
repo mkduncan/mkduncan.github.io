@@ -139,8 +139,8 @@
             <caption id="providers-caption">Built-in providers at version 0.1.2. "Simulated" means the provider runs against the bundled reference device; native code paths are named where they exist.</caption>
             <thead><tr><th scope="col">Provider</th><th scope="col">State</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Serial</th><td>Native Win32 and POSIX <code>termios</code> I/O, plus simulation. Exercised on a Linux pseudo-terminal; Windows COM ports have not been run.</td></tr>
-              <tr><th scope="row">Ethernet / IP</th><td>Native TCP and UDP sockets with deadline-bounded connects and no process-killing signal on a dropped peer. Exercised over loopback and between two Linux network namespaces.</td></tr>
+              <tr><th scope="row">Serial</th><td>Native Win32 and POSIX <code>termios</code> I/O, plus simulation. Run once against a Linux pseudo-terminal, locally and before 0.1.0, not in CI; Windows COM ports have not been run.</td></tr>
+              <tr><th scope="row">Ethernet / IP</th><td>Native TCP and UDP sockets with deadline-bounded connects and no process-killing signal on a dropped peer. Exercised over loopback in CI on every platform; traffic between two Linux network namespaces was run once locally, before 0.1.0.</td></tr>
               <tr><th scope="row">USB</th><td>Simulated. On Windows it can open a known device path or print queue; there is no native device enumeration yet.</td></tr>
               <tr><th scope="row">Parallel</th><td>Simulated. Native write paths for Windows and Linux exist but have not been run.</td></tr>
               <tr><th scope="row">Bluetooth</th><td>Simulated only.</td></tr>
@@ -148,7 +148,7 @@
             </tbody>
           </table>
         </div>
-        <p>Above the providers sit codecs and state machines for printer and network protocols, including LPD, FTP, TFTP, Telnet, chunked HTTP, SNMP v1, v2c and v3, mDNS, IPP, SSDP and LLDP. They are tested in-process against the simulated device. Apart from the opt-in discovery probe described under Status, they do not open network connections of their own.</p>
+        <p>Above the providers sit codecs and state machines for printer and network protocols, including LPD, FTP, TFTP, Telnet, chunked HTTP, SNMP v1, v2c and v3, mDNS, IPP, SSDP and LLDP. The older ones are tested in-process against the simulated device. SNMP v3, mDNS, IPP, SSDP and LLDP are encoders and decoders tested on their own, and SNMP v3 covers only the message header and security parameters. Apart from the opt-in discovery probe described under Limitations, they do not open network connections of their own.</p>
         <p>The simulator models an invented reference label printer deterministically, including its command responses and fault behaviours, so that applications, tests and agents can be exercised without hardware.</p>
       </section>
 
@@ -166,7 +166,7 @@
             <figcaption>The built-in providers, with a form generated from the Wi-Fi provider's JSON schema.</figcaption>
           </figure>
           <figure class="shot-frame">
-            <img src="/assets/projects/peripherallink-traffic-console.webp" width="1120" height="630" loading="lazy" alt="Studio's startup traffic log: a read-only snapshot of a command and response session with the simulated reference printer over TCP on the left, and a list of fault scenarios for the simulated device on the right.">
+            <img src="/assets/projects/peripherallink-traffic-console.webp" width="1120" height="630" loading="lazy" alt="Studio's startup traffic log: a read-only snapshot of a command and response session with the simulated reference printer at a simulated TCP address on the left, and a list of fault scenarios for the simulated device on the right.">
             <figcaption>A session with the simulated reference printer, recorded at start-up, and its fault scenarios.</figcaption>
           </figure>
         </div>
@@ -195,7 +195,7 @@
           <li>Break and purge, escaping of the Telnet command byte in both directions, a streaming parser, dual-stack address lookup, and a short probe that marks a silent server as unverified instead of hanging.</li>
           <li>C++ exceptions are converted to error codes before they can cross the C interface.</li>
         </ul>
-        <p>Besides its own loopback test server and the simulator, CI tests it against the upstream ser2net 4.6.0 server on Linux, bridged to a pseudo-terminal with a scripted device on the far end: 27 of 27 checks, including COM-port negotiation and a literal 0xFF byte in both directions. A fuzz target feeds each input to the parser whole and byte by byte and fails if the results differ. It has not been run against real serial hardware.</p>
+        <p>Besides its own loopback test server and the simulator, CI tests it against the upstream ser2net 4.6.0 server on Linux, bridged to a pseudo-terminal with a scripted device on the far end: 27 of 27 checks, including COM-port negotiation and a literal 0xFF byte in both directions. A fuzz target feeds each input to the parser whole and byte by byte and fails if the results differ. The repository lists bounded name resolution and full-duplex concurrency as open, and the plugin has not been run against real serial hardware.</p>
       </section>
 
       <section id="lab" aria-labelledby="lab-title">
@@ -203,7 +203,7 @@
         <h2 id="lab-title">Virtual devices, and drivers still in prototype.</h2>
         <p><a href="https://github.com/mkduncan/PeripheralLink-Virtualization">PeripheralLink-Virtualization</a> is the most experimental of the four repositories.</p>
         <ul>
-          <li><strong>Linux:</strong> a bridge that opens a real pseudo-terminal in raw mode and answers as a simple device. A verification script checks it three ways (with <code>stty</code>, an independent Python client and <code>pl-cli</code>) and then sends TCP traffic across a virtual Ethernet pair between two network namespaces. CI runs the <code>stty</code> and Python checks and the namespace test, with and without a 10 ms simulated network delay; the <code>pl-cli</code> check has only been run locally.</li>
+          <li><strong>Linux:</strong> a bridge that opens a real pseudo-terminal in raw mode and answers as a simple device. A verification script checks it three ways (with <code>stty</code>, an independent Python client and <code>pl-cli</code>) and then sends TCP traffic across a virtual Ethernet pair between two network namespaces. CI runs the <code>stty</code> and Python checks and the namespace helper's own echo test, with and without a 10 ms simulated network delay. Those CI steps do not involve the SDK: the <code>pl-cli</code> check and SDK traffic across the namespaces have only been run locally.</li>
           <li><strong>QEMU:</strong> a dependency-free C++23 client for the QEMU machine protocol that can add and remove character devices, network back ends and devices, query status, reset and quit. It has been tested only against a mock server.</li>
           <li><strong>Windows drivers:</strong> prototypes of a user-mode serial driver and kernel-mode network, USB and HID drivers built on the Windows driver frameworks. Each has a platform-independent core that is compiled and unit-tested. CI installs the Windows Driver Kit, compiles the four driver sources and the wire contract with warnings as errors (<code>/W4 /WX</code>) and links the four drivers into unsigned binaries. They have never been signed or loaded, and the network driver's packet path still drops frames.</li>
         </ul>
@@ -218,7 +218,7 @@
           <p>GitHub Actions builds and tests all four repositories on standard hosted runners, and every job passed on the commits the release tags point to: v0.1.2 for the SDK and v0.1.1 for the three companion repositories. The release workflows then built and published all four.</p>
         </div>
         <ul>
-          <li><strong>SDK, 12 of 12 jobs:</strong> 9 of 9 test suites (seven C++ suites and two script-driven tests: a JSON-schema check and a loopback test of the CLI's active probe) on Windows x64 and x86 with MSVC, including builds targeting Windows 7, on Linux with GCC 13, a static-runtime GCC build and Clang 19 under AddressSanitizer and UBSan, and on macOS 15 on Apple silicon and Intel. The Windows jobs also run the MCP server end to end and the Java binding on OpenJDK 17; every platform runs a loopback TCP check; three fuzz targets run for 60 seconds each; Studio's screenshot capture is checked; and a report-only coverage job measures 71% of lines on Linux.</li>
+          <li><strong>SDK, 12 of 12 jobs:</strong> 9 of 9 test suites (seven C++ suites and two script-driven tests: a JSON-schema check and a loopback test of the CLI's active probe) on Windows x64 and x86 with MSVC, including builds targeting Windows 7, on Linux with GCC 13, a static-runtime GCC build and Clang 19 under AddressSanitizer and UBSan, and on macOS 15 on Apple silicon and Intel. The Windows jobs also run the MCP server end to end, and one of them runs the Java binding on OpenJDK 17; every platform runs a loopback TCP check; three fuzz targets run for 60 seconds each; Studio's screenshot capture is checked; and a report-only coverage job measures 71% of lines on Linux.</li>
           <li><strong>Wire contract, 4 of 4:</strong> freestanding C99 and C11 builds with warnings as errors, Clang 18 under AddressSanitizer and UBSan, a 60-second fuzz run with the round-trip check, MSVC x64 and x86, and macOS 15.</li>
           <li><strong>RFC 2217 plugin, 6 of 6:</strong> the ser2net interop test, Clang 19 with sanitizers and a 60-second fuzz run, Windows x64, x86 and a Windows 7 target, and macOS.</li>
           <li><strong>Virtual-device lab, 3 of 3:</strong> 3 of 3 suites on Linux with GCC and on Windows with MSVC, the live pseudo-terminal check and the two-namespace network run on Linux, the driver compile with warnings as errors and unsigned link on Windows, and a 60-second Clang fuzz run of the driver cores.</li>
@@ -233,15 +233,15 @@
         <ol class="releases">
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/PeripheralLink/releases/tag/v0.1.2">0.1.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">Pre-release · CI build</span></div>
-            <p>SDK only. It fixes the CMake target name that broke the 0.1.1 release build. GitHub Actions built and published Windows x64, Linux x64 and macOS ARM64 archives with a software bill of materials, SHA-256 checksums and build-provenance attestations. The archives hold the command-line tool, libraries and headers; Studio, the MCP server and the Java binding are built from source.</p>
+            <p>SDK only. It fixes the CMake target name that broke the 0.1.1 release build. GitHub Actions built and published Windows x64, Linux x64 and macOS ARM64 archives with a software bill of materials, SHA-256 checksums and build-provenance attestations. The archives hold the command-line tool, libraries, headers, CMake package files, device profiles and schemas; Studio, the MCP server and the Java binding are built from source.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/PeripheralLink-Contract/releases/tag/v0.1.1">0.1.1</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">Pre-release · CI build</span></div>
-            <p>The wire contract, RFC 2217 plugin and virtual-device lab were tagged v0.1.1 and built and published by GitHub Actions with binaries, software bills of materials, SHA-256 checksums and build-provenance attestations; release builds pin sibling versions in <code>siblings.lock</code>. The changes make UBSan fatal, lengthen the fuzz runs, add the contract's round-trip check and make the Windows drivers compile with warnings as errors and link. The SDK's 0.1.1 release build failed on a CMake target name and published nothing; its tag has no release.</p>
+            <p>The wire contract, RFC 2217 plugin and virtual-device lab were tagged v0.1.1 and built and published by GitHub Actions with binaries, software bills of materials, SHA-256 checksums and build-provenance attestations (the lab's binaries are for Linux and Windows only); release builds pin sibling versions in <code>siblings.lock</code>. The changes make UBSan fatal, lengthen the fuzz runs, add the contract's round-trip check and make the Windows drivers compile with warnings as errors and link. The SDK's 0.1.1 release build failed on a CMake target name and published nothing; its tag has no release.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/PeripheralLink/releases/tag/v0.1.0">0.1.0</a><time datetime="2026-12-09">9 Dec 2026</time><span class="badge">Pre-release · source only</span></div>
-            <p>All four repositories are tagged v0.1.0 and published as GitHub pre-releases under the MIT license. The releases carry software bills of materials, a notice file and, for the SDK, SHA-256 checksums, but no binaries; build instructions are in each README. The RFC 2217 plugin and the virtual-device lab build only with the SDK or the wire contract checked out beside them, and CI checks them out from their main branches rather than from the tags.</p>
+            <p>All four repositories are tagged v0.1.0 and published as GitHub pre-releases under the MIT license. The releases carry software bills of materials, a notice file and, for the SDK, SHA-256 checksums, but no binaries; build instructions are in each README. The SDK, the RFC 2217 plugin and the virtual-device lab build only with a sibling repository checked out beside them (the wire contract, and for the plugin the SDK), and CI checks those out from their main branches rather than from the tags.</p>
           </li>
         </ol>
       </section>
@@ -250,8 +250,9 @@
         <p class="eyebrow">08 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li>Four of the six transport families are simulated, and the protocol layers are tested only against the simulator.</li>
-          <li>Active discovery is a bounded TCP connect probe limited to loopback and private address ranges, at most 254 hosts. It is exposed only as <code>pl-cli discover --probe</code>, with a loopback test, since SDK 0.1.2; the MCP server deliberately does not offer it.</li>
+          <li>Four of the six transport families are simulated, and the protocol layers are tested only against the simulator or as stand-alone encoders and decoders. TLS is a policy check only; no live TLS socket is opened.</li>
+          <li>Active discovery is a bounded TCP connect probe limited to loopback and private address ranges, at most 254 hosts. The C++ API has had it since 0.1.0, off unless explicitly enabled; since SDK 0.1.2 the command-line tool exposes it as <code>pl-cli discover --probe</code>, with a loopback test. The MCP server deliberately does not offer it.</li>
+          <li>The virtual USB profiles use private test identifiers from pid.codes, which are not unique and are not for use on physical hardware.</li>
           <li>Studio is a read-only viewer for Windows, and four CLI commands are placeholders.</li>
           <li>The Java binding targets Java 8 bytecode but has been run only on Java 17 and 21, and only as a 64-bit build.</li>
           <li>Several design documents describe components that are not in the code yet; the READMEs and verification records are the accurate account.</li>

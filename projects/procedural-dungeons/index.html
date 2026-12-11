@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Procedural Dungeons | Michael Kirkland Duncan</title>
-  <meta name="description" content="Procedural Dungeons: a first-person underground exploration engine in C++23 with its own Vulkan renderer, Surface Nets terrain, a fixed-point simulation library and synthesized audio, with no pre-made assets. Architecture, determinism testing, specification status and releases.">
+  <meta name="description" content="Procedural Dungeons: a first-person underground exploration engine in C++23 with its own Vulkan renderer, Surface Nets terrain, a fixed-point simulation library and synthesized audio, with no pre-made assets. Architecture, cross-compiler determinism testing, specification status and releases.">
   <meta name="author" content="Michael Kirkland Duncan">
   <meta property="og:title" content="Procedural Dungeons | Michael Kirkland Duncan">
-  <meta property="og:description" content="A first-person underground exploration engine with streamed procedural caves, its own Vulkan renderer and cross-compiler determinism tests. No third-party libraries beyond the OS and Vulkan.">
+  <meta property="og:description" content="A first-person underground exploration engine with streamed procedural caves, its own Vulkan renderer, run-time synthesized assets and determinism tests across four compiler and architecture targets.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Michael Kirkland Duncan">
   <meta property="og:locale" content="en_US">
@@ -43,7 +43,7 @@
         "codeRepository": "https://github.com/mkduncan/Procedural-Dungeons",
         "programmingLanguage": "C++",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "2.3.3",
+        "version": "3.1.0",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -92,10 +92,10 @@
     <div>
       <div class="project-kicker"><span>PROCEDURAL GAME ENGINE</span><span>C++23 · Vulkan · MIT</span></div>
       <h1 id="page-title">Procedural Dungeons</h1>
-      <p class="lede">A first-person underground exploration engine and playable demo. It streams procedurally generated caves, mines, dungeon chambers and settlements in chunks, meshes them from signed-distance fields, and draws them with its own Vulkan renderer. Meshes, surface detail, sound effects, music and speech are all synthesized at run time; nothing ships as a pre-made asset, and the only libraries linked are the C++ standard library, operating-system libraries and Vulkan.</p>
+      <p class="lede">A first-person underground exploration engine and playable demo. It streams procedurally generated caves, mines, dungeon chambers and settlements in chunks, meshes them from signed-distance fields, and draws them with its own Vulkan renderer. Meshes, surface detail, sound effects, music and speech are all synthesized at run time; nothing ships as a pre-made asset. Beyond the C++ standard library, operating-system libraries and Vulkan, the engine links two small vendored libraries, zstd for save compression and meshoptimizer for mesh clustering, each pinned by hash and confined to one source file.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/mkduncan/Procedural-Dungeons">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.3">Release 2.3.3 <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v3.1.0">Release 3.1.0 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -105,12 +105,12 @@
   </section>
 
   <div class="facts" role="list" aria-label="Key figures">
-    <div role="listitem"><strong>0</strong><small>Third-party libraries beyond OS system libraries and Vulkan</small></div>
-    <div role="listitem"><strong>3</strong><small>Compilers required to produce identical hashes in CI for 2.3.3</small></div>
-    <div role="listitem"><strong>5</strong><small>World seeds hashed per compiler, over generation, simulation, meshes and audio</small></div>
+    <div role="listitem"><strong>2</strong><small>Vendored third-party libraries, pinned by hash; the core engine layers link none</small></div>
+    <div role="listitem"><strong>4</strong><small>Compiler and architecture targets required to produce identical hashes in CI for 3.1.0</small></div>
+    <div role="listitem"><strong>5</strong><small>World seeds hashed per target, over generation, simulation, meshes and audio</small></div>
     <div role="listitem"><strong>17</strong><small>Engine libraries in eight dependency layers enforced at configure time</small></div>
   </div>
-  <p class="facts-note">Verification figures are from the GitHub Actions run on the 2.3.3 release commit. Screenshots and performance figures are from 2.2.0.</p>
+  <p class="facts-note">Verification figures are from the GitHub Actions run on the 3.1.0 release commit. Screenshots are from 2.2.0; worlds generated by 3.x differ from 2.x worlds.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -158,7 +158,7 @@
       <section id="architecture" aria-labelledby="architecture-title">
         <p class="eyebrow">02 / Architecture</p>
         <h2 id="architecture-title">Seventeen libraries, eight layers, one direction.</h2>
-        <p>A library may link only libraries in lower layers, and the lower layers and the headless tools never include Vulkan, windowing or audio code. CMake checks every link edge when the project is configured.</p>
+        <p>A library may link only libraries in lower layers, and the lower layers and the headless tools never include Vulkan, windowing or audio code. CMake checks every link edge and include boundary when the project is configured. Two application-support libraries sit above the seventeen, in a ninth layer.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="layers-caption">
           <table>
             <caption id="layers-caption">Engine layers, from the repository's architecture document.</caption>
@@ -166,23 +166,24 @@
             <tbody>
               <tr><th scope="row">0 · Core</th><td>Checked 64- and 128-bit integer math, CRC32C, BLAKE3, the Philox counter-based generator, integer coordinates, canonical JSON and a deterministic job system</td></tr>
               <tr><th scope="row">1 · Math, config</th><td>Q16.16 fixed point with polynomial and CORDIC transcendentals, noise, exact geometric predicates; rule catalog, presets and input bindings</td></tr>
-              <tr><th scope="row">2 · Geometry</th><td>Signed-distance graph, sparse voxel bricks and QEF-regularized Surface Nets at three levels of detail</td></tr>
-              <tr><th scope="row">3 · World</th><td>Typed world channels, asynchronous streaming and sandboxed asset paths</td></tr>
-              <tr><th scope="row">4 · Generation, persistence, physics, navigation</th><td>Stratigraphy, faults, cave processes and dungeon and mine planners; the transactional save container; the millimetre character controller, integer rigid bodies and ropes; two-tier 3D pathfinding</td></tr>
+              <tr><th scope="row">2 · Geometry</th><td>Signed-distance graph, certified sparse voxel bricks, Surface Nets with QEF vertex placement at three levels of detail, a mesh verifier, and cluster hierarchies built with meshoptimizer</td></tr>
+              <tr><th scope="row">3 · World</th><td>Twenty-three typed world channels with a conservation ledger, asynchronous streaming and sandboxed asset paths</td></tr>
+              <tr><th scope="row">4 · Generation, persistence, physics, navigation</th><td>Stratigraphy, faults, cave processes and dungeon and mine planners; the transactional save container, with zstd-compressed frames; the millimetre character controller, integer rigid bodies and ropes; two-tier 3D pathfinding</td></tr>
               <tr><th scope="row">5 · Simulation, media</th><td>World genesis and a parallel deterministic world tick with flood and gas grids, rock mechanics, ecology, economy and AI; procedural meshes, materials, sound effects, music and speech</td></tr>
               <tr><th scope="row">6 · Audio, text, platform, support</th><td>Fixed-point 48 kHz mixer with diffraction and reverb; localization and Arabic shaping; Win32, Wayland and XCB windows and input; crash handling</td></tr>
-              <tr><th scope="row">7 · Renderer, tools</th><td>The Vulkan renderer; command-line tools for asset packs and save inspection, repair and compaction</td></tr>
+              <tr><th scope="row">7 · Renderer, tools</th><td>The Vulkan renderer; command-line tools for asset packs and save inspection, repair, compaction and migration</td></tr>
+              <tr><th scope="row">8 · Application support</th><td>The chunk streamer and the loopback QA server; the debug overlay used by the tools</td></tr>
             </tbody>
           </table>
         </div>
         <h3>Terrain</h3>
-        <p>Each chunk samples a 37×37×37 lattice at its finest level of detail, at global integer-millimetre positions, so samples on a chunk border match the neighbour's bit for bit. Quads are triangulated with exact 256-bit orientation predicates, and empty cells are skipped using a Lipschitz bound.</p>
+        <p>Each chunk samples a 37×37×37 lattice at its finest level of detail, at global integer-millimetre positions, so samples on a chunk border match the neighbour's bit for bit. Since 3.1.0 each surface vertex is placed by twelve bisection steps along the cell edges and a QEF solve. Quads are triangulated with exact 256-bit orientation predicates, empty cells are skipped using a Lipschitz bound, and the tests check meshes for manifoldness, self-intersection and enclosure.</p>
         <h3>Simulation and randomness</h3>
-        <p>The simulation library runs in Q16.16 fixed point with overflow-free transcendentals. Randomness is derived, never stored: the master seed is turned into a world key with BLAKE3, and each domain's stream is a keyed hash that seeds a Philox-4x32-10 counter. The world advances in fixed 50 ms steps, and water and gas are conserved by construction.</p>
+        <p>The simulation library runs in Q16.16 fixed point with overflow-free transcendentals. Randomness is derived, never stored: the master seed is turned into a world key with BLAKE3, and each domain's stream is a keyed hash that seeds a Philox-4x32-10 counter. The world advances in fixed 50 ms steps, counted on a 120 kHz tick clock since 3.0.0, and water and gas are conserved by construction.</p>
         <h3>Rendering and sound</h3>
         <p>The renderer uses Vulkan 1.3 dynamic rendering, synchronization2 and <code>vkQueueSubmit2</code>, with a fallback for 1.2 drivers: GGX lighting, a point-light shadow cubemap, water reflections, an underwater Snell's window, GPU timestamps and memory-budget tracking. Audio is synthesized at 48 kHz from physical models, with dynamic-programming music, early reflections and a feedback-delay-network reverb, portal diffraction, and a fixed-point Klatt speech synthesizer.</p>
         <h3>Saves</h3>
-        <p>The save container uses dual superblocks written alternately, CRC32C and BLAKE3 checks that reject tampering, a seven-phase commit order and reverse-scan crash recovery.</p>
+        <p>The save container uses dual superblocks written alternately, CRC32C and BLAKE3 checks that reject tampering, a seven-phase commit order and reverse-scan crash recovery. Version 3 of the container, introduced in 3.0.0, compresses frames with zstd, and a migration tool converts 2.3.x saves without modifying the original.</p>
         <figure class="shot-frame">
           <img src="/assets/projects/dungeons-qa-workbench.webp" width="1120" height="630" loading="lazy" alt="The QA workbench: a tabbed diagnostics panel with shading, shadow, gas and water controls and a click-to-teleport radar, over the dungeon scene.">
           <figcaption>The QA workbench used to inspect rendering, assets, audio, geology and saves.</figcaption>
@@ -191,12 +192,12 @@
 
       <section id="determinism" aria-labelledby="determinism-title">
         <p class="eyebrow">03 / Determinism</p>
-        <h2 id="determinism-title">Three compilers, one answer.</h2>
+        <h2 id="determinism-title">Four builds, one answer.</h2>
         <div class="callout">
-          <span class="eyebrow">Release 2.3.3 · CI build</span>
-          <p>All nine CI jobs passed on the release commit, and the release workflow built, smoke-tested and published the Windows and Linux archives with SHA-256 checksums. Release 2.3.2 was the previous CI build, also with nine jobs.</p>
+          <span class="eyebrow">Release 3.1.0 · CI build</span>
+          <p>All eleven CI jobs passed on the release commit. The release workflow requires that run to be green, builds the Linux game, headless tool and benchmark twice and requires identical binaries, smoke-tests the Linux package, and publishes the Windows and Linux archives with SHA-256 checksums. Release 3.0.0 passed the same eleven jobs.</p>
         </div>
-        <p>For each of five fixed seeds, the MSVC, GCC 14 and Clang 18 jobs each produce hashes of:</p>
+        <p>For each of five fixed seeds, four jobs (MSVC on Windows x64, GCC 14 and Clang 18 on Linux x64, and GCC 14 on Linux ARM64) each produce hashes of:</p>
         <ul>
           <li>200 years of world genesis;</li>
           <li>a simulation run on one thread and on four threads, which had to match;</li>
@@ -204,9 +205,9 @@
           <li>signed-distance samples and meshes at all three levels of detail, from both the game and the headless tool;</li>
           <li>the offline 48 kHz audio mix.</li>
         </ul>
-        <p>A final job compares the three compilers' hash files byte for byte and fails on any difference, and another requires the development, release, determinism and headless builds to agree. In 2.2.0 each compiler job also recorded and replayed a headless session and a game session, checked performance budgets, and confirmed that different seeds give different results.</p>
-        <p>The Linux jobs launch the game, the editor and the workbench under both Xvfb (XCB) and headless Weston (Wayland), smoke-test the packaged Linux release, and run offscreen render tests on Mesa's software Vulkan driver with the validation layers required. A sanitizer job runs the test gates under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer, and clang-format and clang-tidy run with warnings as errors. For 2.3.2 CI added ThreadSanitizer, five libFuzzer targets in the sanitizer job, and source coverage.</p>
-        <p>Since the release, main adds two CI jobs: a GCC 14 build on ARM64 whose hashes must match the three x64 compilers, and a job that reverts the 2.3.3 fixes and requires their tests to fail. A weekly fuzz workflow (five targets, ten minutes each) has so far been run only by hand, twice.</p>
+        <p>A final job compares the four hash files byte for byte and fails on any difference, and another requires the development, release, determinism and headless builds to agree. The three x64 jobs also record and replay a headless session and a game session, and all four check the performance budgets. In the Linux GCC job on the release commit the eight test gates executed 116,414 assertions at 1,807 distinct check sites, most of them mesh checks added in 3.1.0.</p>
+        <p>The Linux x64 jobs launch the game, the editor and the workbench under both Xvfb (XCB) and headless Weston (Wayland), smoke-test a packaged Linux build, and run offscreen render tests on Mesa's software Vulkan driver with the validation layers required. A sanitizer job runs the test gates under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer and gives five libFuzzer targets a short run; other jobs run ThreadSanitizer, source coverage, and clang-format and clang-tidy with warnings as errors. A regression-guard job reverts the 2.3.3 fixes and requires their tests to fail.</p>
+        <p>A weekly fuzz workflow (five targets, ten minutes each) has run twice, both times by hand and both before the 3.0.0 code was merged. It has not yet run on its schedule.</p>
         <p>Not in CI: rendering on a hardware GPU and the 60 frames-per-second target.</p>
         <div class="callout">
           <span class="eyebrow">What CI found in 2.3.1</span>
@@ -219,18 +220,17 @@
         <h2 id="performance-title">Budgets that are checked, and one that is not.</h2>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="perf-caption">
           <table>
-            <caption id="perf-caption">From a commit shortly before the 2.2.0 tag. CI figures are from hosted runners without a GPU; the laptop is an Intel Core i5-1135G7 with Iris Xe graphics on Windows 10, median of three runs.</caption>
-            <thead><tr><th scope="col">Measure (budget)</th><th scope="col" class="num">MSVC CI</th><th scope="col" class="num">GCC 14 CI</th><th scope="col" class="num">Laptop</th></tr></thead>
+            <caption id="perf-caption">From the CI run on the final commit of the 3.1.0 pull request, on hosted runners without a GPU; median of three runs.</caption>
+            <thead><tr><th scope="col">Measure (budget)</th><th scope="col" class="num">MSVC x64</th><th scope="col" class="num">GCC 14 x64</th><th scope="col" class="num">Clang 18 x64</th><th scope="col" class="num">GCC 14 ARM64</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Mesh one chunk, finest level (≤ 85 ms)</th><td class="num">26.1 ms</td><td class="num">22.2 ms</td><td class="num">83.5 ms</td></tr>
-              <tr><th scope="row">Full world tick, 4 threads (≤ 4 ms)</th><td class="num">70 µs</td><td class="num">86 µs</td><td class="num">200 µs</td></tr>
-              <tr><th scope="row">Reverb block at 48 kHz (≤ 600 µs)</th><td class="num">10 µs</td><td class="num">12 µs</td><td class="num">36 µs</td></tr>
-              <tr><th scope="row">Main-thread mesh stalls (0)</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
-              <tr><th scope="row">Frame time at 1280×720, median</th><td class="num">—</td><td class="num">software only</td><td class="num">59.2 ms</td></tr>
+              <tr><th scope="row">Mesh one chunk, finest level (≤ 85 ms)</th><td class="num">61.6 ms</td><td class="num">31.6 ms</td><td class="num">36.0 ms</td><td class="num">42.7 ms</td></tr>
+              <tr><th scope="row">Game-loop world tick, 4 threads (≤ 4 ms)</th><td class="num">326 µs</td><td class="num">2.35 ms</td><td class="num">1.37 ms</td><td class="num">1.88 ms</td></tr>
+              <tr><th scope="row">Reverb block at 48 kHz (≤ 600 µs)</th><td class="num">19 µs</td><td class="num">9 µs</td><td class="num">8 µs</td><td class="num">14 µs</td></tr>
+              <tr><th scope="row">Main-thread mesh stalls (0)</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
             </tbody>
           </table>
         </div>
-        <p>On the laptop's integrated graphics the game renders about 17 frames per second at 1280×720, well short of the 60 frames-per-second target, which the project states is not verified in CI. Frame times on the software Vulkan driver are functional telemetry, not GPU performance.</p>
+        <p>The repository's last laptop measurement is from the 2.3.0 build, on an Intel Core i5-1135G7 with Iris Xe graphics. There, meshing one chunk took 123.6 ms, over the budget, and the game loop at 1280×720 on the High quality tier had a median frame time of 84 ms, about 12 frames per second. Nothing from 3.x has been measured on a hardware GPU. The 60 frames-per-second target, which the project sets for discrete GPUs, has not been demonstrated. Frame times on the software Vulkan driver in CI are functional telemetry, not GPU performance.</p>
       </section>
 
       <section id="specification" aria-labelledby="specification-title">
@@ -245,19 +245,24 @@
           <li>The dungeon, mine and settlement planners run, but the places the player visits are hand-authored templates.</li>
           <li>The editor cannot yet open or save a world, and quality tiers do not yet change rendering.</li>
         </ul>
-        <p>Release 2.3.1 closes part of this. The integer-millimetre controller now moves the player on a fixed step, and planner rooms and cave passages are carved into the single signed-distance field that meshing and collision share. Release 2.3.2 computes the terrain distance in double precision and stores collider sizes in integer millimetres. The distance is still not the specified integer millimetres, and creatures and props still run outside the fixed-point simulation.</p>
-        <p>Since 2.3.3 the specification on main has been replaced by a unified <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/SPECIFICATION.md">3.0 design</a> in sixteen parts. It sets a different target architecture, including a new save container, a visibility-buffer renderer and eleven pinned third-party libraries behind adapters, which will end the 2.x line's no-third-party-library property. The 2.3.3 code is its baseline. The repository's <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/main/docs/CONFORMANCE.md">conformance ledger</a> tracks 121 items against it: 12 verified, 104 open, 3 that need specific hardware or review panels, and 2 deferred. Working through that ledger in phased releases is the main open work.</p>
+        <p>Release 2.3.1 closes part of this. The integer-millimetre controller now moves the player on a fixed step, and planner rooms and cave passages are carved into the single signed-distance field that meshing and collision share. Release 2.3.2 computes the terrain distance in double precision, which the specification as of 2.3.3 permits, and stores collider sizes in integer millimetres. As of 3.1.0, creatures, props and rubble still run outside the single world store.</p>
+        <p>Release 3.0.0 replaced that document with a unified <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v3.1.0/SPECIFICATION.md">3.0 specification</a> in sixteen parts. It sets a different target architecture, including a new save container, a visibility-buffer renderer and eleven pinned third-party libraries behind adapters, which ends the 2.x line's no-third-party-library property. The 3.x releases implement it in twelve phases. Release 3.0.0 covers phases 1 and 2: the kernel conventions, a 23-channel world store with a conservation ledger, and the version-3 save container. Release 3.1.0 covers phase 3, the geometry kernel.</p>
+        <p>The repository's <a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v3.1.0/docs/CONFORMANCE.md">conformance ledger</a> tracks 121 items against the specification. At 3.1.0, 24 are verified, 92 are open, 3 need specific hardware or review panels, and 2 are deferred. The project describes the specification itself as closed, with no open items left in the document, and states that the build does not yet conform to it. Two of the eleven libraries are in: zstd and meshoptimizer. The cluster hierarchies and visibility-buffer packing from phase 3 are built and tested as library code, but the renderer is still the forward renderer from 2.x and does not use them. Phases 4 to 12 are the main open work.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
-          <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/tree/main">Unreleased</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>The 3.0 specification (version 3.0.4) replaced the earlier one on main, and the conformance ledger, tooling and source citations were rebuilt around it. CI gained an ARM64 determinism job, a regression guard for the 2.3.3 fixes, a pinned shader compiler and a weekly fuzz workflow. The source tree was then reorganized into the layered <code>libs/</code> and <code>apps/</code> layout the specification calls for, with stricter conversion warnings and include-boundary checks. No engine behaviour changed, and world hashes are the same as 2.3.3's.</p>
-          </li>
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v3.1.0">3.1.0</a><time datetime="2026-12-11">11 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>Phase 3 of the 3.0 specification, the geometry kernel. Terrain vertices are now placed by bisection along cell edges and a QEF solve, so the 30 mesh hashes changed while the 40 genesis, simulation, signed-distance and audio hashes are the same as 3.0.0's. Adds certified 128 mm signed-distance bricks, a mesh verifier for manifoldness, self-intersection and enclosure, and cluster hierarchies built with meshoptimizer 1.3, the second vendored library, with a 64-bit visibility-buffer packing that the renderer does not use yet. Windows and Linux downloads with SHA-256 checksums.</p>
+          </li>
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v3.0.0">3.0.0</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>The first release against the 3.0 specification: phases 1 and 2, together with the specification swap, the CI hardening and the move to a layered <code>libs/</code> and <code>apps/</code> source layout that preceded them. The signed-distance field is now negative inside rock, world time is counted in 120 kHz ticks, temperatures are in millikelvin and random-stream ordinals are 64-bit, so 3.0.0 worlds differ from 2.x worlds and all 70 reference hashes were regenerated. The world store grows to 23 channels with a conservation ledger. Saves move to a version-3 container compressed with zstd 1.5.7, the first vendored third-party library, and a migration tool converts 2.3.x saves without modifying the original. CI grows to eleven jobs with an ARM64 determinism job and a regression guard for the 2.3.3 fixes. Windows and Linux downloads with SHA-256 checksums.</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Procedural-Dungeons/releases/tag/v2.3.3">2.3.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>Fixes a freeze after the first frame at the default quality setting, caused by the chunk-plan cache evicting entries it still needed; hammer strikes now hit creatures in front of the player, including low ones, before carving rock; mining reach is capped; and falling-stone damage is limited to ceiling rock directly overhead. World hashes are unchanged from 2.3.2. Windows and Linux downloads with SHA-256 checksums.</p>
           </li>
@@ -288,11 +293,14 @@
         <p class="eyebrow">07 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li>The gap between the specification and the build described above.</li>
+          <li>The gap between the specification and the build described above: 24 of 121 ledger items are verified at 3.1.0.</li>
+          <li>Worlds generated by 3.x differ from 2.x worlds. Saves from 2.3.x have to be converted with the migration tool, and 2.2.0 saves cannot be loaded.</li>
+          <li>Nothing from 3.x has been measured on a hardware GPU, and 60 frames per second has not been demonstrated; the 2.3.0 build ran at about 12 frames per second on integrated graphics.</li>
           <li>Interactive play on a physical Linux desktop, Linux audio hardware and USB gamepads are not covered by CI.</li>
           <li>Floods use 2.5D grids and gases coarse 3D grids, not full fluid dynamics.</li>
           <li>Replay checksums detect corruption but are not signatures.</li>
-          <li>ARM64 is built and tested in CI on main, with hashes identical to x64, but there is no ARM64 release build.</li>
+          <li>ARM64 is built and tested in CI, with hashes identical to x64, but there is no ARM64 release build.</li>
+          <li>Release archives carry SHA-256 checksums but no build-provenance attestations or bills of materials.</li>
           <li>Single-player and offline only.</li>
         </ul>
       </section>
@@ -301,12 +309,13 @@
         <p class="eyebrow">08 / Documents</p>
         <h2 id="links-title">Read the source material.</h2>
         <ul class="link-list">
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/SPECIFICATION.md">Specification <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/docs/ARCHITECTURE.md">Architecture <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/docs/CONTROLS.md">Controls and tools <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/docs/REPLAY_FORMAT.md">Replay format <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v2.3.3/README.md#visual-gallery">Screenshot gallery <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/actions/runs/48493201120">CI run for the 2.3.3 release commit <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v3.1.0/SPECIFICATION.md">Specification <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v3.1.0/docs/ARCHITECTURE.md">Architecture <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v3.1.0/docs/CONTROLS.md">Controls and tools <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v3.1.0/docs/REPLAY_FORMAT.md">Replay format <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v3.1.0/README.md#visual-gallery">Screenshot gallery <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/blob/v3.1.0/docs/CONFORMANCE.md">Conformance ledger <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Procedural-Dungeons/actions/runs/48707745633">CI run for the 3.1.0 release commit <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
 
