@@ -244,16 +244,20 @@
           <li><strong>Release assets:</strong> SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
         </ul>
         <p>The repository's conformance ledger has no open items for 0.2.3: 169 are verified, 15 are closed by documentation and 1 is closed.</p>
-        <p>Not covered for 0.2.3: interactive Linux desktop sessions, the GUI on macOS, and a timed fuzzing campaign on the release commit itself. One macOS interrupt-handling test is intermittent, as the release run showed; a fix is in an open pull request and is not released. The 0.2.2 and 0.2.3 release notes now carry dated corrections to figures they misquoted, and the README inside the 0.2.3 tag still has the uncorrected text.</p>
+        <p>Not covered for 0.2.3: interactive Linux desktop sessions, the GUI on macOS, and a timed fuzzing campaign on the release commit itself. One macOS interrupt-handling test is intermittent, as the release run showed; a change intended to fix it is on main and is not released. The 0.2.2 and 0.2.3 release notes now carry dated corrections to figures they misquoted, and the README inside the 0.2.3 tag still has the uncorrected text.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/commits/main">Unreleased</a><time datetime="2026-12-12">12 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>On main, not released. Ctrl+C and termination signals on Linux and macOS are now handled through a self-pipe, intended to fix the intermittent macOS interrupt test seen in the 0.2.3 release run; the test passed 200 of 200 runs on Linux and on macOS, but was not run with the change reverted. A patch to the pinned Zstandard dictionary trainer stops a crash when an archive is created under a very tight memory cap: in CI the patched build passed 50 of 50 runs and the unpatched build crashed in 38 of 50. Running out of memory now ends the job. Archive format 1.1 is unchanged. The CI run on the current main commit passed all 17 jobs on its first attempt.</p>
+          </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.3">0.2.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>The memory limit now counts each compressor's working memory as well as the data buffers, and finished blocks are written out promptly, so memory use on very large inputs stays bounded. The archive being written is flushed to disk every 64 MiB. A hang on Windows when the process runs under a tight memory cap is fixed, Ctrl+C at the password prompt on Linux and macOS ends the program cleanly, and a file that changes while it is being read is detected sooner. Archive format 1.1 is unchanged. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
+            <p>The memory limit now counts each compressor's working memory as well as the data buffers, and finished blocks are written out promptly, so memory use on very large inputs stays bounded. The archive being written is flushed to disk every 64 MiB. A failure on Windows when the process runs under a tight memory cap is fixed (the release notes call it a hang; with the fix reverted, CI shows a crash), Ctrl+C at the password prompt on Linux and macOS ends the program cleanly, and a file that changes while it is being read is detected sooner. Archive format 1.1 is unchanged. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.2">0.2.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
