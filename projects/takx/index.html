@@ -183,7 +183,7 @@
             </tbody>
           </table>
         </div>
-        <p>The repository's table has 18 rows; this one omits six that repeat a tool at another preset. Release 2.5.0 also added a counter of the encoder's arithmetic work. Against 2.4.0 on this corpus, 2.6.0's <code>-p3</code> output is 0.32% smaller for 3.0 times less counted work, and <code>-p4m</code> is 0.10% smaller for 3.2 times less.</p>
+        <p>The repository's table has 18 rows; this one omits six that repeat a tool at another preset. Release 2.5.0 also added a counter of the encoder's arithmetic work. Against 2.4.0 on this corpus, 2.6.0's <code>-p3</code> output is 0.32% smaller for 3.0 times less counted work, and <code>-p4m</code> is 0.10% smaller for 3.2 times less. Those are counts of arithmetic work, not times, and they left out the entropy coder's planning step; on the clock, 2.6.0's <code>-p3</code> encoded 1.09 times as fast as 2.5.1's.</p>
         <p>On the 20-excerpt corpus <code>-p4m</code> is 46.19% of PCM. On its 19 integer tracks it is 45.93%, against 46.83% for reference TAK and 48.45% for FLAC −8. TAK-X is not smallest everywhere: Monkey's Audio is smaller on one rock track, and the suite's own TAK-compatible mode is smaller on two tracks.</p>
         <h3>The earlier studio-corpus measurement</h3>
         <p>Eight 15-second excerpts of commercial music (22.84 MB of PCM; seven at 16-bit 44.1 kHz and one at 24-bit 48 kHz), with decode speed measured on a separate 180-second track. This corpus cannot be shared and has not been re-encoded since 2.1.0. Encode speed is total audio duration over wall-clock time; <code>takc</code> uses up to eight threads and the reference TAK encoder one. FLAC and WavPack were encoded through FFmpeg, not their reference tools.</p>
@@ -206,7 +206,7 @@
             </tbody>
           </table>
         </div>
-        <p>Decode speeds use automatic threading; the reference decoder (*) is single-threaded. In that measurement the higher TAK-X presets compressed best but encoded slower than real time, while FLAC and the reference TAK encoder were far faster. Release 2.6.0 added a CI job that times it against 2.5.1 in one run: <code>-p3</code> encodes 1.09 times faster, and the other presets are within 5% either way. No absolute speed has been measured since 2.1.0.</p>
+        <p>Decode speeds use automatic threading; the reference decoder (*) is single-threaded. In that measurement the higher TAK-X presets compressed best but encoded slower than real time, while FLAC and the reference TAK encoder were far faster. Release 2.6.0 added a CI job that times it against 2.5.1 in one run: <code>-p3</code> encodes 1.09 times faster, and the other presets are within 5% either way. No absolute speed has been published since 2.1.0.</p>
         <h3>Formats TAK 2.3.3 cannot store</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ext-caption">
           <table>
@@ -240,7 +240,7 @@
           <li><strong>Coverage and static analysis:</strong> 89.96% of lines, 95.23% of functions and 78.23% of branches; CodeQL with no alerts.</li>
           <li><strong>ARM64:</strong> since 2.4.0 the TAK-X decode path has NEON kernels, tested against the scalar path on Linux and macOS. Across four runs on hosted ARM64 runners, decoding was 2.4 to 3.1 times faster than scalar for 16-bit audio and 2.1 to 2.7 times for 24-bit, with identical output; the scalar timing varies from run to run.</li>
         </ul>
-        <p>Decoding is lossless on every target, and since 2.3.0 the TAK-X encoder produces byte-identical files on all seven targets: the stream-hash test pins one hash per stream (39 hashes, 94 checks) and fails if a per-platform override appears. Release 2.5.0 changed the encoder's search, so 24 of the 39 hashes were regenerated, and 2.6.0 changed it again and regenerated 15; the format, the conformance vectors and the reference decoder did not change. Before 2.5.1, two libFuzzer runs on the 2.5 code, started by hand, ran each of four targets for 120 seconds (1.8 and 1.9 million executions) and found no crashes; the second run's log shows the damaged-file recovery path being reached. The weekly fuzzing workflow is scheduled but has not yet run on its schedule.</p>
+        <p>Decoding is lossless on every target, and since 2.3.0 the TAK-X encoder produces byte-identical files on all seven targets: the stream-hash test pins one hash per stream (39 hashes, 94 checks) and fails if a per-platform override appears. Release 2.5.0 changed the encoder's search, so 24 of the 39 hashes were regenerated, and 2.6.0 changed it again and regenerated 15; the format, the conformance vectors and the reference decoder did not change. Before 2.5.1, two libFuzzer runs on the 2.5 code, started by hand, ran each of four targets for 120 seconds (1.8 and 1.9 million executions) and found no crashes; the second run's log shows the damaged-file recovery path being reached. The weekly fuzzing workflow first ran on its schedule on 13 December 2026, on the 2.6 code: four targets for two minutes each, 1.09 million executions, no crashes.</p>
         <div class="callout">
           <span class="eyebrow">Release 2.2.1 · local build</span>
           <p>Built and tested on Windows with GitHub Actions paused. Every run used a clean committed tree and is recorded, with its log, in the repository's <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.2.2/docs/VERIFICATION.md">verification record</a>.</p>
@@ -285,9 +285,13 @@
         <p class="eyebrow">07 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/TAKX-Audio-Codec/commits/main">Unreleased</a><time datetime="2026-12-18">18 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>On main since 2.6.0, prepared as 2.7.0 but not released. The encoder is 1.18 to 1.95 times as fast as 2.6.0's, depending on the preset, with byte-identical output, and decoding speed is unchanged. This was measured in CI against 2.6.0 on a pre-merge commit with the same code (run 50230310864). Adds encoder unit tests and an encoder fuzz target; the format and the stream hashes are unchanged.</p>
+          </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.6.0">2.6.0</a><time datetime="2026-12-12">12 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Every preset is now no larger than the one below it on all 26 public tracks, and CI checks that ordering. <code>-p2</code> regains its 2.5.0 loss, and on the 8-bit track TAK-X is now smaller than reference TAK. Adds the 20-excerpt corpus and a CI timing comparison. Output bytes change for some streams; the format and the decoders do not.</p>
+            <p>Every preset is now no larger than the one below it on all 26 public tracks, and CI checks that ordering. <code>-p2</code> regains its 2.5.0 loss, and on the 8-bit track TAK-X is now smaller than reference TAK. Adds the 20-excerpt corpus and a CI timing comparison. Output bytes change for some streams; the format and the decoders do not. On 9 of the 20 wider-corpus tracks, the smallest TAK-X file is larger than 2.5.1's smallest, by up to 5,106 bytes.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.5.1">2.5.1</a><time datetime="2026-12-12">12 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -329,12 +333,12 @@
         <p class="eyebrow">08 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li>The higher presets encoded slower than real time when last timed, with 2.1.0. Timed against 2.5.1 in CI, 2.6.0 is 9% faster at <code>-p3</code> and 2 to 5% slower at <code>-p2</code>, <code>-p4</code> and <code>-p4m</code>.</li>
+          <li>The higher presets encoded slower than real time when last timed, with 2.1.0. Timed against 2.5.1 in CI, 2.6.0 is 2% faster at <code>-p0</code> and 9% at <code>-p3</code>, and 2 to 5% slower at <code>-p1</code>, <code>-p2</code>, <code>-p4</code> and <code>-p4m</code>. The unreleased encoder on main is faster again.</li>
           <li>The public benchmarks are 26 excerpts of 15 to 30 seconds. The studio-corpus table was measured with 2.1.0 and has not been repeated.</li>
           <li>On ARM64 some paths are still scalar: PCM packing for 8-bit, floating-point, mono 24- and 32-bit and more than two channels, and some adaptive-filter configurations. The entropy coder is scalar on every architecture.</li>
           <li><code>.takx</code> files are read only by this code base and its reference decoder.</li>
           <li>TAK compatibility is tested across standard matrices; complete conformance with an undocumented proprietary format is not claimed.</li>
-          <li>Fuzzing so far is corpus replays, a mutation suite and four manually started libFuzzer runs of one to two minutes per target, two of them on the 2.5 code. The weekly campaign is scheduled but has not run yet.</li>
+          <li>Fuzzing so far is corpus replays, a mutation suite and four manually started libFuzzer runs of one to two minutes per target, two of them on the 2.5 code, and one scheduled run of two minutes per target on the 2.6 code. On main, a new encoder fuzz target ran for ten minutes and found nothing, but it reached only 4,622 inputs and ran before the encoder speed-up.</li>
           <li>The macOS binaries are for Apple Silicon only; Intel macOS is untested.</li>
         </ul>
       </section>

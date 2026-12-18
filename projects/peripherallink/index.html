@@ -106,7 +106,7 @@
 
   <div class="facts" role="list" aria-label="Key figures">
     <div role="listitem"><strong>4</strong><small>Repositories: SDK, wire contract, RFC 2217 plugin, virtual-device lab</small></div>
-    <div role="listitem"><strong>2 of 6</strong><small>Transport families with native I/O so far: serial and TCP/UDP</small></div>
+    <div role="listitem"><strong>2 of 6</strong><small>Transport families with native I/O in release 0.1.2: serial and TCP/UDP</small></div>
     <div role="listitem"><strong>5</strong><small>MCP tools, limited to simulated devices unless explicitly allowed</small></div>
     <div role="listitem"><strong>25</strong><small>GitHub Actions jobs passing across the four repositories on Windows, Linux and macOS</small></div>
   </div>
@@ -139,12 +139,12 @@
             <caption id="providers-caption">Built-in providers at version 0.1.2. "Simulated" means the provider runs against the bundled reference device; native code paths are named where they exist.</caption>
             <thead><tr><th scope="col">Provider</th><th scope="col">State</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Serial</th><td>Native Win32 and POSIX <code>termios</code> I/O, plus simulation. For the released versions it was run once against a Linux pseudo-terminal, locally and before 0.1.0; on main, CI now runs that check. Windows COM ports have not been run.</td></tr>
+              <tr><th scope="row">Serial</th><td>Native Win32 and POSIX <code>termios</code> I/O, plus simulation. For the released versions it was run once against a Linux pseudo-terminal, locally and before 0.1.0; on main, CI now runs that check, and runs the command-line tool against the lab serial driver's virtual COM port on Windows. Physical COM ports have not been run.</td></tr>
               <tr><th scope="row">Ethernet / IP</th><td>Native TCP and UDP sockets with deadline-bounded connects and no process-killing signal on a dropped peer. Exercised over loopback in CI on every platform; traffic between two Linux network namespaces was run once locally, before 0.1.0.</td></tr>
-              <tr><th scope="row">USB</th><td>Simulated. On Windows it can open a known device path or print queue; there is no native device enumeration yet.</td></tr>
+              <tr><th scope="row">USB</th><td>Simulated in 0.1.2. On Windows it can open a known device path or print queue. On main, a native Linux provider over usbfs enumerates devices and runs control and bulk transfers, compared byte for byte against the kernel's emulated USB gadgets in a KVM guest.</td></tr>
               <tr><th scope="row">Parallel</th><td>Simulated. Native write paths for Windows and Linux exist but have not been run.</td></tr>
-              <tr><th scope="row">Bluetooth</th><td>Simulated only.</td></tr>
-              <tr><th scope="row">Wi-Fi</th><td>Simulated, plus a native list of Windows wireless adapters.</td></tr>
+              <tr><th scope="row">Bluetooth</th><td>Simulated in 0.1.2. On main, native Linux RFCOMM and L2CAP sockets exchange short messages between two emulated controllers in a KVM guest.</td></tr>
+              <tr><th scope="row">Wi-Fi</th><td>Simulated, plus a native list of Windows wireless adapters. On main, native Linux nl80211 code discovers an emulated radio, reads its status and finds a test access point in a scan; it does not associate, by design, and sends no data.</td></tr>
             </tbody>
           </table>
         </div>
@@ -182,7 +182,7 @@
           <li>Thirteen payload codecs cover the handshake and capability negotiation, cancellation, serial line settings and modem lines, USB request headers, device creation and removal, network link state and impairment, and fault injection. Strings are validated as UTF-8.</li>
           <li>Windows control codes are defined once and cross-checked at compile time against the Windows headers when they are present. Golden byte vectors pin the handshake and serial-settings encodings.</li>
         </ul>
-        <p>The specification marks the operation families that have no codec yet, including Bluetooth, Wi-Fi and parallel, as reserved. A fuzzing harness covers the frame decoder and all thirteen codecs; it runs 60 seconds on every push, with a weekly ten-minute campaign scheduled, and fails if a decoded message does not re-encode to the same bytes.</p>
+        <p>The specification marks the operation families that have no codec yet, including Bluetooth, Wi-Fi and parallel, as reserved. A fuzzing harness covers the frame decoder and all thirteen codecs; it runs 60 seconds on every push, plus a weekly ten-minute campaign that first ran on its schedule on 13 December 2026, and fails if a decoded message does not re-encode to the same bytes.</p>
       </section>
 
       <section id="rfc2217" aria-labelledby="rfc2217-title">
@@ -205,7 +205,7 @@
         <ul>
           <li><strong>Linux:</strong> a bridge that opens a real pseudo-terminal in raw mode and answers as a simple device. A verification script checks it three ways (with <code>stty</code>, an independent Python client and <code>pl-cli</code>) and then sends TCP traffic across a virtual Ethernet pair between two network namespaces. CI runs the <code>stty</code> and Python checks and the namespace helper's own echo test, with and without a 10 ms simulated network delay. Those CI steps do not involve the SDK: for the released versions, the <code>pl-cli</code> check and SDK traffic across the namespaces have only been run locally. On main, the SDK's own CI now runs both.</li>
           <li><strong>QEMU:</strong> a dependency-free C++23 client for the QEMU machine protocol that can add and remove character devices, network back ends and devices, query status, reset and quit. It has been tested only against a mock server.</li>
-          <li><strong>Windows drivers:</strong> prototypes of a user-mode serial driver and kernel-mode network, USB and HID drivers built on the Windows driver frameworks. Each has a platform-independent core that is compiled and unit-tested. CI installs the Windows Driver Kit, compiles the four driver sources and the wire contract with warnings as errors (<code>/W4 /WX</code>) and links the four drivers into unsigned binaries. In the released versions they have never been signed or loaded, and the network driver's packet path still drops frames. Packaging and the driver loads on main are described under Status.</li>
+          <li><strong>Windows drivers:</strong> prototypes of a user-mode serial driver and kernel-mode network, USB and HID drivers built on the Windows driver frameworks. Each has a platform-independent core that is compiled and unit-tested. CI installs the Windows Driver Kit, compiles the four driver sources and the wire contract with warnings as errors (<code>/W4 /WX</code>) and links the four drivers into unsigned binaries. In the released versions they have never been signed or loaded, and the network driver's packet path dropped frames. Packaging and the driver loads on main are described under Status.</li>
         </ul>
         <p>In the released versions the scripts for Linux USB-gadget, Bluetooth and Wi-Fi virtualization have been run only in their read-only preflight mode; on main, CI runs them inside KVM guests. The script for building QEMU guest images has been run only in preflight mode.</p>
       </section>
@@ -223,7 +223,7 @@
           <li><strong>RFC 2217 plugin, 6 of 6:</strong> the ser2net interop test, Clang 19 with sanitizers and a 60-second fuzz run, Windows x64, x86 and a Windows 7 target, and macOS.</li>
           <li><strong>Virtual-device lab, 3 of 3:</strong> 3 of 3 suites on Linux with GCC and on Windows with MSVC, the live pseudo-terminal check and the two-namespace network run on Linux, the driver compile with warnings as errors and unsigned link on Windows, and a 60-second Clang fuzz run of the driver cores.</li>
         </ul>
-        <p>Earlier local runs, recorded in each repository's <code>docs/VERIFICATION.md</code>, add the Java binding on OpenJDK 21 and revert proofs for the fixes made before publication. UBSan findings fail the job, and each repository has a weekly fuzzing workflow that is scheduled but has not yet run on its schedule; "Windows 7" means only that the executables are built for it, not that they have run on it.</p>
+        <p>Earlier local runs, recorded in each repository's <code>docs/VERIFICATION.md</code>, add the Java binding on OpenJDK 21 and revert proofs for the fixes made before publication. UBSan findings fail the job, and each repository has a weekly fuzzing workflow, which first ran on its schedule on 13 December 2026 and passed; "Windows 7" means only that the executables are built for it, not that they have run on it.</p>
         <p>Not covered in the released versions: physical devices, native USB, Bluetooth and Wi-Fi, Windows COM ports, signing or loading the Windows drivers, live QEMU and Linux kernel virtual-device modules.</p>
       </section>
 
@@ -232,8 +232,8 @@
         <h2 id="status-title">Pre-release.</h2>
         <ol class="releases">
           <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/PeripheralLink-Virtualization/commits/main">Unreleased</a><time datetime="2026-12-13">13 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>On the main branches, not released. The SDK's code is unchanged since 0.1.2; its CI now also runs <code>pl-cli</code> against a Linux pseudo-terminal and across two network namespaces. In the virtual-device lab, CI builds the four Windows drivers against the Windows Driver Kit and test-signs them with a throwaway certificate that is discarded in the same job; CodeQL's driver query suites report no findings. Each of the four is then loaded on a hosted Windows Server 2025 runner, a disposable virtual machine: it starts, answers the handshake and one more control request, and is removed. The three kernel-mode drivers are also loaded under Driver Verifier's standard settings in a Windows Server 2025 evaluation guest under KVM, with no bugcheck; that check now runs on every push to main and passed on the latest commit. No data has passed through any of the four: the serial driver has no COM port, nothing is read back through the Windows HID stack, the network driver does not forward frames, and the USB driver presents no device. On Linux, CI boots three kernels under KVM, one built with KASAN, UBSAN and lockdep, and exercises the kernel's own virtual devices with system tools, not the SDK: USB printer, serial and HID gadgets (on the 6.12 kernel) and a uhid device exchange data, a virtual Wi-Fi station joins a WPA2 access point and exchanges UDP, and two virtual Bluetooth controllers are created but exchange nothing. An open pull request that adds HID report round trips currently fails its CI.</p>
+            <div class="rel-head"><a href="https://github.com/mkduncan/PeripheralLink-Virtualization/commits/main">Unreleased</a><time datetime="2026-12-18">18 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>On the main branches, not released. The SDK now has native Linux code for USB (usbfs), Bluetooth (RFCOMM and L2CAP sockets) and Wi-Fi (nl80211). CI tests it in a disposable KVM guest running Linux 6.12 built with KASAN, UBSAN and lockdep, against the kernel's emulated controllers (run 50245989443): USB control and bulk transfers to source/sink, loopback, printer and serial gadgets are compared byte for byte, with timeouts and cancellation; RFCOMM and L2CAP exchange short messages between two emulated Bluetooth controllers; and Wi-Fi discovers the emulated radio, reads its status and finds a test access point in a scan, while association is refused by design and no data is sent. New serial modem-line controls are tested only against the simulator. In the virtual-device lab, CI builds the four Windows drivers and test-signs them with a throwaway certificate that is discarded in the same job, and CodeQL's driver query suites report no findings. On a hosted Windows Server 2025 runner, a disposable virtual machine (run 50235594695), a HID client exchanged input, output and feature reports with three virtual HID devices; the SDK's command-line tool opened the serial driver's COM port and passed the same request-and-reply check it passes over a Linux pseudo-terminal; and UDP packets crossed the network driver in both directions with matching payloads, with no default route, forwarding or bridge on the adapter. The HID, network and USB drivers were also test-signed with a throwaway certificate and loaded in a disposable virtual machine under Driver Verifier, in CI run 50235594550, where the HID and network tests passed again with no bugcheck. The serial driver has not yet run in that guest. In those runs the USB driver presented no device; a change that adds USB devices was merged on 18 December, after them. The QEMU client has been tested only against a mock server, and the Linux null-modem module is not started.</p>
           </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/PeripheralLink/releases/tag/v0.1.2">0.1.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">Pre-release · CI build</span></div>
@@ -254,13 +254,13 @@
         <p class="eyebrow">08 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li>Four of the six transport families are simulated, and the protocol layers are tested only against the simulator or as stand-alone encoders and decoders. TLS is a policy check only; no live TLS socket is opened.</li>
+          <li>In release 0.1.2, four of the six transport families are simulated; on main, Linux adds native USB, Bluetooth and Wi-Fi, tested only against the kernel's emulated devices. The protocol layers are tested only against the simulator or as stand-alone encoders and decoders. TLS is a policy check only; no live TLS socket is opened.</li>
           <li>Active discovery is a bounded TCP connect probe limited to loopback and private address ranges, at most 254 hosts. The C++ API has had it since 0.1.0, off unless explicitly enabled; since SDK 0.1.2 the command-line tool exposes it as <code>pl-cli discover --probe</code>, with a loopback test. The MCP server deliberately does not offer it.</li>
           <li>The virtual USB profiles use private test identifiers from pid.codes, which are not unique and are not for use on physical hardware.</li>
           <li>Studio is a read-only viewer for Windows, and four CLI commands are placeholders.</li>
           <li>The Java binding targets Java 8 bytecode but has been run only on Java 17 and 21, and only as a 64-bit build.</li>
           <li>Several design documents describe components that are not in the code yet; the READMEs and verification records are the accurate account.</li>
-          <li>Open work: native USB, Bluetooth and Wi-Fi in the SDK; data through the Windows drivers (a COM port, HID reports, network frames, USB devices); a Linux null-modem serial module; and running the QEMU client against a live QEMU.</li>
+          <li>Open work: native USB, Bluetooth and Wi-Fi on Windows and macOS, and Wi-Fi association; the serial driver under Driver Verifier in the guest; a Linux null-modem serial module and native modem-line tests; and running the QEMU client against a live QEMU.</li>
         </ul>
       </section>
 

@@ -44,7 +44,7 @@
         "programmingLanguage": "C#",
         "runtimePlatform": ".NET 10",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "1.5.0",
+        "version": "1.7.0",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -96,7 +96,7 @@
       <p class="lede">A keyboard-friendly video player and library browser for Windows, built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist. Optional face analysis runs entirely on the device, stays off until the user consents, and is measured by an evaluation harness with pinned data and enforced accuracy floors.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/mkduncan/Media-Player">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/Media-Player/releases/tag/v1.5.0">Release 1.5.0 <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Media-Player/releases/tag/v1.7.0">Release 1.7.0 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -106,12 +106,12 @@
   </section>
 
   <div class="facts" role="list" aria-label="Key figures">
-    <div role="listitem"><strong>570</strong><small>xUnit test cases passing in CI for v1.5.0 (401 test methods)</small></div>
-    <div role="listitem"><strong>21 of 21</strong><small>Face-analysis accuracy floors passed in CI for v1.5.0</small></div>
-    <div role="listitem"><strong>0 of 22</strong><small>Main-window controls without an accessible name in the 1.5.0 release check</small></div>
+    <div role="listitem"><strong>585</strong><small>xUnit test cases passing in CI for v1.7.0 (416 test methods)</small></div>
+    <div role="listitem"><strong>21 of 21</strong><small>Face-analysis accuracy floors passed in CI for v1.7.0</small></div>
+    <div role="listitem"><strong>0 of 22</strong><small>Main-window controls without an accessible name in the 1.7.0 release check</small></div>
     <div role="listitem"><strong>47</strong><small>Video and animated-image file types accepted for playback</small></div>
   </div>
-  <p class="facts-note">The test, accuracy-floor and accessibility figures are from the CI and release runs for 1.5.0. The accuracy table further down is from the 1.3.1 records; every release since has passed the same accuracy floors in CI.</p>
+  <p class="facts-note">The test, accuracy-floor and accessibility figures are from the CI and release runs for 1.7.0. The accuracy table further down is from the 1.3.1 records; every release since has passed the same accuracy floors in CI.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -133,7 +133,7 @@
       <section id="player" aria-labelledby="player-title">
         <p class="eyebrow">01 / The player</p>
         <h2 id="player-title">A library-first player, driven from the keyboard.</h2>
-        <p>Playback goes through LibVLC: play and pause, live seek scrubbing with time previews, 5- and 30-second jumps, speeds from 0.25× to 4×, a volume normalizer or ReplayGain, subtitle and audio track menus, rotation, four display modes and shuffle and repeat modes. Since 1.5.0 it resumes a file where it was left, steps through chapters from a Chapters menu, and has a Picture &amp; Sound dialog with brightness, contrast, saturation and gamma and a 10-band equalizer. An unplayable file is skipped with a status notice, and playback stops after repeated failures instead of looping through a broken folder.</p>
+        <p>Playback goes through LibVLC: play and pause, live seek scrubbing with time previews, 5- and 30-second jumps, speeds from 0.25× to 4×, a volume normalizer or ReplayGain, subtitle and audio track menus, rotation, four display modes and shuffle and repeat modes. Since 1.5.0 it resumes a file where it was left, steps through chapters from a Chapters menu, and has a Picture &amp; Sound dialog with brightness, contrast, saturation and gamma and a 10-band equalizer. 1.6.0 added crop presets and zoom to fill, and 1.7.0 frame stepping, saving the current frame as a PNG, A–B repeat, subtitle files loaded from disk, and subtitle and audio delay in 50 ms steps. An unplayable file is skipped with a status notice, and playback stops after repeated failures instead of looping through a broken folder.</p>
         <p>Files can be added one at a time, as whole folders, or by drag and drop. Folders are enumerated and probed with <code>ffprobe</code> in the background with live progress and cancellation, and a per-volume SQLite cache means a rescan only probes new or changed files. Without FFmpeg the player still works; the metadata columns and thumbnails stay empty and a banner explains how to install it.</p>
         <ul>
           <li><strong>Playlist.</strong> 19 metadata columns by default and 42 in the extended view, drag-reorderable and hideable, with widths remembered since 1.4.0 and a multi-level sort of up to three keys. The visible, filtered order is always the play order.</li>
@@ -141,7 +141,7 @@
           <li><strong>Thumbnails.</strong> Details, Thumbnails and Hidden views. Visible rows load first, and the disk cache is capped at 2 GB with least-recently-used pruning.</li>
           <li><strong>Library tools.</strong> A database viewer with metadata search and CSV export, and cache cleaning and cache statistics.</li>
           <li><strong>Import and export.</strong> M3U, M3U8, XSPF and JSON, with local-only path validation, atomic writes, size and entry limits, and XSPF parsed with DTDs prohibited.</li>
-          <li><strong>Keyboard.</strong> 22 shortcuts in five groups, listed in an F1 reference dialog. Single-key shortcuts are ignored while the user types in the filter box.</li>
+          <li><strong>Keyboard.</strong> 33 shortcuts in five groups, listed in an F1 reference dialog. Single-key shortcuts are ignored while the user types in the filter box.</li>
           <li><strong>Themes and accessibility.</strong> Five themes with matching title bars and menus, Windows High Contrast system colours since 1.4.0, vector icons, complete keyboard navigation, accessible names on every control, and a seek bar that exposes the native UI Automation slider role with a formatted position.</li>
         </ul>
         <div class="gallery">
@@ -221,7 +221,7 @@
         <p>A committed file defines 21 accuracy floors, including detection F1 and recall, gender, race and age accuracy and coverage, calibration-error ceilings and grouping F1. After release 1.3.0 had lowered them, they were restored to at least the 1.2.0 levels. The official run passed all 21; the 1.3.0 configuration fails them; and a deliberately raised floor made the check fail with a non-zero exit code, which shows the gate can fail.</p>
         <div class="callout">
           <span class="eyebrow">Read with care</span>
-          <p>The grouping score saturates: each synthetic subject is built from one portrait, so the test cannot separate recognition models on real footage. Detection is measured on synthetic collages. All speeds come from a single laptop. Four changes after 1.3.0 were evaluated one at a time on clean commits, and the records are in the repository.</p>
+          <p>The grouping score saturates: each synthetic subject is built from one portrait, so the test cannot separate recognition models on real footage. Detection is measured on synthetic collages. The speeds in the table come from a single laptop. One CI run has since logged wall time per clip on a hosted runner, CPU only: a median of 10.8 seconds over the four grouping clips. That is one run on a shared machine, not a benchmark. Four changes after 1.3.0 were evaluated one at a time on clean commits, and the records are in the repository.</p>
         </div>
       </section>
 
@@ -229,9 +229,13 @@
         <p class="eyebrow">05 / Verification</p>
         <h2 id="verification-title">What was run, and on which build.</h2>
         <div class="callout">
+          <span class="eyebrow">Release 1.7.0 · CI build</span>
+          <p>Built and published by GitHub Actions. On the release commit, CI, CodeQL and the release workflow each passed on the first attempt, behind the same gates as before: the dependency audit, the warnings-as-errors build, the 21 accuracy floors and the smoke test. All 585 test cases passed with none skipped. One plays a clip generated in CI and checks that LibVLC reports the subtitle and audio delays that were set, that loading a subtitle file adds one track, that A–B repeat jumps back to A, that a saved still frame has the clip's dimensions, and that a frame step changes the picture. Another checks the crop LibVLC reports for each crop preset. The UI Automation check ran four sessions on the release zip. Every main-window control it counted had a name (22 in the first session), keyboard focus was confirmed on 18 of them in each session and on all 21 controls of the Picture &amp; Sound dialog, and one session drove the Chapters menu by keyboard. The high-contrast checks use a test switch and sample rendered pixels; neither is a real Windows High Contrast desktop. Coverage in the CI run was 79.3% of lines and 66.9% of branches. The download carries a SHA-256 checksum and a signed build-provenance attestation. Releases 1.5.1 and 1.6.0 passed the same gates with 580 test cases.</p>
+          <p>A mutation-testing workflow, which reports and does not gate, detected 83.2% of 2,159 mutants in twelve non-UI source files on the release commit. Its first run on 1.5 code, a scheduled one, measured 76.6%.</p>
+        </div>
+        <div class="callout">
           <span class="eyebrow">Release 1.5.0 · CI build</span>
           <p>Built and published by GitHub Actions. On the release commit, CI, CodeQL and the release workflow each passed on the first attempt, behind the same gates as 1.3.3 below: the dependency audit, the warnings-as-errors build, the 21 accuracy floors and the smoke test. All 570 test cases passed with none skipped. One of them builds a three-chapter clip with FFmpeg and checks the chapter list, the chapter jumps and the resumed position. The UI Automation check now has three sessions and finds 22 named controls in the main window and 19 in the Picture &amp; Sound dialog, none unnamed. Its third session forces the high-contrast palette through a test switch; it is not a real Windows High Contrast session, and it confirms keyboard focus on five controls. Coverage in the CI run was 78.8% of lines and 66.6% of branches. The download carries a SHA-256 checksum and a signed build-provenance attestation. Release 1.4.0 passed the same gates with 555 test cases.</p>
-          <p>A separate mutation-testing workflow, which reports and does not gate, detected 77.2% of 2,053 mutants in twelve non-UI source files on the commit just before the 1.4.0 release commit, whose application source is the same as 1.4.0's. It has not been run on the 1.5.0 code.</p>
         </div>
         <div class="callout">
           <span class="eyebrow">Release 1.3.3 · CI build</span>
@@ -239,7 +243,7 @@
         </div>
         <div class="callout">
           <span class="eyebrow">Release 1.3.1 · local build</span>
-          <p>GitHub Actions was paused for this release. Every build, test run, evaluation and smoke test was run on a clean committed tree and recorded in the repository's <a href="https://github.com/mkduncan/Media-Player/blob/v1.5.0/docs/VERIFICATION.md">verification log</a>. The release carries no CI or provenance attestations.</p>
+          <p>GitHub Actions was paused for this release. Every build, test run, evaluation and smoke test was run on a clean committed tree and recorded in the repository's <a href="https://github.com/mkduncan/Media-Player/blob/v1.7.0/docs/VERIFICATION.md">verification log</a>. The release carries no CI or provenance attestations.</p>
         </div>
         <ul>
           <li><strong>Build:</strong> Release configuration with zero warnings and zero errors.</li>
@@ -248,7 +252,7 @@
           <li><strong>Clean-profile check:</strong> an automated two-session UI Automation pass on the 1.3.1 zip found consent off and no model downloads by default, 30 interactive controls with none unnamed, a scan blocked when consent was declined, only the MIT and Apache-2.0 models used when it was accepted, an encrypted stored embedding, face subjects kept when the playlist was cleared, and the face tables emptied by Clear Face Data.</li>
           <li><strong>Revert proofs:</strong> 18 guarding tests across the privacy, data-loss and hardening fixes were each shown to fail without their fix. This is recorded in the repository's verification log; the raw test logs are not in the repository.</li>
         </ul>
-        <p>Not covered: timing has not been reproduced on a second machine, grouping has not been measured on real footage, and there has been no listening pass with a screen reader; only the UI Automation tree was checked by script. The 1.3.1 build itself ran with the dependency audit off; the 1.3.3 audit covers the same packages.</p>
+        <p>Not covered: the laptop timings have not been reproduced on a second machine, grouping has not been measured on real footage, and there has been no listening pass with a screen reader; only the UI Automation tree was checked by script. The 1.3.1 build itself ran with the dependency audit off; the 1.3.3 audit covers the same packages.</p>
         <div class="callout">
           <span class="eyebrow">Release 1.2.0 · CI build</span>
           <p>The last release built by GitHub Actions before CI was paused. Its CI ran a vulnerable-package gate, a warnings-as-errors build, the tests with zero skipped, and a FaceEval accuracy-floor check, and its release workflow built, tested and published the package.</p>
@@ -260,6 +264,18 @@
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.7.0">1.7.0</a><time datetime="2026-12-18">18 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>Playback tools: frame step, saving the current frame as a PNG that never overwrites a file, A–B repeat, loading <code>.srt</code>, <code>.ass</code> and <code>.vtt</code> subtitle files with a same-named file beside the video loaded automatically, and subtitle and audio delay in 50 ms steps. Each has a menu item and a key; the shortcut list grows to 33. Settings move to version 8. 585 test cases.</p>
+          </li>
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.6.0">1.6.0</a><time datetime="2026-12-18">18 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>Crop presets (16:9, 4:3, 1.85:1 and 2.35:1) and zoom to fill in the Picture &amp; Sound dialog, on the <kbd>C</kbd> and <kbd>Z</kbd> keys, saved in settings version 7. CI checks the crop LibVLC reports for each preset. 580 test cases.</p>
+          </li>
+          <li>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.5.1">1.5.1</a><time datetime="2026-12-18">18 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>No feature changes. Stronger checks: the UI Automation check confirms focus on 18 main-window controls in every session and drives the Chapters menu by keyboard, the high-contrast test samples rendered pixels, and Picture &amp; Sound adjustments are read back from LibVLC. Corrects overstated records, with a dated correction on the 1.4.0 notes. 580 test cases.</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.5.0">1.5.0</a><time datetime="2026-12-12">12 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>Playback features: the player resumes a file where it was left, a Chapters menu lists and steps through chapters, and a Picture &amp; Sound dialog adds brightness, contrast, saturation and gamma and a 10-band equalizer with presets. No new dependency. The playlist database moves to schema 5 and settings to version 6, each with a tested migration. 570 test cases, including a CI test on a three-chapter clip.</p>
           </li>
@@ -303,17 +319,17 @@
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
           <li>Local files only: network URLs, UNC, device and extended paths are rejected.</li>
-          <li>No crop filter. The Chapters menu is covered by the CI playback test but not by the UI Automation check.</li>
-          <li>High Contrast support is checked through a forced test switch and colour properties, not on a real High Contrast desktop or by inspecting pixels.</li>
+          <li>Subtitle files load in <code>.srt</code>, <code>.ass</code> and <code>.vtt</code> format only, and automatic loading picks up only a file with the video's exact name beside it.</li>
+          <li>High Contrast support is checked through a forced test switch, with rendered pixels sampled since 1.5.1, not on a real High Contrast desktop.</li>
           <li>Face inference runs on the CPU only. Burst sampling can miss brief appearances, and demographic outputs are approximate.</li>
           <li>The interface is English only.</li>
           <li>The cache tools inspect fixed local drives only, and recursive folder scanning stops at depth 20 and skips links and protected Windows folders.</li>
-          <li>Manual checks have been run on Windows 10 only, and CI runs on Windows Server 2025. On a hosted Windows 11 ARM runner, under x64 emulation, the program started but the UI Automation check failed in both attempts, so that job was removed. Nothing has been run on Windows 11 x64.</li>
-          <li>Open work: tests for the mutants that still survive, a mutation run on the 1.5.0 code, and reproducing the timing on another machine.</li>
+          <li>Manual checks have been run on Windows 10 only, last for 1.3.1, and CI runs on Windows Server 2025. On a hosted Windows 11 ARM runner, under x64 emulation, the program started but the UI Automation check failed in both attempts, so that job was removed. Nothing has been run on Windows 11 x64.</li>
+          <li>Open work: tests for the mutants that still survive, a frame-step test that checks the exact frame rather than a changed picture, and reproducing the laptop timing on another machine.</li>
         </ul>
         <figure class="shot-frame">
           <img src="/assets/projects/media-player-keyboard-shortcuts.webp" width="1120" height="626" loading="lazy" alt="The Keyboard Shortcuts dialog listing 19 bindings in five groups over the dark main window.">
-          <figcaption>The F1 keyboard shortcut reference as it was in 1.3.1, with 19 bindings; 1.5.0 lists 22.</figcaption>
+          <figcaption>The F1 keyboard shortcut reference as it was in 1.3.1, with 19 bindings; 1.7.0 lists 33.</figcaption>
         </figure>
       </section>
 
@@ -322,11 +338,11 @@
         <h2 id="links-title">Read the source material.</h2>
         <ul class="link-list">
           <li><a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.5.0/docs/architecture.md">Architecture <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.5.0/docs/face-analysis.md">Face analysis report <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.7.0/docs/architecture.md">Architecture <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.7.0/docs/face-analysis.md">Face analysis report <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/Media-Player/blob/main/docs/VERIFICATION.md">Verification log <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.5.0/docs/accessibility.md">Accessibility <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.5.0/THIRD-PARTY-NOTICES.txt">Third-party notices <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.7.0/docs/accessibility.md">Accessibility <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.7.0/THIRD-PARTY-NOTICES.txt">Third-party notices <span aria-hidden="true">↗</span></a></li>
         </ul>
         <p class="page-note">The bundled LibVLC and LibVLCSharp are licensed under the LGPL-2.1 or later. Biometric and demographic inference is regulated in some jurisdictions; the project's documentation leaves lawful use to the user.</p>
       </section>
