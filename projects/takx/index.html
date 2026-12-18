@@ -43,7 +43,7 @@
         "codeRepository": "https://github.com/mkduncan/TAKX-Audio-Codec",
         "programmingLanguage": "C++",
         "license": ["https://opensource.org/licenses/MIT", "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"],
-        "version": "2.6.0",
+        "version": "2.7.0",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -95,7 +95,7 @@
       <p class="lede">A lossless and hybrid audio codec suite behind one command-line tool, <code>takc</code>. TAK-X is an original format that stacks linear prediction, pitch prediction and adaptive filters in front of rANS entropy coding, with a written specification, conformance vectors and an independent reference decoder. Alongside it sit a TAK 2.3.3-compatible encoder and decoder, checked against the official binary, and transcoding for common audio formats. No third-party libraries are linked.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/mkduncan/TAKX-Audio-Codec">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.6.0">Release 2.6.0 <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.7.0">Release 2.7.0 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -108,9 +108,9 @@
     <div role="listitem"><strong>44.26%</strong><small>Of PCM size on a public six-track corpus at <code>-p4m</code>, versus 44.92% for reference TAK and 46.03% for FLAC −8</small></div>
     <div role="listitem"><strong>810 + 270</strong><small>Encoder and decoder cross-checks against the official TAK 2.3.3 binary, all passing</small></div>
     <div role="listitem"><strong>611</strong><small>Conformance-vector checks, passing with and without SIMD</small></div>
-    <div role="listitem"><strong>89.96%</strong><small>Line coverage of the libraries and tool in CI for 2.6.0</small></div>
+    <div role="listitem"><strong>90.22%</strong><small>Line coverage of the libraries and tool in CI for 2.7.0</small></div>
   </div>
-  <p class="facts-note">All four figures are from GitHub Actions runs on the 2.6.0 release commit. The compression figure is from the public benchmark workflow, which uses each codec's reference tool and checks every output bit for bit.</p>
+  <p class="facts-note">All four figures are from GitHub Actions runs on the 2.7.0 release commit. The compression figure is from the public benchmark workflow, which uses each codec's reference tool and checks every output bit for bit.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -145,7 +145,7 @@
       <section id="format" aria-labelledby="format-title">
         <p class="eyebrow">02 / The format</p>
         <h2 id="format-title">A predictor stack, an exact inverse, and rANS.</h2>
-        <p>The <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.6.0/docs/TAKX_FORMAT.md">specification</a> is written to be implemented without reading the code. Every intermediate value is bounded, signed division truncates, and the 7,680 frozen entropy-coding table values are published as a separate, checksummed data file. A <code>.takx</code> file is a header, a sequence of typed chunks each protected by CRC-32, and a footer; frames hold up to 65,536 samples per channel.</p>
+        <p>The <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.7.0/docs/TAKX_FORMAT.md">specification</a> is written to be implemented without reading the code. Every intermediate value is bounded, signed division truncates, and the 7,680 frozen entropy-coding table values are published as a separate, checksummed data file. A <code>.takx</code> file is a header, a sequence of typed chunks each protected by CRC-32, and a footer; frames hold up to 65,536 samples per channel.</p>
         <h3>Encoding an integer frame</h3>
         <ol class="pipeline">
           <li><b>Frame setup</b><span>Shared wasted bits are removed, up to two orders of fixed differencing are applied, and the channels are decorrelated: left, right or mid-side, a multichannel spanning-forest filter, reversible lifting, or sub-block mid-side.</span></li>
@@ -165,7 +165,7 @@
         <p>Since 2.5.0 a benchmark workflow runs in GitHub Actions on recordings anyone can download: six 30-second excerpts of classical music under CC0 or the Public Domain Mark (50.9 MB of PCM; three at 16-bit, two at 24-bit 48 kHz and one at 24-bit 96 kHz). The source files and the comparison tools are pinned by SHA-256, the reference TAK and HALAC encoders run under Wine, and every output is decoded and compared with its source. Since 2.6.0 a second corpus of 20 excerpts (93.8 MB of PCM) adds rock, electronic, jazz, voice, speech, mono, 8-bit, 5.1, 32-bit float and 192 kHz material.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="public-caption">
           <table>
-            <caption id="public-caption">From the benchmark workflow on the 2.6.0 release tag, on a hosted Linux runner. Byte counts are deterministic: the run fails unless its result matches the committed file byte for byte. Sizes only. Six classical excerpts are not a general codec ranking.</caption>
+            <caption id="public-caption">From the benchmark workflow on the 2.7.0 release tag, on a hosted Linux runner; every size is unchanged from 2.6.0. Byte counts are deterministic: the run fails unless its result matches the committed file byte for byte. Sizes only. Six classical excerpts are not a general codec ranking.</caption>
             <thead><tr><th scope="col">Codec and preset</th><th scope="col" class="num">Bytes</th><th scope="col" class="num">% of PCM</th><th scope="col" class="num">vs FLAC −8</th></tr></thead>
             <tbody>
               <tr class="own"><th scope="row">TAK-X <code>-p4m</code></th><td class="num">22,531,583</td><td class="num">44.26</td><td class="num">−1.76 pp</td></tr>
@@ -206,7 +206,7 @@
             </tbody>
           </table>
         </div>
-        <p>Decode speeds use automatic threading; the reference decoder (*) is single-threaded. In that measurement the higher TAK-X presets compressed best but encoded slower than real time, while FLAC and the reference TAK encoder were far faster. Release 2.6.0 added a CI job that times it against 2.5.1 in one run: <code>-p3</code> encodes 1.09 times faster, and the other presets are within 5% either way. No absolute speed has been published since 2.1.0.</p>
+        <p>Decode speeds use automatic threading; the reference decoder (*) is single-threaded. In that measurement the higher TAK-X presets compressed best but encoded slower than real time, while FLAC and the reference TAK encoder were far faster. Release 2.6.0 added a CI job that times two versions against each other in one run. Against 2.5.1, 2.6.0's <code>-p3</code> encoded 1.09 times as fast and the other presets were within 5% either way. Against 2.6.0, in two runs on the 2.7.0 release commit, 2.7.0 encoded 1.2 to 2.2 times as fast depending on the preset, with identical output, and decoded within 4% of 2.6.0's speed. No absolute speed has been published since 2.1.0.</p>
         <h3>Formats TAK 2.3.3 cannot store</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ext-caption">
           <table>
@@ -230,17 +230,17 @@
         <p class="eyebrow">04 / Verification</p>
         <h2 id="verification-title">What CI checks on every release commit.</h2>
         <div class="callout">
-          <span class="eyebrow">Release 2.6.0 · CI build</span>
-          <p>Built, tested and published by GitHub Actions from the release commit, with every workflow passing on its first attempt. The six release archives carry SHA-256 checksums and signed build-provenance attestations. Releases 2.3.0 to 2.5.1 passed the same checks.</p>
+          <span class="eyebrow">Release 2.7.0 · CI build</span>
+          <p>Built, tested and published by GitHub Actions from the release commit. The four push workflows passed on their first attempt; the release workflow ran twice, because on the first attempt no hosted macOS runner picked up the macOS build. The six release archives carry SHA-256 checksums, which match GitHub's own digests, and signed build-provenance attestations. Releases 2.3.0 to 2.6.0 passed the same checks.</p>
         </div>
         <ul>
-          <li><strong>Seven platform and compiler targets</strong> with warnings as errors, each passing 18 of 18 test suites: Linux x64 with GCC 13 and Clang 18, Linux ARM64 and 32-bit x86 with GCC, macOS ARM64 with Apple Clang, and Windows x64 and x86 with MSVC.</li>
+          <li><strong>Seven platform and compiler targets</strong> with warnings as errors, each passing 19 of 19 test suites: Linux x64 with GCC 13 and Clang 18, Linux ARM64 and 32-bit x86 with GCC, macOS ARM64 with Apple Clang, and Windows x64 and x86 with MSVC.</li>
           <li><strong>Against the official TAK 2.3.3 binary</strong>, run under Wine: the 810-case encoder matrix (encoded here, decoded by the original), the 270-case decoder matrix (the reverse), 48 loud-stereo cases and 69 takdecomp cases, all passing.</li>
-          <li><strong>AddressSanitizer and UBSan:</strong> 7 of 7 suites with no reports.</li>
-          <li><strong>Coverage and static analysis:</strong> 89.96% of lines, 95.23% of functions and 78.23% of branches; CodeQL with no alerts.</li>
+          <li><strong>AddressSanitizer and UBSan:</strong> 8 of 8 suites with no reports.</li>
+          <li><strong>Coverage and static analysis:</strong> 90.22% of lines, 95.31% of functions and 78.60% of branches; CodeQL with no alerts.</li>
           <li><strong>ARM64:</strong> since 2.4.0 the TAK-X decode path has NEON kernels, tested against the scalar path on Linux and macOS. Across four runs on hosted ARM64 runners, decoding was 2.4 to 3.1 times faster than scalar for 16-bit audio and 2.1 to 2.7 times for 24-bit, with identical output; the scalar timing varies from run to run.</li>
         </ul>
-        <p>Decoding is lossless on every target, and since 2.3.0 the TAK-X encoder produces byte-identical files on all seven targets: the stream-hash test pins one hash per stream (39 hashes, 94 checks) and fails if a per-platform override appears. Release 2.5.0 changed the encoder's search, so 24 of the 39 hashes were regenerated, and 2.6.0 changed it again and regenerated 15; the format, the conformance vectors and the reference decoder did not change. Before 2.5.1, two libFuzzer runs on the 2.5 code, started by hand, ran each of four targets for 120 seconds (1.8 and 1.9 million executions) and found no crashes; the second run's log shows the damaged-file recovery path being reached. The weekly fuzzing workflow first ran on its schedule on 13 December 2026, on the 2.6 code: four targets for two minutes each, 1.09 million executions, no crashes.</p>
+        <p>Decoding is lossless on every target, and since 2.3.0 the TAK-X encoder produces byte-identical files on all seven targets: the stream-hash test pins one hash per stream (39 hashes, 94 checks) and fails if a per-platform override appears. Release 2.5.0 changed the encoder's search, so 24 of the 39 hashes were regenerated, and 2.6.0 changed it again and regenerated 15; the format, the conformance vectors and the reference decoder did not change. Before 2.5.1, two libFuzzer runs on the 2.5 code, started by hand, ran each of four targets for 120 seconds (1.8 and 1.9 million executions) and found no crashes; the second run's log shows the damaged-file recovery path being reached. The weekly fuzzing workflow first ran on its schedule on 13 December 2026, on the 2.6 code: four targets for two minutes each, 1.09 million executions, no crashes. For 2.7.0 a fifth target encodes generated audio with one thread and with four, checks that the two files are identical and decode back to the input, and counts the inputs that span two or more frames. A 30-minute run on the release commit encoded 4,059 inputs with no crash or mismatch, and at least 107 of them spanned two or more frames at every preset; at the higher presets those were almost all mono.</p>
         <div class="callout">
           <span class="eyebrow">Release 2.2.1 · local build</span>
           <p>Built and tested on Windows with GitHub Actions paused. Every run used a clean committed tree and is recorded, with its log, in the repository's <a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.2.2/docs/VERIFICATION.md">verification record</a>.</p>
@@ -287,9 +287,13 @@
         <ol class="releases">
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/TAKX-Audio-Codec/commits/main">Unreleased</a><time datetime="2026-12-18">18 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>On main since 2.6.0, prepared as 2.7.0 but not released. The encoder is 1.18 to 1.95 times as fast as 2.6.0's, depending on the preset, with byte-identical output, and decoding speed is unchanged. This was measured in CI against 2.6.0 on a pre-merge commit with the same code (run 50230310864). Adds encoder unit tests and an encoder fuzz target; the format and the stream hashes are unchanged.</p>
+            <p>On main since 2.7.0, not released: a C interface, <code>takx.h</code>, so that other programs can read and write <code>.takx</code>, with an optional shared library and a pkg-config file. On all seven CI targets, in the run on the merge commit (run 50355920008, 16 of 16 jobs), its tests decoded every conformance stream to the same audio as <code>takc</code> and encoded the test files to the same bytes at <code>-p0</code>, <code>-p1</code> and <code>-p2</code>; a ten-minute fuzzing run through it, on the pull request's last commit, found nothing. The format and the codec's output are unchanged.</p>
           </li>
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.7.0">2.7.0</a><time datetime="2026-12-18">18 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>A faster encoder with identical output: in two timing runs against 2.6.0 on the release commit it encoded 1.2 to 2.2 times as fast, depending on the preset, and decoding speed was within 4%. Adds unit tests for the 2.6.0 encoder changes and an encoder fuzz target that compares one-thread and four-thread output; a 30-minute run on the release commit reached inputs of two or more frames at every preset and found nothing. The release workflow now fails rather than publish notes with a coverage or timing figure missing. The format, the stream hashes and every benchmark size are unchanged from 2.6.0.</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/TAKX-Audio-Codec/releases/tag/v2.6.0">2.6.0</a><time datetime="2026-12-12">12 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>Every preset is now no larger than the one below it on all 26 public tracks, and CI checks that ordering. <code>-p2</code> regains its 2.5.0 loss, and on the 8-bit track TAK-X is now smaller than reference TAK. Adds the 20-excerpt corpus and a CI timing comparison. Output bytes change for some streams; the format and the decoders do not. On 9 of the 20 wider-corpus tracks, the smallest TAK-X file is larger than 2.5.1's smallest, by up to 5,106 bytes.</p>
           </li>
@@ -333,12 +337,12 @@
         <p class="eyebrow">08 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li>The higher presets encoded slower than real time when last timed, with 2.1.0. Timed against 2.5.1 in CI, 2.6.0 is 2% faster at <code>-p0</code> and 9% at <code>-p3</code>, and 2 to 5% slower at <code>-p1</code>, <code>-p2</code>, <code>-p4</code> and <code>-p4m</code>. The unreleased encoder on main is faster again.</li>
+          <li>The higher presets encoded slower than real time when last timed, with 2.1.0. Timed in CI on the 2.7.0 release commit, 2.7.0 encodes 1.2 to 2.2 times as fast as 2.6.0, depending on the preset.</li>
           <li>The public benchmarks are 26 excerpts of 15 to 30 seconds. The studio-corpus table was measured with 2.1.0 and has not been repeated.</li>
           <li>On ARM64 some paths are still scalar: PCM packing for 8-bit, floating-point, mono 24- and 32-bit and more than two channels, and some adaptive-filter configurations. The entropy coder is scalar on every architecture.</li>
-          <li><code>.takx</code> files are read only by this code base and its reference decoder.</li>
+          <li><code>.takx</code> files are read only by this code base and its reference decoder; other programs need this project's libraries. A C interface that makes that practical is on main but not yet released.</li>
           <li>TAK compatibility is tested across standard matrices; complete conformance with an undocumented proprietary format is not claimed.</li>
-          <li>Fuzzing so far is corpus replays, a mutation suite and four manually started libFuzzer runs of one to two minutes per target, two of them on the 2.5 code, and one scheduled run of two minutes per target on the 2.6 code. On main, a new encoder fuzz target ran for ten minutes and found nothing, but it reached only 4,622 inputs and ran before the encoder speed-up.</li>
+          <li>Fuzzing so far is corpus replays, a mutation suite, libFuzzer runs of one to ten minutes per target, by hand or on the weekly schedule, and a 30-minute run of the encoder target on the 2.7.0 release commit. The encoder target's inputs are short, so at the higher presets each spans only a few frames.</li>
           <li>The macOS binaries are for Apple Silicon only; Intel macOS is untested.</li>
         </ul>
       </section>
@@ -347,12 +351,12 @@
         <p class="eyebrow">09 / Documents</p>
         <h2 id="links-title">Read the source material.</h2>
         <ul class="link-list">
-          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.6.0/docs/TAKX_FORMAT.md">TAK-X format specification <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.6.0/tests/reference_decoder.py">Reference decoder <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/tree/v2.6.0/tests/conformance">Conformance vectors <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.7.0/docs/TAKX_FORMAT.md">TAK-X format specification <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.7.0/tests/reference_decoder.py">Reference decoder <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/tree/v2.7.0/tests/conformance">Conformance vectors <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/main/docs/VERIFICATION.md">Verification record <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.6.0/README.md#benchmarks">Benchmark tables and method <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.6.0/NOTICE">Licensing notice <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.7.0/README.md#benchmarks">Benchmark tables and method <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/TAKX-Audio-Codec/blob/v2.7.0/NOTICE">Licensing notice <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
 
