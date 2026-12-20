@@ -43,7 +43,7 @@
         "codeRepository": "https://github.com/mkduncan/Packer",
         "programmingLanguage": "C++",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "0.2.3",
+        "version": "0.2.4",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -94,8 +94,8 @@
       <h1 id="page-title">Packer</h1>
       <p class="lede">A lossless archiver that looks inside files before compressing them. It recognizes formats, unpacks containers and existing compression layers back to the raw data whenever it can rebuild the original compressed bytes exactly, deduplicates across files, and chooses a filter and codec pipeline for each block. Every transform is inverted and compared with the original before it is used. It ships as a scriptable command-line tool and a native desktop GUI.</p>
       <div class="hero-actions">
-        <a class="button primary" href="https://github.com/mkduncan/Packer/tree/v0.2.3">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/Packer/releases/tag/v0.2.3">Release 0.2.3 <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="https://github.com/mkduncan/Packer/tree/v0.2.4">Source on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Packer/releases/tag/v0.2.4">Release 0.2.4 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -107,10 +107,10 @@
   <div class="facts" role="list" aria-label="Key figures">
     <div role="listitem"><strong>6 of 6</strong><small>Benchmark corpora where the Maximum profile made the smallest archive</small></div>
     <div role="listitem"><strong>−7.7%</strong><small>Archive size versus 7-Zip −mx=9 on the public Silesia corpus</small></div>
-    <div role="listitem"><strong>700+</strong><small>Automated tests passing in CI for release 0.2.3</small></div>
+    <div role="listitem"><strong>700+</strong><small>Automated tests passing in CI for release 0.2.4</small></div>
     <div role="listitem"><strong>166</strong><small>Reference archives that must keep extracting bit-exactly</small></div>
   </div>
-  <p class="facts-note">Benchmarks were measured on version 0.2.0 on one laptop and favour ratio over speed. Test figures are from the CI run on the 0.2.3 release commit.</p>
+  <p class="facts-note">Benchmarks were measured on version 0.2.0 on one laptop and favour ratio over speed. Test figures are from the CI run on the 0.2.4 release commit.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -175,13 +175,13 @@
       <section id="format" aria-labelledby="format-title">
         <p class="eyebrow">03 / Archive format</p>
         <h2 id="format-title">A format written down to be read for decades.</h2>
-        <p>The <a href="https://github.com/mkduncan/Packer/blob/v0.2.3/docs/format/format-v1.md">format specification</a> and a separate document of method bitstreams define the <code>.pkra</code> file:</p>
+        <p>The <a href="https://github.com/mkduncan/Packer/blob/v0.2.4/docs/format/format-v1.md">format specification</a> and a separate document of method bitstreams define the <code>.pkra</code> file:</p>
         <ul>
           <li>Little-endian integers and minimal variable-length integers, so every value has exactly one encoding; readers must reject anything else.</li>
           <li>A 64-byte header, an optional encryption record, the blocks, a primary index, an optional byte-identical secondary index and a 64-byte trailer that detects truncation and appended data. A corrupt primary index falls back to the copy with a warning.</li>
           <li>Each block repeats its index descriptor and carries its own checksums, so blocks can be found and checked without the index; no salvage tool ships yet. A block pipeline is up to eight stages: filters followed by exactly one codec.</li>
           <li>BLAKE3-256 digests for content and XXH3-64 checksums for structure.</li>
-          <li>Method identifiers are permanent, and an incompatible change needs a new major version. Releases 0.2.0 to 0.2.3 write format 1.1 and read 1.0 and 1.1.</li>
+          <li>Method identifiers are permanent, and an incompatible change needs a new major version. Releases 0.2.0 to 0.2.4 write format 1.1 and read 1.0 and 1.1.</li>
         </ul>
       </section>
 
@@ -228,23 +228,25 @@
 
       <section id="verification" aria-labelledby="verification-title">
         <p class="eyebrow">05 / Verification</p>
-        <h2 id="verification-title">What was tested for release 0.2.3.</h2>
+        <h2 id="verification-title">What was tested for release 0.2.4.</h2>
         <div class="callout">
-          <span class="eyebrow">Release 0.2.3 · CI build</span>
-          <p>The gating CI run on the release commit passed all 17 jobs, after the macOS job was re-run twice because no hosted runner picked it up. The tag-triggered release workflow re-ran that gate, where the macOS job failed one interrupt-handling test on its first attempt and passed when re-run, then rebuilt, retested and packaged the Windows, Linux and static musl Linux binaries.</p>
+          <span class="eyebrow">Release 0.2.4 · CI build</span>
+          <p>The CI run on the release commit passed all 18 jobs on its first attempt, and a timed fuzzing campaign and the repeat loops below also passed on that commit. Before the tag, a dry run of the release workflow passed on the same commit, and dry runs given a commit whose CI had failed, notes without the coverage figure, or a cited run that had failed were each refused. The tag-triggered release workflow then re-ran the 18 CI jobs, which all passed on the first attempt, and rebuilt, retested and packaged the Windows, Linux and static musl Linux binaries.</p>
         </div>
         <ul>
-          <li><strong>Tests:</strong> 731 of 731 on the Windows release, MSVC, C++26, debug and coverage builds; 723 of 723 on Linux with GCC 14 and the GUI and with Clang 19; 678 of 678 for the static core and a fully static musl build; and 677 of 677 on macOS 15 on Apple silicon, command line and engine only.</li>
-          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, AddressSanitizer with LeakSanitizer and UBSan on Linux, and ThreadSanitizer on Linux, with no reports. The Linux sanitizer builds run the full test tier except one memory-limit test, and the Windows ones run without the GUI tests. The Windows debug build also checks for heap leaks.</li>
+          <li><strong>Tests:</strong> 736 of 736 on the Windows release, MSVC, C++26, debug and coverage builds; 728 of 728 on Linux with GCC 14 and the GUI and with Clang 19; 683 of 683 for the static core and a fully static musl build; and on macOS 15 on Apple silicon, command line and engine only, 679 passed and 3 were skipped: a Windows-only test and the two memory-cap tests, whose limit macOS refuses.</li>
+          <li><strong>Repeat loops:</strong> the tests for the Ctrl+C, extraction-cancellation, changing-file and <code>analyze</code> fixes each passed 200 of 200 separate runs on Linux, macOS and Windows on the release commit (the Ctrl+C test on Linux and macOS only), counted from each run's exit code.</li>
+          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, AddressSanitizer with LeakSanitizer and UBSan on Linux, and ThreadSanitizer on Linux, with no reports. The Linux sanitizer builds and the Windows AddressSanitizer build run every test except the two memory-cap tests, and the Windows sanitizer builds run without the GUI tests. The Windows debug build also checks for heap leaks.</li>
+          <li><strong>Static analysis:</strong> clang-tidy fails CI on Linux and on Windows for any warning from its enabled checks in the 84 source files under <code>src/</code>, including the GUI. Every run counts the 46 suppression comments, bare ones included, and each gives a reason; three checks are off project-wide, each with a documented reason.</li>
           <li><strong>Hardening:</strong> the built binaries are checked for ASLR, DEP, Control Flow Guard and CET compatibility on Windows, and for position-independent code, a non-executable stack and full RELRO on Linux.</li>
           <li><strong>Reference archives:</strong> 166, including archives written by a build of the unreleased 0.1.0 commit and by the released 0.2.0 and 0.2.1 binaries, and a set covering all 49 compiled methods, must extract bit-exactly.</li>
           <li><strong>Determinism:</strong> archives are byte-identical between clang-cl and MSVC builds on one and eight threads for all seven profiles.</li>
-          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run. The last timed campaign, five minutes per target on Windows and on Linux with no crashes, hangs or timeouts, ran on the 0.2.2 release commit. After 0.2.3 the same campaign ran on a later commit of main whose source code is identical to the release, again with no crashes; it did not run on the release commit itself. The weekly campaign first ran on its schedule on 13 December 2026, on main, with no findings.</li>
-          <li><strong>Coverage:</strong> 88.0% of lines, 94.8% of functions and 75.1% of branches in <code>src/</code>, from the release run.</li>
+          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run. A campaign of five minutes per target on Windows and on Linux ran on the 0.2.4 release commit with no crashes, hangs or timeouts. The weekly campaign first ran on its schedule on 13 December 2026, on main, with no findings.</li>
+          <li><strong>Coverage:</strong> 88.0% of lines, 94.8% of functions and 75.0% of branches in <code>src/</code>, from the CI run on the release commit.</li>
           <li><strong>Release assets:</strong> SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
         </ul>
-        <p>The repository's conformance ledger has no open items for 0.2.3: 169 are verified, 15 are closed by documentation and 1 is closed.</p>
-        <p>Not covered for 0.2.3: interactive Linux desktop sessions, the GUI on macOS, and a timed fuzzing campaign on the release commit itself. One macOS interrupt-handling test is intermittent, as the release run showed; a change on main that makes Ctrl+C take effect at once, with a test that fails without it, is intended to remove it and is not released. The 0.2.2 and 0.2.3 release notes now carry dated corrections to figures they misquoted, and the 0.2.3 notes also to their description of a Windows failure as a hang, and the README inside the 0.2.3 tag still has the uncorrected text.</p>
+        <p>The repository's conformance ledger has no open items for 0.2.4: 170 are verified, 15 are closed by documentation and 1 is closed.</p>
+        <p>Not covered for 0.2.4: interactive Linux desktop sessions, the GUI on macOS, and the memory-cap tests on macOS. No test shows that the change to how the first Windows thread starts is needed (see the release entry below). The README inside the 0.2.4 tag labels its newest test figures as unreleased and gives coverage figures from an earlier commit.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
@@ -252,10 +254,14 @@
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
           <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/commits/main">Unreleased</a><time datetime="2026-12-19">19 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>On main, not released: the 0.2.4 release pull request was merged on 19 December, but 0.2.4 is not tagged yet. On Linux and macOS, Ctrl+C and termination signals are now handled through a self-pipe and cancel a job at once: in CI the median time from the signal to exit was under 1 ms, against 45 ms on Linux and 97 ms on macOS with the change reverted. Extraction checks for cancellation once more before it keeps a file, and a file that changes while it is read is caught before any of its data is buffered. Each of these three changes has a deterministic test that failed 20 of 20 runs with its change reverted and passed 200 of 200 with it, on Linux, macOS and Windows (the Ctrl+C change applies to Linux and macOS only), in run 50281393859 on an earlier commit; those loops have not been repeated on the current one. A patch to the pinned Zstandard dictionary trainer stops a crash when an archive is created under a very tight memory cap: in CI on Windows the patched build passed 50 of 50 runs and the unpatched build crashed in 38 of 50. Running out of memory now ends the job with exit code 5. The memory-cap tests are evidence on Linux and Windows only: macOS refuses the limit they set, so they are now reported there as skipped rather than passing without a cap. The size estimate from <code>analyze</code> counted some block descriptors uncompressed, so its lower bound could exceed the real archive by a byte and its test failed intermittently; those descriptors are now modelled inside the compressed index. With the change the test passed 200 of 200 runs on Linux with Clang and on Windows (run 50372017696, on the commit that made the change), but so did a build without it, so that loop does not show the failure is gone. A debug build on Windows once hung under a 12 MiB memory cap in CI; the first worker thread is now started on its own to avoid a suspected race in the C runtime, but 5,300 CI runs with that change reverted did not reproduce the hang, so no test shows it is needed. Every thread in Packer's own source now starts through the function that does this, and a CI check for direct thread creation caught a planted one. clang-tidy is now a gate on Linux and Windows: any warning from its enabled checks in the 84 source files under <code>src/</code>, including the GUI, fails CI. Its two blanket exemptions are gone, leaving 46 suppression comments in the source, each with a stated reason; before the gate, the Linux job on main reported 143 distinct warnings outside the GUI (run 48950187690). A <code>strtok()</code> call planted in Windows-only code failed the Windows job while the Linux job passed. The release workflow now refuses to publish unless the exact commit has passing push CI and fuzzing runs, and unless the notes carry their figures and cite only successful runs. Dry runs of it refused a commit whose CI had failed and notes without the coverage figure; they also mistook the word “missing” in a correct checksum command for a placeholder. That is fixed: a dry run on the merge commit refused notes with the coverage figure removed and raised nothing else (run 50455432606). Archive format 1.1 is unchanged. The pull request's final commit passed all 18 jobs on its first attempt (run 50449501377), and main has the same tree.</p>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/commits/main">Unreleased</a><time datetime="2026-12-20">20 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>On main, not released: a benchmark workflow for GitHub's hosted runners, which runs on demand, weekly and on release tags. It builds Packer and pinned versions of 7-Zip (LZMA2 and PPMd), xz, zstd, brotli, bzip2, bsc, zpaq, kanzi, and precomp followed by 7-Zip, and compares archive sizes on nine corpora with their licences recorded: Silesia, enwik8, a CC0 set of WAV files and a CC0 set of scanned PDFs and legacy Office documents, each checked against a pinned SHA-256, and five corpora that a script builds from the project's pinned sources, its own build and seeded synthetic logs. For each corpus it also reports what share of the deflate data the deflate rebuilder reproduces exactly, and on a release tag it also compares Packer with the previous release. Its two runs on main on 19 December stopped while building the precomp comparison tool; fixes for that build and for fetching one source archive were merged on 20 December, and no run on main has produced results yet, so the benchmark tables here and in the README are still the 0.2.0 laptop measurements. Apart from the counter that the workflow reads, the program is unchanged since 0.2.4.</p>
           </li>
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.4">0.2.4</a><time datetime="2026-12-19">19 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>Ctrl+C and termination signals now cancel a job at once on Linux and macOS: they are handled through a self-pipe instead of a 50 ms polling loop. Creating an archive under a very tight memory cap no longer crashes, because a patch to the pinned Zstandard dictionary trainer checks for a failed allocation, and running out of memory while a dictionary is trained now ends the job with exit code 5 instead of an internal error. The size estimate from <code>analyze</code> no longer counts some block descriptors uncompressed, which had pushed its lower bound above the size of the real archive. Extraction checks for cancellation once more before it keeps a file, and a file that changes while it is read is caught before any of its data is buffered. Archive format 1.1 is unchanged. On the release commit, the tests for the Ctrl+C, extraction, changing-file and estimate fixes each passed 200 of 200 separate runs on Linux, macOS and Windows (the Ctrl+C test, which allows a median delay of at most 20 ms, on Linux and macOS only). With its change reverted, each of the first three failed 20 of 20 runs on Linux, macOS and Windows, the Ctrl+C one on Linux and macOS (run 50281393859, on an earlier commit), and the estimate test failed 20 of 20 runs on Linux and Windows, where it passed 1,000 of 1,000 with the change (run 50462635066); an earlier loop for that test had also passed with the change reverted, so it showed nothing. In a CI loop on Windows on an earlier commit (run 48883983637), runs under memory caps from 160 MiB down to 24 MiB passed 50 of 50 times with the patch and crashed in 38 of 50 without it. The memory-cap tests are evidence on Linux and Windows only: macOS refuses the limit they set, so they are reported there as skipped. A debug build on Windows once hung under a 12 MiB memory cap in CI; the first worker thread is now started on its own to avoid a suspected race in the C runtime, but 5,300 CI runs with that change reverted did not reproduce the hang, so no test shows it is needed. A CI check keeps every thread in Packer's own source starting through that path. clang-tidy now fails CI on Linux and on Windows for any warning from its enabled checks in the 84 source files under <code>src/</code>; a <code>strtok()</code> call planted in Windows-only code failed the Windows job while the Linux job passed. Every CI run counts the 46 suppression comments, bare ones included, and each gives a reason. The release workflow refuses to publish unless the exact commit has passing CI and fuzzing runs and the notes carry their figures and cite only successful runs; on the release commit it passed a dry run and refused each planted fault. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.3">0.2.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>The memory limit now counts each compressor's working memory as well as the data buffers, and finished blocks are written out promptly, so memory use on very large inputs stays bounded. The archive being written is flushed to disk every 64 MiB. A failure on Windows when the process runs under a tight memory cap is fixed (the release notes first called it a hang; their dated corrections record that in 50 CI runs with the fix reverted none hung, and all 42 failures were crashes), Ctrl+C at the password prompt on Linux and macOS ends the program cleanly, and a file that changes while it is being read is detected sooner. Archive format 1.1 is unchanged. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
           </li>
@@ -291,12 +297,12 @@
         <p class="eyebrow">08 / Documents</p>
         <h2 id="links-title">Read the source material.</h2>
         <ul class="link-list">
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.3/docs/format/format-v1.md">Archive format specification <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.3/docs/optimizer.md">Optimizer design <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.3/docs/benchmarks.md">Benchmarks and method <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.3/docs/known-limitations.md">Known limitations <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.3/docs/threat-model.md">Threat model <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.3/docs/dependency-audit.md">Dependency audit <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.4/docs/format/format-v1.md">Archive format specification <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.4/docs/optimizer.md">Optimizer design <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.4/docs/benchmarks.md">Benchmarks and method <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.4/docs/known-limitations.md">Known limitations <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.4/docs/threat-model.md">Threat model <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.2.4/docs/dependency-audit.md">Dependency audit <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
 
