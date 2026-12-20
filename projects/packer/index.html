@@ -105,12 +105,12 @@
   </section>
 
   <div class="facts" role="list" aria-label="Key figures">
-    <div role="listitem"><strong>6 of 6</strong><small>Benchmark corpora where the Maximum profile made the smallest archive</small></div>
-    <div role="listitem"><strong>−7.7%</strong><small>Archive size versus 7-Zip −mx=9 on the public Silesia corpus</small></div>
+    <div role="listitem"><strong>8 of 9</strong><small>CI benchmark corpora where the Maximum profile made a smaller archive than 7-Zip −mx=9</small></div>
+    <div role="listitem"><strong>−7.7%</strong><small>Archive size versus 7-Zip LZMA2 −mx=9 on the public Silesia corpus</small></div>
     <div role="listitem"><strong>700+</strong><small>Automated tests passing in CI for release 0.2.4</small></div>
     <div role="listitem"><strong>166</strong><small>Reference archives that must keep extracting bit-exactly</small></div>
   </div>
-  <p class="facts-note">Benchmarks were measured on version 0.2.0 on one laptop and favour ratio over speed. Test figures are from the CI run on the 0.2.4 release commit.</p>
+  <p class="facts-note">Benchmark sizes are from two CI runs on main commit 44f8f54, whose program differs from release 0.2.4 only by a counter the benchmark reads; the two runs gave byte-identical size tables. zpaq −m5 or precomp followed by 7-Zip made smaller archives than Maximum on seven of the nine corpora. Test figures are from the CI run on the 0.2.4 release commit.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -187,8 +187,28 @@
 
       <section id="benchmarks" aria-labelledby="benchmarks-title">
         <p class="eyebrow">04 / Benchmarks</p>
-        <h2 id="benchmarks-title">Smaller archives, paid for in time.</h2>
-        <p>The Maximum profile against the best external tool on each of six corpora. Every archive was extracted and checked file by file against the corpus checksums.</p>
+        <h2 id="benchmarks-title">Smaller than 7-Zip on most data, paid for in time.</h2>
+        <p>The Maximum profile against 7-Zip and against the smallest of ten external tool settings on each of nine corpora, measured in CI. The corpora are pinned by SHA-256, the external tools are built from pinned sources or downloaded with a pinned SHA-256, and every archive was extracted and checked file by file.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ci-bench-caption">
+          <table>
+            <caption id="ci-bench-caption">Archive size as a share of the raw size, measured in CI on GitHub's ubuntu-24.04 runners (4 vCPUs) on main commit 44f8f54, whose program differs from 0.2.4 only by a counter the benchmark reads. Runs 50580383806 and 50587427488 gave byte-identical size tables, and the scheduled run 50644039612 on commit 908c656 gave the same table. Size difference compares Maximum's archive with the smallest external tool's; a minus sign means Maximum's is smaller. Sizes only: times from hosted runners are not quoted.</caption>
+            <thead><tr><th scope="col">Corpus</th><th scope="col" class="num">Raw</th><th scope="col" class="num">Packer Maximum</th><th scope="col" class="num">7-Zip LZMA2 −mx=9</th><th scope="col">Smallest external tool</th><th scope="col" class="num">Size difference</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Silesia (public)</th><td class="num">211.9 MB</td><td class="num">21.20%</td><td class="num">22.97%</td><td>zpaq −m5: 18.91%</td><td class="num">+12.13%</td></tr>
+              <tr><th scope="row">enwik8 (public)</th><td class="num">100.0 MB</td><td class="num">21.63%</td><td class="num">24.80%</td><td>zpaq −m5: 19.63%</td><td class="num">+10.22%</td></tr>
+              <tr><th scope="row">WAV audio (CC0)</th><td class="num">32.5 MB</td><td class="num">51.53%</td><td class="num">67.69%</td><td>zpaq −m5: 57.53%</td><td class="num">−10.44%</td></tr>
+              <tr><th scope="row">Scanned PDFs and Office files (CC0)</th><td class="num">18.3 MB</td><td class="num">74.89%</td><td class="num">75.19%</td><td>precomp + 7-Zip: 51.86%</td><td class="num">+44.40%</td></tr>
+              <tr><th scope="row">Logs</th><td class="num">33.6 MB</td><td class="num">13.71%</td><td class="num">17.69%</td><td>zpaq −m5: 12.47%</td><td class="num">+9.95%</td></tr>
+              <tr><th scope="row">Mixed</th><td class="num">22.5 MB</td><td class="num">34.55%</td><td class="num">41.13%</td><td>precomp + 7-Zip: 36.14%</td><td class="num">−4.41%</td></tr>
+              <tr><th scope="row">Public text</th><td class="num">2.9 MB</td><td class="num">24.11%</td><td class="num">26.53%</td><td>zpaq −m5: 22.82%</td><td class="num">+5.66%</td></tr>
+              <tr><th scope="row">Sources</th><td class="num">33.3 MB</td><td class="num">18.85%</td><td class="num">19.48%</td><td>zpaq −m5: 16.63%</td><td class="num">+13.37%</td></tr>
+              <tr><th scope="row">Binaries</th><td class="num">78.9 MB</td><td class="num">18.75%</td><td class="num">18.45%</td><td>precomp + 7-Zip: 18.34%</td><td class="num">+2.26%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Maximum made the smallest archive of all the tools on two corpora, the mixed set (ZIP and gzip archives, JPEG images, texts, a PDF and an executable) and the WAV audio, and a smaller archive than 7-Zip on every corpus except the binaries, which are Packer 0.2.4's own release executables. The context-mixing compressor zpaq −m5 made smaller archives on Silesia, enwik8, the logs, the public text and the sources, and precomp followed by 7-Zip did on the binaries and, by a wide margin, on the scanned PDFs and Office files, where Packer's deflate rebuilder reproduced only 37.5% of the deflate data; across all nine corpora it reproduced 61.5%. The <a href="https://github.com/mkduncan/Packer/blob/908c6564c4671f3bcc194f8998530a58e9c09c6f/README.md#reproducible-ci-size--deflate-reconstruction-tables">repository's README</a> lists all fourteen tool and profile settings for each corpus. The workflow can also run a commit's build and the previous release's binary alternately over five rounds: on four corpora at the Balanced and Maximum profiles, commit 44f8f54 wrote archives byte-identical to 0.2.4's, at 0.97 to 1.03 times its create and extract speed (run 50580387562).</p>
+        <h3>Laptop measurements on 0.2.0</h3>
+        <p>These earlier measurements, of version 0.2.0 on one laptop, also timed each tool. They compared five external tools (7-Zip, xz, brotli, zstd and bzip2), not zpaq, kanzi, bsc or precomp, and their binaries and mixed corpora were built from that version's own executables. Every archive was extracted and checked file by file against the corpus checksums.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bench-caption">
           <table>
             <caption id="bench-caption">Measured on Packer 0.2.0: three interleaved rounds on an Intel Core i5-1135G7 laptop (8 threads, 16 GiB, Windows 10). Times are means in seconds for create / extract and are provisional laptop figures. The “binaries” corpus is Packer's own executables.</caption>
@@ -203,8 +223,8 @@
             </tbody>
           </table>
         </div>
-        <p>The trade-off is speed. 7-Zip creates archives about 3 to 13 times faster on the binaries, mixed and sources corpora and extracts Silesia about four times faster. On Silesia the two take comparable time to create, within run-to-run variance, and Packer used less peak memory (1,840 MiB against 2,088 MiB).</p>
-        <h3>Every profile and tool on Silesia</h3>
+        <p>The trade-off is speed. On the laptop, 7-Zip created archives about 3 to 13 times faster on the binaries, mixed and sources corpora and extracted Silesia about four times faster. On Silesia the two took comparable time to create, within run-to-run variance, and Packer used less peak memory (1,840 MiB against 2,088 MiB).</p>
+        <h3>Every profile and tool on Silesia, on the laptop</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="silesia-caption">
           <table>
             <caption id="silesia-caption">Silesia corpus, 211,938,580 bytes. Same machine and method as above; mean seconds over three rounds.</caption>
@@ -241,12 +261,12 @@
           <li><strong>Hardening:</strong> the built binaries are checked for ASLR, DEP, Control Flow Guard and CET compatibility on Windows, and for position-independent code, a non-executable stack and full RELRO on Linux.</li>
           <li><strong>Reference archives:</strong> 166, including archives written by a build of the unreleased 0.1.0 commit and by the released 0.2.0 and 0.2.1 binaries, and a set covering all 49 compiled methods, must extract bit-exactly.</li>
           <li><strong>Determinism:</strong> archives are byte-identical between clang-cl and MSVC builds on one and eight threads for all seven profiles.</li>
-          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run. A campaign of five minutes per target on Windows and on Linux ran on the 0.2.4 release commit with no crashes, hangs or timeouts. The weekly campaign first ran on its schedule on 13 December 2026, on main, with no findings.</li>
+          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run. A campaign of five minutes per target on Windows and on Linux ran on the 0.2.4 release commit with no crashes, hangs or timeouts. The weekly campaign has run on its schedule on main on 13 and 20 December 2026, with no findings.</li>
           <li><strong>Coverage:</strong> 88.0% of lines, 94.8% of functions and 75.0% of branches in <code>src/</code>, from the CI run on the release commit.</li>
           <li><strong>Release assets:</strong> SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
         </ul>
         <p>The repository's conformance ledger has no open items for 0.2.4: 170 are verified, 15 are closed by documentation and 1 is closed.</p>
-        <p>Not covered for 0.2.4: interactive Linux desktop sessions, the GUI on macOS, and the memory-cap tests on macOS. No test shows that the change to how the first Windows thread starts is needed (see the release entry below). The README inside the 0.2.4 tag labels its newest test figures as unreleased and gives coverage figures from an earlier commit.</p>
+        <p>Not covered for 0.2.4: interactive Linux desktop sessions, the GUI on macOS, and the memory-cap tests on macOS. The release workflow tests the programs it builds, including an offscreen run of the GUI with its software renderer, but does not start the packaged programs from the published archives the way a user does. No test shows that the change to how the first Windows thread starts is needed (see the release entry below). The README inside the 0.2.4 tag labels its newest test figures as unreleased and gives coverage figures from an earlier commit.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
@@ -255,7 +275,7 @@
         <ol class="releases">
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/commits/main">Unreleased</a><time datetime="2026-12-20">20 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>On main, not released: a benchmark workflow for GitHub's hosted runners, which runs on demand, weekly and on release tags. It builds Packer and pinned versions of 7-Zip (LZMA2 and PPMd), xz, zstd, brotli, bzip2, bsc, zpaq, kanzi, and precomp followed by 7-Zip, and compares archive sizes on nine corpora with their licences recorded: Silesia, enwik8, a CC0 set of WAV files and a CC0 set of scanned PDFs and legacy Office documents, each checked against a pinned SHA-256, and five corpora that a script builds from the project's pinned sources, its own build and seeded synthetic logs. For each corpus it also reports what share of the deflate data the deflate rebuilder reproduces exactly, and on a release tag it also compares Packer with the previous release. Its two runs on main on 19 December stopped while building the precomp comparison tool; fixes for that build and for fetching one source archive were merged on 20 December, and no run on main has produced results yet, so the benchmark tables here and in the README are still the 0.2.0 laptop measurements. Apart from the counter that the workflow reads, the program is unchanged since 0.2.4.</p>
+            <p>On main, not released. Running out of memory now ends a job with exit code 5 in more places: while Zopfli encodes, which used to end the process with exit code 1, and while the optimizer tries a codec or filter, evaluates a dictionary or estimates a delta, where it used to drop that candidate and carry on. A job that finished under a tight memory cap can therefore now stop with exit code 5 instead. A patch applied to the pinned Zopfli source at build time frees Zopfli's memory and returns an error instead of ending the process. The memory-cap tests now accept only exit code 0 or 5, and only 5 at their tightest caps. In one CI run on a branch commit (run 50613789920), a new test, which runs out of memory in dictionary training and in Zopfli and requires exit code 5 with no archive or temporary file left, passed 200 of 200 runs on Linux and on Windows and failed 20 of 20 with either change reverted. After it failed once on main in the static Linux build, where memory ran out at a different allocation (run 50624314037), its input was cut to one file and its memory caps were lowered; that version passed in CI on the pull request and on main (runs 50631473739 and 50640755389) but has not been run in a repeat loop. The benchmark workflow, which runs on demand and weekly and is set to run on release tags, now pins all nine corpora by SHA-256 and builds the two corpora that contain executables from the 0.2.4 release files instead of the commit's own build. Two runs on main commit 44f8f54 gave byte-identical size tables (runs 50580383806 and 50587427488); the results are committed, and a CI check regenerates the README's tables from them and fails on any difference, as a planted one-byte edit showed (run 50590748504). The first scheduled weekly run, on commit 908c656 (run 50644039612), gave the same size table, so the memory changes left every archive size in it unchanged.</p>
           </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.4">0.2.4</a><time datetime="2026-12-19">19 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -285,8 +305,8 @@
         <p class="eyebrow">07 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract.</li>
-          <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are.</li>
+          <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract, and in the CI benchmarks zpaq −m5 or precomp followed by 7-Zip made smaller archives on seven of the nine corpora.</li>
+          <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are. In the CI benchmarks the deflate rebuilder reproduced 61.5% of the deflate data across the nine corpora and 37.5% in the scanned PDFs and Office files. A diff-based reconstructor that could reach the rest was considered and declined, because it would add a Rust toolchain and a library version that would have to be kept for as long as its archives are read.</li>
           <li>Extraction writes files on one thread, and archive creation cannot be resumed after an interruption.</li>
           <li>Third-party decoders run in the same process, not in a sandbox.</li>
           <li>The GUI has no screen-reader support or complex-script text shaping, release binaries are unsigned, and macOS is tested only for the command line and engine, without the memory-cap tests, and no macOS binary is published.</li>

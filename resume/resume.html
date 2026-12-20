@@ -138,12 +138,12 @@
 
   <div class="project">
     <p><span class="name">Packer</span> — C++23, CMake, SDL3, Dear ImGui <span class="link">| <a href="https://github.com/mkduncan/Packer">github.com/mkduncan/Packer</a></span></p>
-    <p>Content-aware lossless archiver (CLI and desktop GUI). Unpacks containers and existing compression layers through ten bit-exact stream rebuilders, deduplicates with content-defined chunking, and selects a filter and codec pipeline per block. Smallest archive on all six project benchmark corpora, including the public Silesia corpus (7.7% below 7-Zip -mx=9). 700+ automated tests, 166 bit-exact reference archives, nine libFuzzer targets, ASan/UBSan/TSan, Windows/Linux/macOS CI, and attested v0.2.4 binaries.</p>
+    <p>Content-aware lossless archiver (CLI and desktop GUI). Unpacks containers and existing compression layers through ten bit-exact stream rebuilders, deduplicates with content-defined chunking, and selects a filter and codec pipeline per block. Smaller archives than 7-Zip -mx=9 on eight of nine pinned CI corpora, including the public Silesia corpus (7.7% below LZMA2). 700+ tests, 166 bit-exact reference archives, nine libFuzzer targets, ASan/UBSan/TSan, Windows/Linux/macOS CI, and attested v0.2.4 binaries.</p>
   </div>
 
   <div class="project">
     <p><span class="name">TAKX Audio Codec</span> — C++20, DSP, AVX2/NEON <span class="link">| <a href="https://github.com/mkduncan/TAKX-Audio-Codec">github.com/mkduncan/TAKX-Audio-Codec</a></span></p>
-    <p>Lossless and hybrid audio codec suite. TAK-X, an original format, pairs stacked linear prediction and cascaded NLMS filters with rANS entropy coding; on a public six-track corpus measured in CI, v2.10 reaches 44.20% of PCM size versus 44.92% for TAK 2.3.3 and 46.03% for FLAC -8. Includes a TAK 2.3.3-compatible encoder and decoder (extending FFmpeg’s decoder and takdecomp, LGPL) checked in CI against the official binary, and no third-party library dependencies. v2.2–2.10 add security fixes, a self-contained specification, an independent reference decoder, ARM64 NEON decoding, damaged-file recovery and a C API with a Python binding and tag editor, and make the encoder byte-identical on seven CI targets; attested binaries.</p>
+    <p>Lossless and hybrid audio codec suite. TAK-X, an original format, pairs stacked linear prediction and cascaded NLMS filters with rANS entropy coding; on a public six-track corpus measured in CI, v2.11 reaches 44.10% of PCM size versus 44.92% for TAK 2.3.3 and 46.03% for FLAC -8. Includes a TAK 2.3.3-compatible encoder and decoder (extending FFmpeg’s decoder and takdecomp, LGPL) checked in CI against the official binary, and no third-party library dependencies. v2.2–2.11 add security fixes, a self-contained specification, an independent reference decoder, ARM64 NEON decoding, damaged-file recovery and a C API with a Python binding and tag editor, and make the encoder byte-identical on seven CI targets; attested binaries.</p>
   </div>
 
   <div class="project">
@@ -153,12 +153,12 @@
 
   <div class="project">
     <p><span class="name">Media Player</span> — C#, .NET 10, WinForms, LibVLC, SQLite <span class="link">| <a href="https://github.com/mkduncan/Media-Player">github.com/mkduncan/Media-Player</a></span></p>
-    <p>Windows video player and library browser with background scanning, FFmpeg metadata and thumbnails, and SQLite caching. Optional on-device face analysis through ONNX Runtime. Warnings-as-errors build, 618 xUnit test cases with UI Automation accessibility checks in CI, encrypted face embeddings behind first-use consent, and an attested CI-built v1.10.0 release.</p>
+    <p>Windows video player and library browser with background scanning, FFmpeg metadata and thumbnails, and SQLite caching. Optional on-device face analysis through ONNX Runtime. Warnings-as-errors build, 656 xUnit test cases with UI Automation accessibility checks in CI, encrypted face embeddings behind first-use consent, and an attested CI-built v1.12.0 release.</p>
   </div>
 
   <div class="project">
     <p><span class="name">PeripheralLink</span> — C++23, C11, CMake, Java JNI <span class="link">| <a href="https://github.com/mkduncan/PeripheralLink">github.com/mkduncan/PeripheralLink</a></span></p>
-    <p>Pre-1.0 SDK (v0.4.0): one capability-based API over serial, TCP/UDP, parallel, USB, Bluetooth, Wi-Fi (last three native on Linux, tested on emulated devices; parallel simulated); C, plugin, Java, MCP interfaces; CI on three OSes with sanitizers and fuzzing.</p>
+    <p>Pre-1.0 SDK (v0.5.0): one capability-based API over serial, TCP/UDP, parallel, USB, Bluetooth, Wi-Fi (last three native on Linux, tested on emulated devices; parallel simulated); C, plugin, Java, MCP interfaces; CI on three OSes with sanitizers and fuzzing.</p>
   </div>
 
   <h2>ADDITIONAL RESEARCH</h2>
