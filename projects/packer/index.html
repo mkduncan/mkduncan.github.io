@@ -92,7 +92,7 @@
     <div>
       <div class="project-kicker"><span>LOSSLESS DATA COMPRESSION</span><span>C++23 · MIT</span></div>
       <h1 id="page-title">Packer</h1>
-      <p class="lede">A lossless archiver that looks inside files before compressing them. It recognizes formats, unpacks containers and existing compression layers back to the raw data whenever it can rebuild the original compressed bytes exactly, deduplicates across files, and chooses a filter and codec pipeline for each block. Every transform is inverted and compared with the original before it is used. It ships as a scriptable command-line tool and a native desktop GUI.</p>
+      <p class="lede">A lossless archiver that looks inside files before compressing them. It recognizes formats, unpacks containers and existing compression layers when it can rebuild the original compressed bytes exactly, deduplicates across files, and chooses a filter and codec pipeline for each block. Every transform is inverted and checked against the original before it is used. It ships as a scriptable command-line tool and a native desktop GUI.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/mkduncan/Packer/tree/v0.2.5">Source on GitHub <span aria-hidden="true">↗</span></a>
         <a class="button secondary" href="https://github.com/mkduncan/Packer/releases/tag/v0.2.5">Release 0.2.5 <span aria-hidden="true">↗</span></a>
@@ -110,7 +110,7 @@
     <div role="listitem"><strong>700+</strong><small>Automated tests passing in CI for release 0.2.5</small></div>
     <div role="listitem"><strong>166</strong><small>Reference archives that must keep extracting bit-exactly</small></div>
   </div>
-  <p class="facts-note">Benchmark sizes and test figures are from CI runs on the 0.2.5 release commit; two benchmark runs on it gave byte-identical size tables. zpaq −m5 or precomp followed by 7-Zip made smaller archives than Maximum on seven of the nine corpora.</p>
+  <p class="facts-note">Figures are from CI runs on the 0.2.5 release commit. zpaq −m5 or precomp followed by 7-Zip made smaller archives than Maximum on seven of the nine corpora.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -132,19 +132,20 @@
       <section id="what" aria-labelledby="what-title">
         <p class="eyebrow">01 / What it does</p>
         <h2 id="what-title">Recompress what is already compressed, without losing a bit.</h2>
-        <p>Packer identifies files by content, using 1,979 format keys of which about 94 select format-specific processing. Most real data is already partly compressed: ZIP-based documents, PNG images, gzip-wrapped tarballs, installers. A general-purpose compressor sees those bytes as noise. Packer instead undoes the existing layer, compresses the raw data with stronger methods, and stores enough to rebuild the original compressed bytes exactly. If a stream cannot be rebuilt byte for byte, it is stored as it is, so restoration is bit-exact in every built-in profile. An opt-in content-fidelity mode can instead re-encode a few formats canonically, restoring the same decoded content rather than the same bytes.</p>
+        <p>Most real data is already partly compressed, as in Office documents, PNG images, gzipped tarballs and installers. A general-purpose compressor sees those bytes as noise. Packer identifies files by content, using 1,979 format keys of which about 94 select format-specific processing. A stream it cannot rebuild byte for byte is stored as it is, so every built-in profile restores bit-exactly. An opt-in content-fidelity mode can re-encode a few formats, restoring the same content rather than the same bytes.</p>
         <h3>Stream rebuilders</h3>
         <p>Ten rebuilders reproduce compressed streams against pinned versions of the reference encoders: deflate (ZIP, PNG, zlib and gzip, through zlib, libdeflate and Zopfli), Zstandard, LZ4, XZ, bzip2, Brotli, Snappy, LZMA and lzip, lossless WebP and lossless JPEG XL. Seven further reversible transforms include lossless JPEG repacking, PNG unfiltering, image and audio prediction (through JPEG-LS and FLAC), x86 branch separation, and recursive container splitting.</p>
         <h3>Containers</h3>
         <p>TAR, ZIP and ZIP64 (including Office documents, EPUB, JAR and APK), CPIO, ISO 9660, Debian and RPM packages, several game asset packs and <code>ar</code> libraries are unpacked so their members can be deduplicated and compressed together. 7z, RAR, CAB and OLE compound files are archived as whole streams.</p>
         <h3>Compression</h3>
-        <p>Sixteen block codecs (including Zstandard, LZMA2, Brotli, bsc, PPMd, ZPAQ, Zopfli and Kanzi) and sixteen reversible filters (delta, shuffle, endian and branch-call filters for eight CPU architectures). Content-defined chunking with BLAKE3 addressing deduplicates across files, Zstandard dictionaries are trained per lane, and similar streams are delta-coded against each other.</p>
+        <p>Sixteen block codecs (including Zstandard, LZMA2, Brotli, bsc, PPMd, ZPAQ, Zopfli and Kanzi) and sixteen reversible filters (delta, shuffle, endian and branch-call filters for eight CPU architectures). Content-defined chunks are addressed by BLAKE3.</p>
         <h3>Two front ends</h3>
         <ul>
           <li><strong>Command line:</strong> create, extract, list, verify, inspect, analyze (estimates without writing an archive), bench, self-test and profile management, with JSON reports, per-block decision records, name redaction, resumable extraction and stable exit codes.</li>
           <li><strong>Desktop GUI:</strong> SDL3 and Dear ImGui panels for creating archives, exploring their structure, planning strategy, benchmarking, monitoring live jobs and editing profiles and format policies, with a software-renderer fallback for virtual machines and remote desktops.</li>
         </ul>
-        <p>Seven built-in profiles range from Quick (16 MiB blocks, speed first) to Extreme (256 MiB windows and ZPAQ), plus Archive Preservation, which avoids pinned rebuilders in favour of stable public formats, and Fast Extraction. Optional authenticated encryption uses Argon2id and XChaCha20-Poly1305 from libsodium, with no construction of Packer's own.</p>
+        <p>When an optional step or a chosen codec runs out of memory, Packer skips it or stores the block uncompressed, names it in a warning and exits with code 1. When required memory runs out, it exits with code 5 and leaves no archive or temporary file. A deterministic mode writes the same bytes whatever the thread count, file times or owner.</p>
+        <p>Seven built-in profiles range from Quick (16 MiB blocks) to Extreme (256 MiB windows and ZPAQ), and include Archive Preservation, which avoids pinned rebuilders in favour of stable public formats, and Fast Extraction. Optional authenticated encryption uses Argon2id and XChaCha20-Poly1305 from libsodium.</p>
         <div class="gallery">
           <figure class="shot-frame">
             <img src="/assets/projects/packer-benchmark.webp" width="1120" height="708" loading="lazy" alt="Packer benchmark panel comparing seven candidates, including the Maximum and Balanced profiles, Brotli, LZMA2, Zstandard, LZ4 and store, with compression and extraction times and an archive-size bar chart.">
@@ -161,15 +162,15 @@
         <p class="eyebrow">02 / How it works</p>
         <h2 id="pipeline-title">From files to a verified archive.</h2>
         <ol class="pipeline">
-          <li><b>Scan</b><span>Walk the inputs and capture metadata: long paths, alternate data streams, sparse ranges and links.</span></li>
-          <li><b>Identify and route</b><span>Classify each stream from at most its first 64 KiB, then let format-policy rules place it in a lane and a solid group. Identification routes data; it never changes what is stored.</span></li>
-          <li><b>Transform</b><span>Decompose recursively through the rebuilders and container splitting, within an expansion budget. Each candidate's inverse is run, and the transform is kept only if it reproduces the input exactly.</span></li>
-          <li><b>Deduplicate</b><span>Share identical streams, deduplicate content-defined chunks, delta-code similar streams, and train dictionaries that are stored as blocks of their own.</span></li>
-          <li><b>Optimize each block</b><span>A ten-stage search on worker threads: estimate compressibility, filter candidates against hard limits on memory, decode memory, time and savings, try parameters on samples, compress the best candidates fully, measure exact stored cost, and round-trip the winner before committing it, with a recorded reason for every decision.</span></li>
+          <li><b>Scan</b><span>Walk the inputs and capture metadata: long paths, alternate data streams, Linux extended attributes, sparse ranges and links. A file that changes while it is read is caught.</span></li>
+          <li><b>Identify and route</b><span>Classify each stream from at most its first 64 KiB, then let format-policy rules place it in a lane and a solid group. This never changes what is stored.</span></li>
+          <li><b>Transform</b><span>Decompose recursively, within an expansion budget. A transform is kept only if its inverse reproduces the input exactly.</span></li>
+          <li><b>Deduplicate</b><span>Share identical streams and content-defined chunks across files, delta-code similar streams, and train Zstandard dictionaries per lane, stored as blocks of their own.</span></li>
+          <li><b>Optimize each block</b><span>A ten-stage search on worker threads: estimate compressibility, drop candidates over the limits on memory, decode memory, time and savings, try parameters on samples, compress the best candidates fully, and round-trip the winner before committing it, with a recorded reason for every decision.</span></li>
           <li><b>Write</b><span>Write blocks, then the index, an optional identical second copy of the index, and a trailer.</span></li>
           <li><b>Verify</b><span>By default, decode the new archive completely and check every file against its BLAKE3-256 digest.</span></li>
         </ol>
-        <p>The engine is one static library shared by the command-line tool and the GUI, whose model is a separate library so it can be tested without a window. The 28 third-party libraries are built from SHA-256-pinned sources and linked statically; the executables import only operating-system libraries and no networking code. Libraries under LGPL or GPL terms were excluded.</p>
+        <p>The command-line tool and the GUI share one static engine library. The 28 third-party libraries are built from SHA-256-pinned sources and linked statically, none under LGPL or GPL terms; the executables import only operating-system libraries and no networking code.</p>
       </section>
 
       <section id="format" aria-labelledby="format-title">
@@ -177,21 +178,21 @@
         <h2 id="format-title">A format written down to be read for decades.</h2>
         <p>The <a href="https://github.com/mkduncan/Packer/blob/v0.2.5/docs/format/format-v1.md">format specification</a> and a separate document of method bitstreams define the <code>.pkra</code> file:</p>
         <ul>
-          <li>Little-endian integers and minimal variable-length integers, so every value has exactly one encoding; readers must reject anything else.</li>
-          <li>A 64-byte header, an optional encryption record, the blocks, a primary index, an optional byte-identical secondary index and a 64-byte trailer that detects truncation and appended data. A corrupt primary index falls back to the copy with a warning.</li>
-          <li>Each block repeats its index descriptor and carries its own checksums, so blocks can be found and checked without the index; no salvage tool ships yet. A block pipeline is up to eight stages: filters followed by exactly one codec.</li>
+          <li>Little-endian and minimal variable-length integers, so every value has exactly one encoding; readers must reject anything else.</li>
+          <li>A 64-byte header, an optional encryption record, the blocks, a primary index, an optional identical copy that replaces a corrupt one with a warning, and a 64-byte trailer that detects truncation and appended data.</li>
+          <li>Each block repeats its index descriptor and carries its own checksums, so it can be found and checked without the index; no salvage tool ships yet. A block pipeline is up to eight stages: filters followed by exactly one codec.</li>
           <li>BLAKE3-256 digests for content and XXH3-64 checksums for structure.</li>
-          <li>Method identifiers are permanent, and an incompatible change needs a new major version. Releases 0.2.0 to 0.2.5 write format 1.1 and read 1.0 and 1.1.</li>
+          <li>Method identifiers are permanent, and an incompatible change needs a new major version. Packer writes format 1.1 and reads 1.0 and 1.1.</li>
         </ul>
       </section>
 
       <section id="benchmarks" aria-labelledby="benchmarks-title">
         <p class="eyebrow">04 / Benchmarks</p>
         <h2 id="benchmarks-title">Smaller than 7-Zip on most data, paid for in time.</h2>
-        <p>The Maximum profile against 7-Zip and against the smallest of ten external tool settings on each of nine corpora, measured in CI. The corpora are pinned by SHA-256, the external tools are built from pinned sources or downloaded with a pinned SHA-256, and every archive was extracted and checked file by file.</p>
+        <p>The Maximum profile against 7-Zip and the smallest of ten external tool settings on nine corpora, measured in CI every week and for each release. Corpora and tools are pinned by SHA-256, and every archive was extracted and checked file by file.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ci-bench-caption">
           <table>
-            <caption id="ci-bench-caption">Archive size as a share of the raw size, measured in CI on GitHub's ubuntu-24.04 runners (4 vCPUs) on the 0.2.5 release commit; runs 50854096740 and 50877343680 gave byte-identical size tables. Size difference compares Maximum's archive with the smallest external tool's; a minus sign means Maximum's is smaller. Sizes only: times from hosted runners are not quoted.</caption>
+            <caption id="ci-bench-caption">Archive size as a share of the raw size, on GitHub's ubuntu-24.04 runners and the 0.2.5 release commit; runs 50854096740 and 50877343680 gave byte-identical size tables. Size difference compares Maximum with the smallest external tool; a minus sign means Maximum is smaller. Times from hosted runners are not quoted.</caption>
             <thead><tr><th scope="col">Corpus</th><th scope="col" class="num">Raw</th><th scope="col" class="num">Packer Maximum</th><th scope="col" class="num">7-Zip LZMA2 −mx=9</th><th scope="col">Smallest external tool</th><th scope="col" class="num">Size difference</th></tr></thead>
             <tbody>
               <tr><th scope="row">Silesia (public)</th><td class="num">211.9 MB</td><td class="num">21.20%</td><td class="num">22.97%</td><td>zpaq −m5: 18.91%</td><td class="num">+12.13%</td></tr>
@@ -206,12 +207,12 @@
             </tbody>
           </table>
         </div>
-        <p>Maximum made the smallest archive of all the tools on two corpora, the mixed set (ZIP and gzip archives, JPEG images, texts, a PDF and an executable) and the WAV audio, and a smaller archive than 7-Zip on every corpus except the binaries, which are Packer 0.2.4's own release executables. The context-mixing compressor zpaq −m5 made smaller archives on Silesia, enwik8, the logs, the public text and the sources, and precomp followed by 7-Zip did on the binaries and, by a wide margin, on the scanned PDFs and Office files, where Packer's deflate rebuilder reproduced only 37.5% of the deflate data; across all nine corpora it reproduced 61.5%. The <a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.5">release notes</a> list all fourteen tool and profile settings for each corpus. For each release tag, the benchmark workflow also runs the new build and the previous release's binary alternately over five rounds: on four corpora at the Balanced and Maximum profiles, 0.2.5 wrote archives within 14 bytes of 0.2.4's size, at 0.99 to 1.01 times its create and extract speed (run 50877343680).</p>
+        <p>Maximum made the smallest archive on the mixed set (ZIP and gzip archives, JPEG images, texts, a PDF and an executable) and the WAV audio, and a smaller one than 7-Zip on every corpus except the binaries, which are Packer 0.2.4's own release executables. On the scanned PDFs and Office files its deflate rebuilder reproduced only 37.5% of the deflate data, against 61.5% across all nine corpora. The <a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.5">release notes</a> list all fourteen tool and profile settings for each corpus.</p>
         <h3>Laptop measurements on 0.2.0</h3>
-        <p>These earlier measurements, of version 0.2.0 on one laptop, also timed each tool. They compared five external tools (7-Zip, xz, brotli, zstd and bzip2), not zpaq, kanzi, bsc or precomp, and their binaries and mixed corpora were built from that version's own executables. Every archive was extracted and checked file by file against the corpus checksums.</p>
+        <p>These earlier measurements also timed each tool. They leave out zpaq, kanzi, bsc and precomp, and their binaries and mixed corpora were built from Packer 0.2.0's own executables. Every archive was extracted and checked.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bench-caption">
           <table>
-            <caption id="bench-caption">Measured on Packer 0.2.0: three interleaved rounds on an Intel Core i5-1135G7 laptop (8 threads, 16 GiB, Windows 10). Times are means in seconds for create / extract and are provisional laptop figures. The “binaries” corpus is Packer's own executables.</caption>
+            <caption id="bench-caption">Measured on Packer 0.2.0: three interleaved rounds on an Intel Core i5-1135G7 laptop (8 threads, 16 GiB, Windows 10). Times are mean seconds for create / extract, provisional laptop figures.</caption>
             <thead><tr><th scope="col">Corpus</th><th scope="col" class="num">Raw</th><th scope="col" class="num">Packer Maximum</th><th scope="col">Best external tool</th><th scope="col" class="num">Size difference</th></tr></thead>
             <tbody>
               <tr><th scope="row">Silesia (public)</th><td class="num">211.9 MB</td><td class="num">21.20% · 119 / 19 s</td><td>7-Zip −mx=9: 22.97% · 127 / 4.3 s</td><td class="num">−7.72%</td></tr>
@@ -223,7 +224,7 @@
             </tbody>
           </table>
         </div>
-        <p>The trade-off is speed. On the laptop, 7-Zip created archives about 3 to 13 times faster on the binaries, mixed and sources corpora and extracted Silesia about four times faster. On Silesia the two took comparable time to create, within run-to-run variance, and Packer used less peak memory (1,840 MiB against 2,088 MiB).</p>
+        <p>The trade-off is speed. 7-Zip created archives about 3 to 13 times faster on the binaries, mixed and sources corpora and extracted Silesia about four times faster. Creating Silesia took about the same time, and Packer used less peak memory (1,840 MiB against 2,088 MiB).</p>
         <h3>Every profile and tool on Silesia, on the laptop</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="silesia-caption">
           <table>
@@ -243,7 +244,7 @@
             </tbody>
           </table>
         </div>
-        <p>Packer, 7-Zip, xz and zstd used all logical processors; brotli and bzip2 are single-threaded. The zstd baseline was built from Packer's pinned source without assembly decoders, so it decodes more slowly than official builds.</p>
+        <p>Brotli and bzip2 ran on one thread, the others on all. The zstd baseline was built without assembly decoders, so it decodes more slowly than official builds.</p>
       </section>
 
       <section id="verification" aria-labelledby="verification-title">
@@ -251,23 +252,22 @@
         <h2 id="verification-title">What was tested for release 0.2.5.</h2>
         <div class="callout">
           <span class="eyebrow">Release 0.2.5 · CI build</span>
-          <p>The CI run on the release commit passed all 18 jobs; the macOS job passed on a second attempt, because GitHub had no macOS machine free for the first. A timed fuzzing campaign, the benchmarks and a dry run of the release workflow also passed on that commit before the tag. The tag-triggered release workflow then re-ran the 18 CI jobs, rebuilt, retested and packaged the Windows, Linux and static musl Linux binaries, and started the packaged programs before publishing them.</p>
+          <p>All 18 CI jobs passed on the release commit, macOS on a second attempt because no machine was free for the first, as did a fuzzing campaign, the benchmarks and a dry run of the release workflow. After the tag, that workflow re-ran the CI jobs, rebuilt and retested the binaries, and tried the packaged programs before publishing them.</p>
         </div>
         <ul>
-          <li><strong>Tests:</strong> 743 of 743 on the Windows release, MSVC, C++26, debug and coverage builds; 735 of 735 on Linux with GCC 14 and the GUI and with Clang 19; 690 of 690 for the static core and a fully static musl build; and on macOS 15 on Apple silicon, command line and engine only, 685 passed and 4 were skipped: a Windows-only test and the three memory-cap tests, whose limit macOS refuses.</li>
-          <li><strong>Packaged programs:</strong> the release workflow extracts each package, makes, verifies and extracts an archive with the packaged command-line tool and compares every file, and opens the packaged GUI on Windows and on Linux under a virtual display, waits for its window and closes it.</li>
-          <li><strong>Repeat loops:</strong> five unit tests that make an allocation fail passed 200 of 200 runs on Linux and Windows, and the memory-cap test for exit codes passed 200 of 200 on three Linux builds and on Windows. With each part of the change reverted, the matching test failed 20 of 20. Both loops ran on branch commits whose program source is the release's.</li>
-          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, AddressSanitizer with LeakSanitizer and UBSan on Linux, and ThreadSanitizer on Linux, with no reports. The Linux sanitizer builds and the Windows AddressSanitizer build run every test except the three memory-cap tests, and the Windows sanitizer builds run without the GUI tests. The Windows debug build also checks for heap leaks.</li>
-          <li><strong>Static analysis:</strong> clang-tidy fails CI on Linux and on Windows for any warning from its enabled checks in the 85 C++ source files under <code>src/</code>, including the GUI. CI also fails if the number of suppression comments rises above 46, bare ones included; each gives a reason. Three checks are off project-wide, each with a documented reason.</li>
+          <li><strong>Tests:</strong> 743 of 743 on five Windows builds (release, MSVC, C++26, debug and coverage), 735 of 735 on Linux with GCC 14 and with Clang 19, and 690 of 690 for the static core and the static musl build. On macOS 15 on Apple silicon, command line and engine only, 685 passed and 4 were skipped: a Windows-only test and the three memory-cap tests, whose limit macOS refuses.</li>
+          <li><strong>Packaged programs:</strong> the packaged command-line tool makes, verifies and extracts an archive, and every file is compared; the packaged GUI is opened and closed on Windows and, under a virtual display, on Linux.</li>
+          <li><strong>Repeat loops:</strong> five unit tests that make an allocation fail and the memory-cap test for exit codes passed 200 of 200 runs on Linux and on Windows, and failed 20 of 20 with the matching part of the change reverted, on branch commits with the release's program source.</li>
+          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, and AddressSanitizer with LeakSanitizer, UBSan and ThreadSanitizer on Linux, with no reports. The three memory-cap tests do not run under AddressSanitizer or ThreadSanitizer, nor the GUI tests under the Windows sanitizers. The Windows debug build also checks for heap leaks.</li>
+          <li><strong>Static analysis:</strong> CI fails on any clang-tidy warning in the 85 C++ source files under <code>src/</code>, on Linux and on Windows, and if the suppression comments, each with a reason, rise above 46. Three checks are off project-wide, each with a documented reason.</li>
           <li><strong>Hardening:</strong> the built binaries are checked for ASLR, DEP, Control Flow Guard and CET compatibility on Windows, and for position-independent code, a non-executable stack and full RELRO on Linux.</li>
-          <li><strong>Reference archives:</strong> 166, including archives written by a build of the unreleased 0.1.0 commit and by the released 0.2.0 and 0.2.1 binaries, and a set covering all 49 compiled methods, must extract bit-exactly.</li>
+          <li><strong>Reference archives:</strong> 166 must extract bit-exactly, including archives written by the unreleased 0.1.0 and by 0.2.0 and 0.2.1, and a set covering all 49 compiled methods.</li>
           <li><strong>Determinism:</strong> archives are byte-identical between clang-cl and MSVC builds on one and eight threads for all seven profiles.</li>
-          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer. Their corpora replay in every CI run. A campaign of five minutes per target on Windows and on Linux ran on the 0.2.5 release commit with no crashes, hangs or timeouts. The weekly campaign has run on its schedule on main on 13 and 20 December 2026, with no findings.</li>
-          <li><strong>Coverage:</strong> 87.8% of lines, 94.8% of functions and 74.9% of branches in <code>src/</code>, from the CI run on the release commit. Lines and branches fell slightly, from 88.0% and 75.0% for 0.2.4.</li>
-          <li><strong>Release assets:</strong> SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
+          <li><strong>Fuzzing:</strong> nine libFuzzer targets under AddressSanitizer, whose corpora replay in every CI run. Five minutes per target on Windows and on Linux on the release commit gave no crashes, hangs or timeouts, and the weekly runs on main on 13 and 20 December 2026 had no findings.</li>
+          <li><strong>Coverage:</strong> 87.8% of lines, 94.8% of functions and 74.9% of branches in <code>src/</code>.</li>
+          <li><strong>Release assets:</strong> Windows, Linux and static musl Linux binaries with SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
         </ul>
-        <p>The repository's conformance ledger has no open items for 0.2.5: 170 are verified, 15 are closed by documentation and 1 is closed.</p>
-        <p>Not covered for 0.2.5: interactive Linux desktop sessions, the GUI on macOS, and the memory-cap tests on macOS. The check of the packaged GUI does not look at what the window shows or make an archive through it. In 0.2.5 the unit tests for running out of memory each try several cases, and the runs with the change reverted stop at the first, so only that one was shown to fail without the change; the tests on main since then cover each case separately. The README inside the 0.2.5 tag labels its newest test and coverage figures as unreleased; they come from an earlier commit.</p>
+        <p>Not covered: interactive Linux desktop sessions, the GUI and the memory-cap tests on macOS, and what the packaged GUI's window shows or whether it can make an archive. Where one out-of-memory unit test tries several cases, only the first was shown to fail without the change.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
@@ -276,46 +276,46 @@
         <ol class="releases">
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/commits/main">Unreleased</a><time datetime="2026-12-22">22 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>On main, not released; the program itself behaves as in 0.2.5. Each case of running out of memory now has a test of its own, including four trial and estimate steps that had none: the 17 tests each passed 200 of 200 runs on Linux and Windows, and each failed 20 of 20 with its own case reverted (run 50916506097). The release workflow no longer repeats the CI jobs after a tag is pushed, where one slow machine could have stopped a release whose version number cannot be used again. It now requires that CI has already passed on that exact commit, with no job missing, failed or skipped, and then builds, checks and publishes the packages. A trial run on a commit with one failed job stopped before building anything (run 50904288141). The ThreadSanitizer tests, which could take more than an hour in one job, now run as three. On the newest commit all 20 CI jobs passed, with 755 tests on the Windows release build, and line coverage is 88.0% (run 50953487471).</p>
+            <p>On main, not released. Creating an archive is faster and gives the same bytes: on all nine benchmark corpora, at Balanced and at Maximum, each had the same SHA-256 as 0.2.5's. Against the 0.2.5 binary on a Linux runner, without the final check of the new archive, Balanced was 8.4 times as fast on the scanned PDFs and Office files, 5.5 times on the sources, 1.3 to 1.5 times on three others and about as fast on the rest, except enwik8 (0.93 and 0.97 times in two runs). Maximum gained at most 14%, and extraction stayed within 3% (runs 51066661800, 51066669871 and 51087739343, on a commit whose program differs from main's only in integer casts and one added check). Packer also fits its work to a memory limit, including a Linux container's if it is below 2 GiB: with about 200 MiB for a small test corpus, 50 of 50 runs on Linux and on Windows finished without a warning, at a median of 1.00 and 0.99 times the uncapped size. In containers of 1 GiB and 512 MiB, Silesia took 2.0 and 2.6 times as long as without a limit, one run each (run 50999650400, on an earlier commit). A cap that ended in exit code 5 can now give an archive with warnings and exit code 1, and an archive made under a limit can differ from one made without it, in deterministic mode too. The newest commit passed 19 of 20 CI jobs, with 767 tests on the Windows release build; no macOS machine was free for the last (run 51139537481). The same source passed all 20 on its pull request (run 51117928795).</p>
           </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.5">0.2.5</a><time datetime="2026-12-21">21 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Running out of memory while an archive is created is now always reported. An optional step that runs out (a codec or filter trial, an internal estimate or a transform) is skipped, and Packer finishes the archive with another choice. If a codec you chose yourself runs out (with <code>--codec</code>, in the GUI or in a format rule), that block is stored uncompressed. Either way a warning names what was skipped and the memory cap, and the exit code is 1 (success with warnings); 0.2.4 could fall back without a warning and exit with 0, and with Zopfli it ended the whole program. Scripts that create archives under a tight memory cap should accept 1 as well as 0. The same exit code now also follows when a trial of a codec fails for a reason other than memory, which 0.2.4 ignored; the release notes first left this out, and a dated correction adds it. <code>--json</code> and <code>--explain</code> list what was skipped for lack of memory. When memory the job cannot do without runs out (its buffers, dictionary training, which is on by default, extraction or verification), the job still ends with exit code 5 and leaves no archive or temporary file. Archive format 1.1 is unchanged. The release workflow now tries each package before publishing it: it makes and restores an archive with the packaged command-line tool on Windows, Linux and musl Linux, and opens and closes the packaged GUI on Windows and on Linux under a virtual display. A trial run with the GUI left out of the packages failed on both, as it should. The benchmarks behind this page now run in CI every week and for each release, on nine corpora pinned by SHA-256, and CI fails if the README's tables differ from the committed results or if the number of suppression comments in <code>src/</code> rises. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
+            <p>When an optional step or a codec you chose runs out of memory, creation warns and exits with code 1, where 0.2.4 could fall back silently or, with Zopfli, end the program; scripts that use a tight memory cap should accept 1 as well as 0. The same follows when a codec trial fails for another reason, which the release notes first left out. Archive sizes and speed match 0.2.4's (run 50877343680).</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.4">0.2.4</a><time datetime="2026-12-19">19 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Ctrl+C and termination signals cancel a job at once on Linux and macOS, through a self-pipe instead of a 50 ms polling loop. Creating an archive under a very tight memory cap no longer crashes: a patch to the pinned Zstandard dictionary trainer checks for a failed allocation, and running out of memory there ends the job with exit code 5. The size estimate from <code>analyze</code> no longer has a lower bound above the size of the real archive. Extraction checks for cancellation once more before it keeps a file, and a file that changes while it is read is caught before any of its data is buffered. Archive format 1.1 is unchanged. The tests for the Ctrl+C, extraction, changing-file and estimate fixes each passed 200 of 200 runs on the release commit and failed 20 of 20 with the change reverted on an earlier one. Under tight memory caps on Windows, a CI loop passed 50 of 50 times with the Zstandard patch and crashed in 38 of 50 without it. The first worker thread on Windows is now started on its own, after a debug build once hung in CI; no test has reproduced that hang, so none shows the change is needed. clang-tidy warnings now fail CI on Linux and on Windows, and the release workflow refuses to publish unless the exact commit has passing CI and fuzzing runs. A dated correction added to the release notes on 21 December records that function, region and branch coverage had fallen slightly from 0.2.3 and which fixes had no revert run. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
+            <p>Ctrl+C and termination signals cancel a job at once on Linux and macOS, and creating an archive under a very tight memory cap no longer crashes.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.3">0.2.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>The memory limit now counts each compressor's working memory as well as the data buffers, and finished blocks are written out promptly, so memory use on very large inputs stays bounded. The archive being written is flushed to disk every 64 MiB. A failure on Windows when the process runs under a tight memory cap is fixed (the release notes first called it a hang; their dated corrections record that in 50 CI runs with the fix reverted none hung, and all 42 failures were crashes), Ctrl+C at the password prompt on Linux and macOS ends the program cleanly, and a file that changes while it is being read is detected sooner. Archive format 1.1 is unchanged. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
+            <p>The memory limit counts each compressor's working memory, so memory use on very large inputs stays bounded. A crash on Windows under a tight memory cap, which the release notes first called a hang, is fixed.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.2">0.2.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Deterministic output that no longer depends on thread count and omits owner identity, a CI job that requires clang-cl and MSVC builds to write identical archives, restored extraction of some archives written by 0.1.0 and by 0.2.x, archive reading that checks chunk digests and recomputes decode memory, reader limits in the CLI and GUI, Linux extended attributes, RPM splitting, macOS support for the command line and engine, a fully static musl Linux build, three more fuzz targets and 75 more reference archives. Archive format 1.1 is unchanged. Parts of it were first verified locally while CI was paused. Windows, Linux and static musl Linux binaries with checksums, SBOMs and build-provenance attestations.</p>
+            <p>Deterministic output no longer depends on thread count or owner identity, some archives written by 0.1.0 and by 0.2.x extract again, and macOS support for the command line and engine and a static musl Linux build were added. Parts of it were first verified locally while CI was paused.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">0.2.1</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>A deterministic mode that omits file timestamps, new formatting and coverage jobs in CI, gating fuzzing split into deterministic replay plus scheduled campaigns, and test reliability fixes. No archive format or method changes. Windows and Linux binaries with checksums and SBOMs.</p>
+            <p>A deterministic mode that omits file timestamps, and test reliability fixes.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.0">0.2.0</a><time datetime="2026-12-06">6 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Archive format 1.1: lossless WebP and JPEG XL, new rebuilders for Brotli, Snappy and LZMA and second versions for deflate, Zstandard and XZ, six new block filters, ZIP64, ISO 9660 and more containers, Linux CI and builds, and the Silesia benchmarks.</p>
+            <p>Archive format 1.1, with lossless WebP and JPEG XL, rebuilders for Brotli, Snappy and LZMA, six block filters, ZIP64, ISO 9660 and more containers, and Linux builds.</p>
           </li>
         </ol>
-        <p>The first public code (0.1.0, archive format 1.0) was never tagged as a release.</p>
+        <p>The first public code (0.1.0, format 1.0) was never released.</p>
       </section>
 
       <section id="limits" aria-labelledby="limits-title">
         <p class="eyebrow">07 / Limitations</p>
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
-          <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract, and in the CI benchmarks zpaq −m5 or precomp followed by 7-Zip made smaller archives on seven of the nine corpora.</li>
-          <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are. In the CI benchmarks the deflate rebuilder reproduced 61.5% of the deflate data across the nine corpora and 37.5% in the scanned PDFs and Office files. A diff-based reconstructor that could reach the rest was considered and declined, because it would add a Rust toolchain and a library version that would have to be kept for as long as its archives are read.</li>
-          <li>Under a tight memory cap Packer skips the methods that do not fit, so the archive grows. In a CI test of 0.2.5 on a small test corpus with a cap of about 200 MiB, the median archive was 1.7 times its uncapped size on Linux and 2.1 times on Windows, and 5 of the 50 Linux runs ended with exit code 5. In a container limited to 256 MiB, tried once, the system killed the program (run 50932190025).</li>
+          <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract, and other tools made smaller archives on seven of the nine CI corpora.</li>
+          <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are. A diff-based reconstructor was declined, because it would add a Rust toolchain and a library version that would have to be kept for as long as its archives are read.</li>
+          <li>Under a tight memory cap 0.2.5 skips the methods that run out, so the archive grows: with about 200 MiB for a small test corpus, the median was 1.7 times the uncapped size on Linux and 2.1 times on Windows, and 5 of the 50 Linux runs ended with exit code 5. In a 256 MiB container, tried once, the system killed the program (run 50932190025). Main fits its methods to the cap instead.</li>
           <li>Extraction writes files on one thread, and archive creation cannot be resumed after an interruption.</li>
           <li>Third-party decoders run in the same process, not in a sandbox.</li>
-          <li>The GUI has no screen-reader support or complex-script text shaping, release binaries are unsigned, and macOS is tested only for the command line and engine, without the memory-cap tests, and no macOS binary is published.</li>
+          <li>The GUI has no screen-reader support or complex-script text shaping, release binaries are unsigned, and macOS is tested only for the command line and engine, with no binary published.</li>
         </ul>
       </section>
 
