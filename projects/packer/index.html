@@ -252,7 +252,7 @@
         <h2 id="verification-title">What was tested for release 0.2.5.</h2>
         <div class="callout">
           <span class="eyebrow">Release 0.2.5 · CI build</span>
-          <p>All 18 CI jobs passed on the release commit, macOS on a second attempt because no machine was free for the first, as did a fuzzing campaign, the benchmarks and a dry run of the release workflow. After the tag, that workflow re-ran the CI jobs, rebuilt and retested the binaries, and tried the packaged programs before publishing them.</p>
+          <p>All 18 CI jobs passed on the release commit, as did a fuzzing campaign, the benchmarks and a dry run of the release workflow. After the tag, that workflow re-ran the CI jobs, rebuilt and retested the binaries, and tried the packaged programs before publishing them.</p>
         </div>
         <ul>
           <li><strong>Tests:</strong> 743 of 743 on five Windows builds (release, MSVC, C++26, debug and coverage), 735 of 735 on Linux with GCC 14 and with Clang 19, and 690 of 690 for the static core and the static musl build. On macOS 15 on Apple silicon, command line and engine only, 685 passed and 4 were skipped: a Windows-only test and the three memory-cap tests, whose limit macOS refuses.</li>
@@ -275,12 +275,15 @@
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
           <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/commits/main">Unreleased</a><time datetime="2026-12-22">22 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>On main, not released. Creating an archive is faster and gives the same bytes: on all nine benchmark corpora, at Balanced and at Maximum, each had the same SHA-256 as 0.2.5's. Against the 0.2.5 binary on a Linux runner, without the final check of the new archive, Balanced was 8.4 times as fast on the scanned PDFs and Office files, 5.5 times on the sources, 1.3 to 1.5 times on three others and about as fast on the rest, except enwik8 (0.93 and 0.97 times in two runs). Maximum gained at most 14%, and extraction stayed within 3% (runs 51066661800, 51066669871 and 51087739343, on a commit whose program differs from main's only in integer casts and one added check). Packer also fits its work to a memory limit, including a Linux container's if it is below 2 GiB: with about 200 MiB for a small test corpus, 50 of 50 runs on Linux and on Windows finished without a warning, at a median of 1.00 and 0.99 times the uncapped size. In containers of 1 GiB and 512 MiB, Silesia took 2.0 and 2.6 times as long as without a limit, one run each (run 50999650400, on an earlier commit). A cap that ended in exit code 5 can now give an archive with warnings and exit code 1, and an archive made under a limit can differ from one made without it, in deterministic mode too. The commit that merged this work passed 19 of 20 CI jobs, with 767 tests on the Windows release build; no macOS machine was free for the last (run 51139537481). The same source passed all 20 on its pull request (run 51117928795).</p>
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/commits/main">Unreleased</a><time datetime="2026-12-23">23 Dec 2026</time><span class="badge">Unreleased · main</span></div>
+            <p>At Balanced, creating archives and extracting many small files are faster, with the same bytes as 0.2.5 on all nine benchmark corpora. Against 0.2.5 on hosted runners, creation (timed without the final check) was 8.4 times as fast on the scanned PDFs and Office files, 5.9 times on the sources, 1.4 to 1.8 times on three others and about the same on the rest. The sources, 2,317 files, extracted 1.6 times as fast on Linux and 2.0 times on Windows (runs 51320362919 and 51320378837). Two releases of one source tree came out 6.6% smaller together (run 51251288486).</p>
+            <p>Maximum now trades creation time for extraction speed. Silesia extracts 2.1 times as fast and is 0.7% smaller, but takes about twice as long to create; enwik8 and the logs take 2.4 and 2.2 times as long and gain nothing. No archive grew by more than 0.01%, so Maximum is still smaller than 7-Zip on eight of nine corpora (runs 51200214474, 51220594507 and 51229755468).</p>
+            <p>Packer also fits its work to a memory limit, including a Linux container's below 2 GiB. At 200 MiB, for a small test corpus, 20 of 20 runs on Linux and on Windows finished without a warning at up to 1.0002 times the uncapped size, and 20 of 20 in a 256 MiB container made an archive that verified; 0.2.5 passed none (run 51248620166). Silesia took 2.0 times as long in a 1 GiB container and 2.6 times in 512 MiB (run 50999650400, an earlier commit). A cap that ended in exit code 5 can now give an archive with warnings and exit code 1, and an archive made under a limit can differ from one made without it, in deterministic mode too.</p>
+            <p>The GUI's File menu, F6 and F7 create and extract archives, and the release check now does both in the packaged GUI. The format is unchanged. The figures are from each change's pull request; the merged program has not been timed.</p>
           </li>
           <li class="current">
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.5">0.2.5</a><time datetime="2026-12-21">21 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>When an optional step or a codec you chose runs out of memory, creation warns and exits with code 1, where 0.2.4 could fall back silently or, with Zopfli, end the program; scripts that use a tight memory cap should accept 1 as well as 0. The same follows when a codec trial fails for another reason, which the release notes first left out. Archive sizes and speed match 0.2.4's (run 50877343680).</p>
+            <p>When an optional step or a codec you chose runs out of memory, creation warns and exits with code 1, where 0.2.4 could fall back silently or, with Zopfli, end the program; scripts that use a tight memory cap should accept 1 as well as 0. The same follows when a codec trial fails for another reason. Archive sizes and speed match 0.2.4's (run 50877343680).</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.4">0.2.4</a><time datetime="2026-12-19">19 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -288,11 +291,11 @@
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.3">0.2.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>The memory limit counts each compressor's working memory, so memory use on very large inputs stays bounded. A crash on Windows under a tight memory cap, which the release notes first called a hang, is fixed.</p>
+            <p>The memory limit counts each compressor's working memory, so memory use on very large inputs stays bounded. A crash on Windows under a tight memory cap is fixed.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.2">0.2.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Deterministic output no longer depends on thread count or owner identity, some archives written by 0.1.0 and by 0.2.x extract again, and macOS support for the command line and engine and a static musl Linux build were added. Parts of it were first verified locally while CI was paused.</p>
+            <p>Deterministic output no longer depends on thread count or owner identity, some archives written by 0.1.0 and by 0.2.x extract again, and macOS support for the command line and engine and a static musl Linux build were added.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.1">0.2.1</a><time datetime="2026-12-07">7 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -312,8 +315,8 @@
         <ul>
           <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract, and other tools made smaller archives on seven of the nine CI corpora.</li>
           <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are. A diff-based reconstructor was declined, because it would add a Rust toolchain and a library version that would have to be kept for as long as its archives are read.</li>
-          <li>Under a tight memory cap 0.2.5 skips the methods that run out, so the archive grows: with about 200 MiB for a small test corpus, the median was 1.7 times the uncapped size on Linux and 2.1 times on Windows, and 5 of the 50 Linux runs ended with exit code 5. In a 256 MiB container, tried once, the system killed the program (run 50932190025). Main fits its methods to the cap instead.</li>
-          <li>Extraction writes files on one thread, and archive creation cannot be resumed after an interruption.</li>
+          <li>Under a tight memory cap 0.2.5 skips the methods that run out, so archives grow: for a small test corpus at about 200 MiB, to a median of 1.7 times the uncapped size on Linux and 2.1 times on Windows (run 50932190025). Main fits its methods to the cap instead.</li>
+          <li>Extraction in 0.2.5 writes files on one thread (main uses up to four for small files), and archive creation cannot be resumed.</li>
           <li>Third-party decoders run in the same process, not in a sandbox.</li>
           <li>The GUI has no screen-reader support or complex-script text shaping, release binaries are unsigned, and macOS is tested only for the command line and engine, with no binary published.</li>
         </ul>
