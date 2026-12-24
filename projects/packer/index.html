@@ -314,6 +314,7 @@
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
           <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract, and other tools made smaller archives on seven of the nine CI corpora.</li>
+          <li>Maximum's slower creation on main has a fix that is not merged yet: in its pull request, creation ran at 0.99 of 0.2.5's speed on enwik8, 0.98 on the logs and 0.80 on Silesia, with the same archive sizes as main (runs 51571157341 and 51581143029).</li>
           <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are. A diff-based reconstructor was declined, because it would add a Rust toolchain and a library version that would have to be kept for as long as its archives are read.</li>
           <li>Under a tight memory cap 0.2.5 skips the methods that run out, so archives grow: for a small test corpus at about 200 MiB, to a median of 1.7 times the uncapped size on Linux and 2.1 times on Windows (run 50932190025). Main fits its methods to the cap instead.</li>
           <li>Extraction in 0.2.5 writes files on one thread (main uses up to four for small files), and archive creation cannot be resumed.</li>
