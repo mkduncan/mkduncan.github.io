@@ -44,7 +44,7 @@
         "programmingLanguage": "C#",
         "runtimePlatform": ".NET 10",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "1.15.0",
+        "version": "1.16.1",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -96,7 +96,7 @@
       <p class="lede">A keyboard-friendly video player and library browser for Windows, built on LibVLC. It scans folders in the background, reads metadata and thumbnails through FFmpeg, caches results in SQLite, and offers a sortable, filterable playlist. Optional face analysis runs entirely on the device, stays off until the user consents, and is measured by an evaluation harness with pinned data and enforced accuracy floors.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/mkduncan/Media-Player">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/Media-Player/releases/tag/v1.15.0">Release 1.15.0 <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Media-Player/releases/tag/v1.16.1">Release 1.16.1 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -106,12 +106,12 @@
   </section>
 
   <div class="facts" role="list" aria-label="Key figures">
-    <div role="listitem"><strong>843</strong><small>xUnit test cases passing in CI for v1.15.0 (641 test methods)</small></div>
-    <div role="listitem"><strong>21 of 21</strong><small>Face-analysis accuracy floors passed in CI for v1.15.0</small></div>
-    <div role="listitem"><strong>0 of 18</strong><small>Main-window controls without an accessible name in the 1.15.0 release check</small></div>
+    <div role="listitem"><strong>903</strong><small>xUnit test cases passing in CI for v1.16.1 (699 test methods)</small></div>
+    <div role="listitem"><strong>21 of 21</strong><small>Face-analysis accuracy floors passed in CI for v1.16.1</small></div>
+    <div role="listitem"><strong>0 of 18</strong><small>Main-window controls without an accessible name in the 1.16.1 release check</small></div>
     <div role="listitem"><strong>47</strong><small>Video and animated-image file types accepted for playback</small></div>
   </div>
-  <p class="facts-note">The test, accuracy-floor and accessibility figures are from the CI and release runs for 1.15.0. The accuracy table further down is from the 1.3.1 records.</p>
+  <p class="facts-note">The test, accuracy-floor and accessibility figures are from the CI and release runs for 1.16.1. The accuracy table further down is from the 1.3.1 records.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -133,19 +133,20 @@
       <section id="player" aria-labelledby="player-title">
         <p class="eyebrow">01 / The player</p>
         <h2 id="player-title">A library-first player, driven from the keyboard.</h2>
-        <p>Files can be added one at a time, as whole folders, or by drag and drop. Folders are read with <code>ffprobe</code> in the background, with live progress and cancellation, and a per-volume SQLite cache means a rescan only probes new or changed files. Without FFmpeg the player still works; the metadata columns and thumbnails stay empty and a banner explains how to install it. A file that cannot be played is skipped with a status notice, and playback stops after repeated failures instead of looping through a broken folder.</p>
+        <p>Files can be added one at a time, as whole folders, or by drag and drop, and local folders can be watched, so that new videos in them join the playlist. Folders are read with <code>ffprobe</code> in the background, with live progress and cancellation, and a per-volume SQLite cache means a rescan only probes new or changed files. Without FFmpeg the player still works; the metadata columns and thumbnails stay empty and a banner explains how to install it. A file that cannot be played is skipped with a status notice, and playback stops after repeated failures instead of looping through a broken folder.</p>
         <ul>
-          <li><strong>Playback.</strong> Live seek scrubbing with time previews, 5- and 30-second jumps, Go to Time (<kbd>Ctrl</kbd>+<kbd>G</kbd>), speeds from 0.25× to 4×, frame stepping, A–B repeat, a Chapters menu, rotation, four display modes, and shuffle and repeat modes. A file resumes where it was left, and the current frame can be saved as a PNG.</li>
+          <li><strong>Playback.</strong> Live seek scrubbing with time previews, 5- and 30-second jumps, Go to Time (<kbd>Ctrl</kbd>+<kbd>G</kbd>), speeds from 0.25× to 4×, frame stepping, A–B repeat, a Chapters menu, rotation, four display modes, and shuffle and repeat modes. While a video is paused, and with FFmpeg installed, a jump to a time, a bookmark or a chapter shows the first frame at or after that time; LibVLC alone stopped up to five frames too early in the tests. A file resumes where it was left, and the current frame can be saved as a PNG.</li>
           <li><strong>Picture and sound.</strong> Crop presets, zoom to fill, six deinterlacing modes, brightness, contrast, saturation and gamma, a 10-band equalizer, and a volume normalizer or ReplayGain.</li>
           <li><strong>Subtitles and audio tracks.</strong> Track menus, and subtitle and audio delay in 50 ms steps. Each file reopens on the tracks and delays last chosen for it, also after it is moved or renamed, and a new file starts on the audio and subtitle languages that the user prefers. Subtitle files load automatically from the video's own folder, its <code>Subs</code> and <code>Subtitles</code> folders and extra local folders that the user adds; others can be loaded from disk.</li>
-          <li><strong>Bookmarks.</strong> <kbd>Ctrl</kbd>+<kbd>D</kbd> adds a named bookmark at the current time, and a dialog renames, deletes or jumps to it. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> searches the bookmark names of all files, and opens the file at the one chosen. Bookmarks are marked on the seek bar, where the ticks can be hidden, and <kbd>F2</kbd> and <kbd>Shift</kbd>+<kbd>F2</kbd> step between them. Bookmarks and resume positions follow a file that is moved or renamed, and a copy of a file gets its own. With FFmpeg installed, bookmarks can be exported as chapters into a copy of the file, without re-encoding.</li>
-          <li><strong>Playlist.</strong> 19 metadata columns by default and 42 in the extended view, which can be hidden, resized, and moved with the mouse or the keyboard, and a sort of up to three keys. Column widths and order are remembered. Several entries can be selected at once, and <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo up to 20 removals of entries or clearings of the playlist. When a folder has been moved, its entries can be pointed to the new place in one step, with their bookmarks and positions. The visible, filtered order is the play order, except that entries put in the Play Next queue with <kbd>Q</kbd> come first.</li>
+          <li><strong>Bookmarks.</strong> <kbd>Ctrl</kbd>+<kbd>D</kbd> adds a named bookmark at the current time, and a dialog renames, deletes or jumps to it. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> searches the bookmark names of all files, and opens the file at the one chosen. Bookmarks are marked on the seek bar, where the ticks can be hidden, and <kbd>F2</kbd> and <kbd>Shift</kbd>+<kbd>F2</kbd> step between them. Bookmarks and resume positions follow a file that is moved or renamed, and a copy of a file gets its own. The chapters of a file can be saved as bookmarks. With FFmpeg installed, bookmarks can be exported as chapters into a copy of the file, without re-encoding.</li>
+          <li><strong>Playlist.</strong> 19 metadata columns by default and 42 in the extended view, which can be hidden, resized, and moved with the mouse or the keyboard, and a sort of up to three keys. Column widths and order are remembered. Several entries can be selected at once, and <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo up to 20 removals of entries or clearings of the playlist. When a folder has been moved, its entries can be pointed to the new place in one step, with their bookmarks and positions. The visible, filtered order is the play order, except that entries put in the Play Next queue with <kbd>Q</kbd> come first. The queue is kept across restarts, and a window puts it in order.</li>
+          <li><strong>Watched folders.</strong> A watched folder adds its new videos to the playlist without playing them, also those that arrived while the program was closed. A file that is gone, for example on an unplugged drive, stays in the playlist with its bookmarks, marked as missing, until it is back. What the user removes stays out. A drive with a watched folder can still be ejected. Nothing is watched until the user chooses it.</li>
           <li><strong>Filtering.</strong> <kbd>Ctrl</kbd>+<kbd>F</kbd> filters by field, with <code>;</code>-separated clauses, <code>tag:value</code> aliases and numeric ranges.</li>
           <li><strong>Views.</strong> Details, Thumbnails and Hidden. Visible rows load first, and the thumbnail cache is capped at 2 GB, with the least recently used removed first.</li>
           <li><strong>Library tools.</strong> A database viewer with metadata search and CSV export, cache cleaning and cache statistics.</li>
           <li><strong>Import and export.</strong> M3U, M3U8, XSPF and JSON, with local-only path validation, atomic writes, size and entry limits, and XSPF parsed with DTDs prohibited. JSON and XSPF playlists also carry each file's bookmarks and restore them when opened, by fingerprint if the file has moved.</li>
-          <li><strong>Keyboard.</strong> 47 shortcuts in five groups, listed in an F1 reference dialog. Single-key shortcuts are ignored while the user types in the filter box.</li>
-          <li><strong>Themes and accessibility.</strong> Five themes with matching title bars and menus, whose colour pairs a test checks against WCAG 2.2 contrast ratios, Windows High Contrast colours, vector icons, complete keyboard navigation and accessible names on every control. A screen reader can read the position and the nearest bookmark from the seek bar and the level from the volume slider, and is notified of the bookmark jumped to and of how many files a folder scan added.</li>
+          <li><strong>Keyboard.</strong> 48 shortcuts in five groups, listed in an F1 reference dialog. Single-key shortcuts are ignored while the user types in the filter box.</li>
+          <li><strong>Themes and accessibility.</strong> Five themes with matching title bars and menus, whose colour pairs a test checks against WCAG 2.2 contrast ratios, Windows High Contrast colours, vector icons, text at up to 150% in the playlist and every dialog, complete keyboard navigation and accessible names on every control. A screen reader can read the position and the nearest bookmark from the seek bar and the level from the volume slider, and is notified of the bookmark jumped to and of how many files a folder scan added.</li>
         </ul>
         <div class="gallery">
           <figure class="shot-frame">
@@ -222,7 +223,7 @@
             </tbody>
           </table>
         </div>
-        <p>A committed file defines 21 accuracy floors, including detection F1 and recall, gender, race and age accuracy and coverage, calibration-error ceilings and grouping F1, none lower than the 1.2.0 levels. The 1.3.1 run passed all 21, the 1.3.0 configuration fails them, and a deliberately raised floor made the check fail. That run is still the latest full record: it was made locally while GitHub Actions was paused and is kept in the <a href="https://github.com/mkduncan/Media-Player/blob/v1.15.0/docs/VERIFICATION.md">verification log</a>. Every release since has passed the same floors in CI.</p>
+        <p>A committed file defines 21 accuracy floors, including detection F1 and recall, gender, race and age accuracy and coverage, calibration-error ceilings and grouping F1, none lower than the 1.2.0 levels. The 1.3.1 run passed all 21, the 1.3.0 configuration fails them, and a deliberately raised floor made the check fail. That run is still the latest full record: it was made locally while GitHub Actions was paused and is kept in the <a href="https://github.com/mkduncan/Media-Player/blob/v1.16.1/docs/VERIFICATION.md">verification log</a>. Every release since has passed the same floors in CI.</p>
         <div class="callout">
           <span class="eyebrow">Read with care</span>
           <p>The grouping score saturates: each synthetic subject is built from one portrait, so the test cannot separate recognition models on real footage, where grouping has not been measured. Detection is measured on synthetic collages. The speeds come from a single laptop and have not been reproduced on a second machine.</p>
@@ -233,10 +234,10 @@
         <p class="eyebrow">05 / Verification</p>
         <h2 id="verification-title">What was run, and on which build.</h2>
         <div class="callout">
-          <span class="eyebrow">Release 1.15.0 · CI build</span>
-          <p>Built and published by GitHub Actions. All CI jobs passed on the release's files (<a href="https://github.com/mkduncan/Media-Player/actions/runs/51683632415">run 51683632415</a>), before they were merged unchanged. The dependency audit found no known vulnerable packages, the 21 accuracy floors passed, and all 843 test cases passed with none skipped. Coverage in that run was 83.2% of lines and 71.5% of branches. The download carries a SHA-256 checksum and a signed build-provenance attestation.</p>
+          <span class="eyebrow">Release 1.16.1 · CI build</span>
+          <p>Built and published by GitHub Actions. All CI jobs passed on the release's files (<a href="https://github.com/mkduncan/Media-Player/actions/runs/51837650913">run 51837650913</a>), before they were merged unchanged. The dependency audit found no known vulnerable packages, the 21 accuracy floors passed, and all 903 test cases passed with none skipped. Coverage in that run was 84.2% of lines and 72.0% of branches. The download carries a SHA-256 checksum and a signed build-provenance attestation.</p>
         </div>
-        <p>Among the tests are frame steps and bookmark jumps compared with the frames FFmpeg extracts, the crop LibVLC reports for zoom to fill, combing under every deinterlacing mode, the equalizer's effect on decoded audio, files that are moved or renamed, bookmarks restored from a saved playlist after the database is deleted, and bookmarks exported as chapters to MKV and MP4 files, where <code>ffprobe</code> must read back every name, and every time to within a millisecond.</p>
+        <p>Among the tests are frame steps and jumps to a time, a bookmark and a chapter, compared with the frames FFmpeg extracts in three kinds of video, the crop LibVLC reports for zoom to fill, combing under every deinterlacing mode, the equalizer's effect on decoded audio, files that are moved or renamed, bookmarks restored from a saved playlist after the database is deleted, and bookmarks exported as chapters to MKV and MP4 files, where <code>ffprobe</code> must read back every name, and every time to within a millisecond.</p>
         <h3>On the release zip</h3>
         <p>A smoke test started the executable extracted from the release zip and shut it down cleanly. A UI Automation check then ran on it, and in each of its four main sessions all 18 counted main-window controls had a name and took keyboard focus.</p>
         <ul>
@@ -247,17 +248,18 @@
           <li><strong>Playlist edits.</strong> Of 1,000 entries, 500 were removed, brought back and removed again, with the right entries in the right order each time and the bookmarks intact. Two entries queued with <kbd>Q</kbd> played next in that order, and the sort order and filter stayed as they were.</li>
           <li><strong>Tracks, long names and chapters.</strong> A second audio track, a second subtitle track and both delays, chosen from the keyboard, were set again after a restart; the check reads the menus and the status bar, not the sound. A 200-character bookmark name was scrolled to its end from the keyboard. Two bookmarks exported to an MKV file came back from <code>ffprobe</code> with the same names and times.</li>
           <li><strong>Languages, search and moved folders.</strong> A new file started on the preferred audio and subtitle languages, and a track picked by hand won over them. A search through 1,000 bookmarks in 200 files opened the right file at the right time. After a folder of 500 files was moved and relinked, every entry had its bookmark and position.</li>
+          <li><strong>Watched folders.</strong> A folder with a new video was moved into a watched folder, a file was deleted and came back, and other files changed while the program was closed; each time the playlist showed the right entries and marks. Then a virtual drive was ejected while the program watched a folder on it. Before that, Windows had refused to eject it while an ordinary program was watching.</li>
           <li><strong>A damaged database.</strong> With the header overwritten, all 120 entries of a playlist came back; with some pages in the middle overwritten, 112 did, in their order, and the notice gave the number. In a separate test, the bookmarks, the resume position and the remembered tracks came back too.</li>
         </ul>
-        <p>Another session uses a separate test build in which all text from the resource files is lengthened and accented. The main window, the Picture &amp; Sound dialog, all 47 shortcuts and the scan, playback, playlist-file and face-analysis messages it looks for appeared in that form, with nothing clipped or overlapping. That check compares text in one fixed font with the bounds of buttons, check boxes, labels and group boxes.</p>
+        <p>Another session uses a separate test build in which all text from the resource files is lengthened and accented. The main window, the Picture &amp; Sound dialog, all 48 shortcuts and the scan, playback, playlist-file and face-analysis messages it looks for appeared in that form, with nothing clipped or overlapping. That check compares text in one fixed font with the bounds of buttons, check boxes, labels and group boxes.</p>
         <h3>Upgrades and speed, on the CI build</h3>
-        <p>The published 1.10.0, 1.11.0, 1.12.0, 1.12.1 and 1.13.0 programs each save a profile that the new build then opens: the bookmarks and settings came through, and the first position shown was within one second of the saved one. The published 1.9.0 program opens an XSPF file saved by the new version without errors. Rescanning 5,000 unchanged clips took 0.19 of the time 1.12.0 took, the median of five interleaved runs in one job, where the limit is half.</p>
+        <p>The published 1.10.0, 1.11.0, 1.12.0, 1.12.1 and 1.13.0 programs each save a profile that the new build then opens: the bookmarks and settings came through, and the first position shown was within one second of the saved one. The published 1.9.0 program opens an XSPF file saved by the new version without errors. Rescanning 5,000 unchanged clips took 0.15 of the time 1.12.0 took, the median of five interleaved runs in one job, where the limit is half.</p>
         <p>Databases made by 1.10.0 and 1.13.0, upgraded by the new build and filled with test data, are then damaged in seven ways, and what comes back is the same as from a new database. When the file list or the header is overwritten or the file is cut short, the bookmarks, the resume position, both tracks and both delays return. Bookmarks and other data are lost when their own pages are overwritten, and the rest returns.</p>
         <h3>Checks that are shown to fail</h3>
-        <p>Some checks are proven by breaking the feature on purpose in a pull request that is never merged. For 1.14.0, a recovery that leaves out the remembered tracks, and a dialog that shows the raw .NET error, each failed the checks meant to catch it. For 1.15.0, so did the old frame-step clock and a chapter export that shows FFmpeg's message. The same was done in earlier releases for early resume, positions after an upgrade, deinterlacing, the bookmark notification and the bookmark ticks. For 1.3.1, 18 tests that guard its privacy, data-loss and hardening fixes were each shown to fail without their fix, according to the verification log; the raw test logs are not in the repository.</p>
-        <p>A mutation-testing workflow, which reports and does not gate, makes small faults in eighteen non-UI source files and runs the tests on each. For 1.15.0 the tests failed on 89.4% of 3,628 such faults, against 93.4% of 2,890 for 1.14.0. Another 5.3% were stopped by a time limit. Most of those are in the new code that reads damaged databases, where a faulty loop often never ends. Counting them as found, the figures are 94.7% and 95.8%.</p>
+        <p>Some checks are proven by breaking the feature on purpose in a pull request that is never merged. For 1.14.0, a recovery that leaves out the remembered tracks, and a dialog that shows the raw .NET error, each failed the checks meant to catch it. For 1.15.0, so did the old frame-step clock and a chapter export that shows FFmpeg's message, and for 1.16.1 the faults in undo with a missing drive, in long chapter exports, in removing entries with a screen reader attached, and in reading the frame rate. The same was done in earlier releases for early resume, positions after an upgrade, deinterlacing, the bookmark notification and the bookmark ticks. For 1.3.1, 18 tests that guard its privacy, data-loss and hardening fixes were each shown to fail without their fix, according to the verification log; the raw test logs are not in the repository.</p>
+        <p>A mutation-testing workflow, which reports and does not gate, makes small faults in eighteen non-UI source files and runs the tests on each. For 1.16.1 the tests failed on 87.6% of 3,690 such faults, against 89.4% of 3,628 for 1.15.0. Another 7.5% were stopped by a time limit. Most of those are in the code that reads damaged databases, where a faulty loop often never ends. Counting them as found, the figures are 95.1% and 94.7%.</p>
         <h3>The release workflow</h3>
-        <p>It refuses to build unless every push workflow has passed on the tagged commit, and refuses notes that contain garbled text or cite a run that did not succeed. A dry run on the release commit first builds and checks a real zip and the final notes. The release is published only after the zip has been downloaded back from a draft and checked, and afterwards the zip and the notes of every release are checked again. It also stops if a figure that fell since the last release, or a larger zip, is missing from the notes; a mutation score counts as fallen only when it is below the last three runs on released commits. The 1.15.0 notes list two regressions against 1.14.0: a mutation score of 89.39% against 93.43%, and a zip larger by 41,777 bytes.</p>
+        <p>It refuses to build unless every push workflow has passed on the tagged commit, and refuses notes that contain garbled text or cite a run that did not succeed. A dry run on the release commit first builds and checks a real zip and the final notes. The release is published only after the zip has been downloaded back from a draft and checked, and afterwards the zip and the notes of every release are checked again. It also stops if a figure that fell since the last release, or a larger zip, is missing from the notes; a mutation score counts as fallen only when it is below the last three runs on released commits. The 1.16.1 notes list two regressions against 1.15.0: a mutation score of 87.56% against 89.39%, and a zip larger by 64,913 bytes.</p>
         <h3>Not checked</h3>
         <p>Nobody has listened to the program with a screen reader, high contrast has been checked only with the forced palette and sampled pixels, not on a real High Contrast desktop, and nothing has been run on Windows 11 x64. Recovery on upgraded databases is checked on the CI build, not on the release zip.</p>
       </section>
@@ -266,11 +268,11 @@
         <p class="eyebrow">06 / Releases</p>
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
-          <li>
-            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/commits/main">Unreleased</a><time datetime="2026-12-25">25 Dec 2026</time><span class="badge">Unreleased · main</span></div>
-            <p>On <code>main</code> since 1.15.0, not released. The Play Next queue is kept across restarts and has a window to put it in order. Text can be shown at up to 150%. The chapters of a file can be saved as bookmarks. An export of bookmarks as chapters shows its progress, can be cancelled, and is no longer cut off after two minutes. Removing many entries no longer hangs while a screen reader is attached. Undoing a removal while a drive is unplugged no longer deletes that drive's entries from the saved playlist, as 1.14.0 and 1.15.0 do. Two faults that could end the program without a message are fixed: a rare one while stepping frame by frame, and one after some 65 changes of the audio normalization or deinterlacing in one session.</p>
-          </li>
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.16.1">1.16.1</a><time datetime="2026-12-25">25 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>While a video is paused, a jump to a time, a bookmark or a chapter shows the exact frame, and Go to Time takes milliseconds. Watched folders keep the playlist up to date. The Play Next queue is kept across restarts and can be put in order (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd>). Text can be shown at up to 150%. The chapters of a file can be saved as bookmarks, and an export of bookmarks as chapters shows its progress, can be cancelled, and is no longer cut off after two minutes. Rotation had no effect before and now turns the picture. Removing many entries no longer hangs while a screen reader is attached. Undoing a removal while a drive is unplugged no longer deletes that drive's entries from the saved playlist, as 1.14.0 and 1.15.0 do. Two faults that could end the program without a message are fixed: a rare one while stepping frame by frame, and one after some 65 changes of the audio normalization or deinterlacing in one session. 48 shortcuts. 903 test cases. There is no release 1.16.0: its release run failed a test, and 1.16.1 has the repair.</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Media-Player/releases/tag/v1.15.0">1.15.0</a><time datetime="2026-12-25">25 Dec 2026</time><span class="badge ci">CI build</span></div>
             <p>When the playlist database is damaged, the list of files now comes back along with the bookmarks, positions and remembered tracks. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> searches the bookmarks of the whole library. A folder that was moved can be relinked, with its entries, bookmarks and positions. New files start on the preferred audio and subtitle languages, and remembering tracks can be turned off. The time shown while stepping frame by frame no longer jumps back or stands still. Clean Cache says that it also forgets remembered tracks and delays, and can keep them. A failed chapter export no longer shows FFmpeg's English message. 47 shortcuts. 843 test cases.</p>
           </li>
@@ -382,10 +384,10 @@
           <li>Two different files with the same size and the same five 64 KiB samples are treated as one: the first time one of them is opened, it gets the other's bookmarks, resume position and remembered tracks.</li>
           <li>Only the nearest bookmark is exposed to UI Automation on the seek bar; the ticks are not separate elements. The full list is in Manage Bookmarks.</li>
           <li>From a damaged playlist database, only what can still be read returns. An entry that was removed can come back when the damage hit the record of its removal.</li>
-          <li>In 1.15.0 the Play Next queue and the undo history are gone when the program closes.</li>
-          <li>In 1.14.0 and 1.15.0, undoing a removal while a drive is unplugged deletes the entries on that drive from the saved playlist. This is fixed on <code>main</code>.</li>
-          <li>In 1.15.0, removing many entries of a long list can hang for a long time once a screen reader has read the whole list. This is fixed on <code>main</code>.</li>
-          <li>1.15.0 can end without a message: rarely while stepping frame by frame, and after some 65 changes of the audio normalization or deinterlacing in one session. Both are fixed on <code>main</code>.</li>
+          <li>The undo history is gone when the program closes.</li>
+          <li>VLC cannot stop on the last few frames of a file, so a jump there may show an earlier frame. Without FFmpeg, a jump while paused can be a few frames early.</li>
+          <li>Network folders cannot be watched. After a damaged playlist database, files that the user had removed from a watched folder can come back.</li>
+          <li>1.15.0 and earlier have faults that 1.16.1 fixes, so nobody should stay on them: in 1.14.0 and 1.15.0, undoing a removal while a drive is unplugged deletes the entries on that drive from the saved playlist, and 1.15.0 can end without a message.</li>
           <li>Face inference runs on the CPU only. Burst sampling can miss brief appearances, and demographic outputs are approximate.</li>
           <li>The interface is English only; its text is in resource files, but no translation ships.</li>
           <li>The cache tools inspect fixed local drives only, and recursive folder scanning stops at depth 20 and skips links and protected Windows folders.</li>
@@ -394,7 +396,7 @@
         </ul>
         <figure class="shot-frame">
           <img src="/assets/projects/media-player-keyboard-shortcuts.webp" width="1120" height="626" loading="lazy" alt="The Keyboard Shortcuts dialog listing 19 bindings in five groups over the dark main window.">
-          <figcaption>The F1 keyboard shortcut reference as it was in 1.3.1, with 19 bindings; 1.15.0 lists 47.</figcaption>
+          <figcaption>The F1 keyboard shortcut reference as it was in 1.3.1, with 19 bindings; 1.16.1 lists 48.</figcaption>
         </figure>
       </section>
 
@@ -403,11 +405,11 @@
         <h2 id="links-title">Read the source material.</h2>
         <ul class="link-list">
           <li><a href="https://github.com/mkduncan/Media-Player#features">Features and build instructions <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.15.0/docs/architecture.md">Architecture <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.15.0/docs/face-analysis.md">Face analysis report <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.16.1/docs/architecture.md">Architecture <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.16.1/docs/face-analysis.md">Face analysis report <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/mkduncan/Media-Player/blob/main/docs/VERIFICATION.md">Verification log <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.15.0/docs/accessibility.md">Accessibility <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.15.0/THIRD-PARTY-NOTICES.txt">Third-party notices <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.16.1/docs/accessibility.md">Accessibility <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Media-Player/blob/v1.16.1/THIRD-PARTY-NOTICES.txt">Third-party notices <span aria-hidden="true">↗</span></a></li>
         </ul>
         <p class="page-note">The bundled LibVLC and LibVLCSharp are licensed under the LGPL-2.1 or later. Biometric and demographic inference is regulated in some jurisdictions; the project's documentation leaves lawful use to the user.</p>
       </section>
