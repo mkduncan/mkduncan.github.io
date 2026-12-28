@@ -43,7 +43,7 @@
         "codeRepository": "https://github.com/mkduncan/Packer",
         "programmingLanguage": "C++",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "author": { "@type": "Person", "name": "Michael Kirkland Duncan", "url": "https://mkduncan.github.io/" }
       },
       {
@@ -94,8 +94,8 @@
       <h1 id="page-title">Packer</h1>
       <p class="lede">A lossless archiver that looks inside files before compressing them. It recognizes formats, unpacks containers and existing compression layers when it can rebuild the original compressed bytes exactly, deduplicates across files, and chooses a filter and codec pipeline for each block. Every transform is inverted and checked against the original before it is used. It ships as a scriptable command-line tool and a native desktop GUI.</p>
       <div class="hero-actions">
-        <a class="button primary" href="https://github.com/mkduncan/Packer/tree/v0.5.0">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://github.com/mkduncan/Packer/releases/tag/v0.5.0">Release 0.5.0 <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="https://github.com/mkduncan/Packer/tree/v0.6.0">Source on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://github.com/mkduncan/Packer/releases/tag/v0.6.0">Release 0.6.0 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="shot-frame">
@@ -110,7 +110,7 @@
     <div role="listitem"><strong>100 of 100</strong><small>Random damage patterns repaired byte for byte in a 1 GiB archive with a 3% recovery record</small></div>
     <div role="listitem"><strong>170</strong><small>Reference archives that must keep extracting bit-exactly</small></div>
   </div>
-  <p class="facts-note">Figures are from CI runs on the files of release 0.5.0. zpaq −m5 or precomp followed by 7-Zip made smaller archives than Maximum on seven of the nine corpora.</p>
+  <p class="facts-note">Figures are from CI runs on the files of release 0.6.0. zpaq −m5 or precomp followed by 7-Zip made smaller archives than Maximum on seven of the nine corpora.</p>
 
   <div class="p-layout">
     <nav class="toc" aria-label="On this page">
@@ -141,8 +141,8 @@
         <p>Sixteen block codecs (including Zstandard, LZMA2, Brotli, bsc, PPMd, ZPAQ, Zopfli and Kanzi) and sixteen reversible filters (delta, shuffle, endian and branch-call filters for eight CPU architectures). Content-defined chunks are addressed by BLAKE3.</p>
         <h3>Two front ends</h3>
         <ul>
-          <li><strong>Command line:</strong> create, extract, list, verify, repair, salvage, inspect, analyze (estimates without writing an archive), bench, self-test and profile management, with JSON reports, per-block decision records, name redaction, resumable extraction and stable exit codes.</li>
-          <li><strong>Desktop GUI:</strong> SDL3 and Dear ImGui panels for creating and repairing archives, exploring their structure, planning strategy, benchmarking, monitoring live jobs and editing profiles and format policies, with a software-renderer fallback for virtual machines and remote desktops.</li>
+          <li><strong>Command line:</strong> create, update, extract, list, verify, repair, salvage, inspect, analyze (estimates without writing an archive), bench, self-test and profile management, with JSON reports, per-block decision records, name redaction, resumable extraction and stable exit codes.</li>
+          <li><strong>Desktop GUI:</strong> SDL3 and Dear ImGui panels for creating, updating and repairing archives, exploring their structure, planning strategy, benchmarking, monitoring live jobs and editing profiles and format policies, with a software-renderer fallback for virtual machines and remote desktops.</li>
         </ul>
         <p>When an optional step or a chosen codec runs out of memory, Packer skips it or stores the block uncompressed, names it in a warning and exits with code 1. When required memory runs out, it exits with code 5 and leaves no archive or temporary file. A deterministic mode writes the same bytes whatever the thread count, file times or owner.</p>
         <p>Seven built-in profiles range from Quick (16 MiB blocks) to Extreme (256 MiB windows and ZPAQ), and include Archive Preservation, which avoids pinned rebuilders in favour of stable public formats, and Fast Extraction. Optional authenticated encryption uses Argon2id and XChaCha20-Poly1305 from libsodium.</p>
@@ -176,7 +176,7 @@
       <section id="format" aria-labelledby="format-title">
         <p class="eyebrow">03 / Archive format</p>
         <h2 id="format-title">A format written down to be read for decades.</h2>
-        <p>The <a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/format/format-v1.md">format specification</a> and a separate document of method bitstreams define the <code>.pkra</code> file:</p>
+        <p>The <a href="https://github.com/mkduncan/Packer/blob/v0.6.0/docs/format/format-v1.md">format specification</a> and a separate document of method bitstreams define the <code>.pkra</code> file:</p>
         <ul>
           <li>Little-endian and minimal variable-length integers, so every value has exactly one encoding; readers must reject anything else.</li>
           <li>A 64-byte header, an optional encryption record, the blocks, a primary index, an optional identical copy that replaces a corrupt one with a warning, an optional recovery record, and a 64-byte trailer that detects truncation and appended data.</li>
@@ -193,7 +193,7 @@
         <p>The Maximum profile against 7-Zip and the smallest of ten external tool settings on nine corpora, measured in CI every week and for each release. Corpora and tools are pinned by SHA-256, and every archive was extracted and checked file by file.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ci-bench-caption">
           <table>
-            <caption id="ci-bench-caption">Archive size as a share of the raw size, on GitHub's ubuntu-24.04 runners and the 0.5.0 release commit (run 52110438852). Size difference compares Maximum with the smallest external tool; a minus sign means Maximum is smaller. Times from hosted runners are not quoted.</caption>
+            <caption id="ci-bench-caption">Archive size as a share of the raw size, on GitHub's ubuntu-24.04 runners and the 0.6.0 release commit (run 52293679860). Size difference compares Maximum with the smallest external tool; a minus sign means Maximum is smaller. Times from hosted runners are not quoted.</caption>
             <thead><tr><th scope="col">Corpus</th><th scope="col" class="num">Raw</th><th scope="col" class="num">Packer Maximum</th><th scope="col" class="num">7-Zip LZMA2 −mx=9</th><th scope="col">Smallest external tool</th><th scope="col" class="num">Size difference</th></tr></thead>
             <tbody>
               <tr><th scope="row">Silesia (public)</th><td class="num">211.9 MB</td><td class="num">21.05%</td><td class="num">22.97%</td><td>zpaq −m5: 18.91%</td><td class="num">+11.34%</td></tr>
@@ -208,53 +208,34 @@
             </tbody>
           </table>
         </div>
-        <p>Maximum made the smallest archive on the mixed set (ZIP and gzip archives, JPEG images, texts, a PDF and an executable) and the WAV audio, and a smaller one than 7-Zip on every corpus except the binaries, which are Packer 0.2.4's own release executables. On the scanned PDFs and Office files it made an archive 17.3% smaller than 7-Zip's, where 0.3.0 was level with it, but precomp followed by 7-Zip stays well ahead: Packer's deflate rebuilder reproduces only 37.7% of the deflate data there, against 61.6% across all nine corpora. The <a href="https://github.com/mkduncan/Packer/releases/tag/v0.4.0">release notes</a> list all fourteen tool and profile settings for each corpus.</p>
-        <h3>Time, measured on 0.2.0</h3>
-        <p>Hosted runners differ too much to quote times between tools, so these are older laptop figures. In the same measurements 7-Zip created archives about 3 to 13 times faster on the binaries, mixed and sources corpora.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="silesia-caption">
-          <table>
-            <caption id="silesia-caption">Silesia corpus, 211,938,580 bytes, on Packer 0.2.0: an Intel Core i5-1135G7 laptop (8 threads, 16 GiB, Windows 10), mean seconds over three interleaved rounds. Every archive was extracted and checked.</caption>
-            <thead><tr><th scope="col">Tool and setting</th><th scope="col" class="num">Ratio</th><th scope="col" class="num">Create</th><th scope="col" class="num">Extract</th></tr></thead>
-            <tbody>
-              <tr class="own"><th scope="row">Packer Maximum</th><td class="num">21.20%</td><td class="num">119.4 s</td><td class="num">18.6 s</td></tr>
-              <tr><th scope="row">7-Zip LZMA2 −mx=9</th><td class="num">22.97%</td><td class="num">126.5 s</td><td class="num">4.3 s</td></tr>
-              <tr><th scope="row">xz −9</th><td class="num">23.02%</td><td class="num">231.7 s</td><td class="num">4.8 s</td></tr>
-              <tr><th scope="row">brotli −q 11</th><td class="num">23.48%</td><td class="num">937.9 s</td><td class="num">2.2 s</td></tr>
-              <tr><th scope="row">zstd −19 −−long=27</th><td class="num">24.82%</td><td class="num">109.6 s</td><td class="num">1.8 s</td></tr>
-              <tr><th scope="row">bzip2 −9</th><td class="num">25.76%</td><td class="num">34.6 s</td><td class="num">18.1 s</td></tr>
-              <tr class="own"><th scope="row">Packer Balanced</th><td class="num">27.02%</td><td class="num">17.5 s</td><td class="num">2.1 s</td></tr>
-              <tr><th scope="row">zstd −3</th><td class="num">31.24%</td><td class="num">3.7 s</td><td class="num">3.3 s</td></tr>
-              <tr class="own"><th scope="row">Packer Fast Extraction</th><td class="num">35.07%</td><td class="num">17.0 s</td><td class="num">0.45 s</td></tr>
-              <tr class="own"><th scope="row">Packer Quick</th><td class="num">47.61%</td><td class="num">5.4 s</td><td class="num">0.37 s</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Brotli and bzip2 ran on one thread, the others on all. The zstd baseline was built without assembly decoders, so it decodes more slowly than official builds.</p>
+        <p>Maximum made the smallest archive on the mixed set (ZIP and gzip archives, JPEG images, texts, a PDF and an executable) and the WAV audio, and a smaller one than 7-Zip on every corpus except the binaries, which are Packer 0.2.4's own release executables. On the scanned PDFs and Office files precomp followed by 7-Zip stays well ahead: Packer's deflate rebuilder reproduces only 37.7% of the deflate data there, against 61.6% across all nine corpora. The <a href="https://github.com/mkduncan/Packer/releases/tag/v0.6.0">release notes</a> list all fourteen tool and profile settings for each corpus.</p>
+        <p>Packer trades time for size. In older laptop measurements, of 0.2.0, 7-Zip created archives about 3 to 13 times faster on three corpora (binaries, mixed and sources) and extracted Silesia about four times faster.</p>
       </section>
 
       <section id="verification" aria-labelledby="verification-title">
         <p class="eyebrow">05 / Verification</p>
-        <h2 id="verification-title">What was tested for release 0.5.0.</h2>
+        <h2 id="verification-title">What was tested for release 0.6.0.</h2>
         <div class="callout">
-          <span class="eyebrow">Release 0.5.0 · CI build</span>
-          <p>All 21 CI jobs passed on the release commit (<a href="https://github.com/mkduncan/Packer/actions/runs/52110385420">run 52110385420</a>), and so did a fuzzing campaign and a dry run of the release workflow. After the tag, that workflow built and tested the binaries again and tried the packaged programs before publishing them.</p>
+          <span class="eyebrow">Release 0.6.0 · CI build</span>
+          <p>All 22 CI jobs passed on the exact files of the release (<a href="https://github.com/mkduncan/Packer/actions/runs/52287145655">run 52287145655</a>), and a fuzzing campaign and a dry run of the release workflow passed on the release commit. The release workflow then built and tested the binaries again before publishing them.</p>
         </div>
         <ul>
-          <li><strong>Tests:</strong> 851 of 851 on five Windows builds (release, MSVC, C++26, debug and coverage), 842 of 842 on Linux with GCC 14 and with Clang 19, 796 of 796 for the static core, and 795 of 795 for the static musl build. On macOS 15 on Apple silicon, command line and engine only, 789 passed and 5 were skipped: a Windows-only test and four memory-cap tests, whose limit macOS refuses.</li>
-          <li><strong>Repair:</strong> on a 1 GiB archive with a 3% record, 100 of 100 random patterns of up to 7,865 damaged sectors, among them damage to the record itself, were repaired to identical bytes, in about 7 seconds each. One sector more than the record can repair was refused (<a href="https://github.com/mkduncan/Packer/actions/runs/52110385420">run 52110385420</a>).</li>
-          <li><strong>Packaged programs:</strong> the packaged command-line tool makes, verifies and extracts an archive and repairs a damaged one, and so does the packaged GUI, on Windows and, under a virtual display, on Linux. Every file is compared.</li>
+          <li><strong>Tests:</strong> 879 of 879 on five Windows builds (release, MSVC, C++26, debug and coverage), 868 of 868 on Linux with GCC 14 and with Clang 19, 821 of 821 for the static core, and 819 of 820 for the static musl build, where one test of unreadable files is skipped because the job runs as root. On macOS 15 on Apple silicon, command line and engine only, 814 passed and 5 were skipped: a Windows-only test and four memory-cap tests, whose limit macOS refuses.</li>
+          <li><strong>Updates:</strong> 20 small archives, some encrypted and some with a recovery record, were each updated ten times after ten random changes to their folder. After every update the extracted files matched the folder in content, times and permissions. These changes are so large for the folders that most updates probably start afresh; unit tests, and ten updates each of the sources and mixed corpora, check the blocks that are kept. Version 0.4.0 also read the last state of three of the 20. On Linux, 50 updates of a plain archive were killed before the new file took its name, and each time the old archive was unchanged.</li>
+          <li><strong>Repair:</strong> on a 1 GiB archive with a 3% record, 100 of 100 random patterns of up to 7,865 damaged sectors, among them damage to the record itself, were repaired to identical bytes. One sector more than the record can repair was refused.</li>
+          <li><strong>Packaged programs:</strong> the packaged command-line tool makes, verifies, updates and extracts an archive and repairs a damaged one, and so does the packaged GUI, on Windows and, under a virtual display, on Linux. Every file is compared.</li>
           <li><strong>Old and new versions:</strong> the published 0.2.5 program lists, verifies and extracts archives that the current build writes at Balanced and Maximum. The Windows and Linux packages extract the archives of the macOS package, with equal digests.</li>
           <li><strong>Memory limits:</strong> at 200 MiB a test archive may be at most 1.1 times its unlimited size, and creating and verifying one must succeed in a 256 MiB container.</li>
-          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, and AddressSanitizer with LeakSanitizer, UBSan and ThreadSanitizer on Linux, with no reports. The memory-cap tests do not run under AddressSanitizer or ThreadSanitizer, nor the GUI tests under the Windows sanitizers. The Windows debug build also checks for heap leaks.</li>
-          <li><strong>Static analysis:</strong> CI fails on any clang-tidy warning in the 89 C++ source files under <code>src/</code>, on Linux and on Windows, and if the suppression comments, each with a reason, rise above 45. Three checks are off project-wide, each with a documented reason.</li>
+          <li><strong>Sanitizers:</strong> AddressSanitizer and fatal UBSan on Windows, and AddressSanitizer with LeakSanitizer, UBSan and ThreadSanitizer on Linux, with no reports. The memory-cap tests do not run under AddressSanitizer or ThreadSanitizer, nor the GUI tests under the Windows sanitizers.</li>
+          <li><strong>Static analysis:</strong> CI fails on any clang-tidy warning in the 90 C++ source files under <code>src/</code>, and if the suppression comments, each with a reason, rise above 45. Three checks are off project-wide, each with a documented reason.</li>
           <li><strong>Hardening:</strong> the built binaries are checked for ASLR, DEP, Control Flow Guard and CET compatibility on Windows, and for position-independent code, a non-executable stack and full RELRO on Linux.</li>
-          <li><strong>Reference archives:</strong> 170 must extract bit-exactly, including archives written by the unreleased 0.1.0 and by 0.2.0 and 0.2.1, a set covering all 49 compiled methods, and four with a recovery record, which are also damaged and repaired.</li>
+          <li><strong>Reference archives:</strong> 170 must extract bit-exactly, including archives written by 0.1.0, 0.2.0 and 0.2.1 and a set covering all 49 compiled methods.</li>
           <li><strong>Determinism:</strong> archives are byte-identical between clang-cl and MSVC builds on one and eight threads for all seven profiles.</li>
-          <li><strong>Fuzzing:</strong> twelve libFuzzer targets under AddressSanitizer, whose corpora replay in every CI run. Five minutes per target on Windows and on Linux on the release commit gave no crashes, hangs or timeouts, and the weekly runs on main on 13 and 20 December 2026 had no findings.</li>
-          <li><strong>Coverage:</strong> 88.1% of lines, 95.1% of functions and 75.1% of branches in <code>src/</code>.</li>
+          <li><strong>Fuzzing:</strong> thirteen libFuzzer targets under AddressSanitizer, whose corpora replay in every CI run. Five minutes per target on Windows and on Linux on the release commit gave no crashes, hangs or timeouts (<a href="https://github.com/mkduncan/Packer/actions/runs/52293675407">run 52293675407</a>).</li>
+          <li><strong>Coverage:</strong> 87.5% of lines, 94.4% of functions and 74.4% of branches in <code>src/</code>.</li>
           <li><strong>Release assets:</strong> Windows, Linux, static musl Linux and macOS (Apple silicon) binaries with SHA-256 checksums, an SPDX bill of materials for each package, and GitHub build-provenance attestations for each binary archive.</li>
         </ul>
-        <p>Not covered: interactive Linux desktop sessions, the GUI and the memory-cap tests on macOS, and what the packaged GUI's window shows.</p>
+        <p>Not covered: updates killed on Windows or macOS, interactive Linux desktop sessions, the GUI and the memory-cap tests on macOS, and what the packaged GUI's window shows.</p>
       </section>
 
       <section id="releases" aria-labelledby="releases-title">
@@ -262,23 +243,28 @@
         <h2 id="releases-title">Release history.</h2>
         <ol class="releases">
           <li class="current">
+            <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.6.0">0.6.0</a><time datetime="2026-12-28">28 Dec 2026</time><span class="badge ci">CI build</span></div>
+            <p>An archive can be brought up to date instead of being made anew. <code>packer update</code> compares it with the folder as it is now, keeps the compressed blocks that still hold current files, and compresses only what is new or changed. <code>--dry-run</code> lists the changes first, and the desktop program shows them under File &gt; Update archive before it asks. The new archive is checked completely before it replaces the old one, and an encrypted one is sealed again under a new key. The format is unchanged.</p>
+            <p>With one changed file in the sources corpus at Maximum, an update took 0.013 times as long as a new archive (run 52287145655); at Balanced, the default, the time was not measured. After ten updates at Balanced the archive was 0.3% larger than a new one on the sources corpus and 1.1% on the mixed one. In both cases one of the ten had remade the archive completely; before that it was at most 2.2% larger.</p>
+            <p>On the test corpora new archives differ from those of 0.5.0 only in the version number they store. Creation and extraction run at 0.95 times the speed of 0.5.0 or more, with at most 11% more memory (<a href="https://github.com/mkduncan/Packer/blob/v0.6.0/docs/reports/release-0.6.0-against-0.5.0.md">comparison</a>).</p>
+          </li>
+          <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.5.0">0.5.0</a><time datetime="2026-12-27">27 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>Archives can repair themselves. <code>packer create --recovery 3%</code> adds a recovery record, and <code>packer repair</code> restores a damaged archive byte for byte; the desktop program does both. On 1 GiB the record adds 3.6% to the size and creation runs at 0.93 to 0.96 times the speed without one. Memory for the record is not covered by the memory limit.</p>
-            <p>Scanned PDFs and old Office files extract 1.3 times as fast as with 0.4.0, because their pictures are rebuilt on all threads; the goal was twice as fast. On the other eight test corpora speed stays at 0.98 times that of 0.4.0 or more, and memory within 5% (<a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/reports/release-0.5.0-against-0.4.0.md">comparison</a>). On the test corpora, archives without a record differ from those of 0.4.0 only in the version number they store. Cancel and the time limit per file now also stop the slowest search for a smaller archive, which fuzzing found running past them.</p>
+            <p>Archives can repair themselves. <code>packer create --recovery 3%</code> adds a recovery record, and <code>packer repair</code> restores a damaged archive byte for byte; the desktop program does both. On 1 GiB the record adds 3.6% to the size, and creation ran at 0.93 to 1.08 times the speed without one over seven CI runs; one of five later runs measured 0.85. Memory for the record is not covered by the memory limit.</p>
+            <p>Scanned PDFs and old Office files extract 1.3 times as fast as with 0.4.0; the goal was twice as fast (<a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/reports/release-0.5.0-against-0.4.0.md">comparison</a>).</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.4.0">0.4.0</a><time datetime="2026-12-26">26 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p><code>packer salvage</code> extracts every intact file from a damaged archive and names what was lost. It combines damaged copies of the index, and finds blocks again after bytes were inserted or cut out; the archive itself is never changed. There is a command-line package for macOS 14 and later on Apple silicon, which is not notarized. An extraction no longer overwrites the archive it is reading.</p>
-            <p>Pictures and sound inside PDFs and old Office files are repacked. On the scanned PDFs and Office files the archive is 15.4% smaller at Balanced and 17.0% at Maximum, and that costs time: creation runs at 0.61 and 0.87 times the speed of 0.3.0, extraction takes 0.44 s instead of 0.04 and 0.52 s instead of 0.15, with 1.9 and 1.7 times the memory on Linux (run 51873430629). It pays for documents that are kept and seldom extracted; a rule in the profile switches it off. The format is unchanged, and 0.2.5 reads the new archives.</p>
+            <p><code>packer salvage</code> extracts every intact file from a damaged archive and names what was lost. There is a command-line package for macOS 14 and later on Apple silicon, which is not notarized. An extraction no longer overwrites the archive it is reading.</p>
+            <p>Pictures and sound inside PDFs and old Office files are repacked. That made the archive of the scanned PDFs and Office files 15.4% smaller at Balanced and 17.0% at Maximum, but creation ran at 0.61 and 0.87 times the speed of 0.3.0 and extraction at 0.08 and 0.30 times, with more memory. A rule in the profile switches it off.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.3.0">0.3.0</a><time datetime="2026-12-25">25 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>At Balanced, the default, creation is 1.4 to 8.7 times as fast as with 0.2.5 on five corpora and about the same on the rest, at the same archive size. Maximum creates Silesia at 0.78 of 0.2.5's speed, extracts it 2.3 times as fast and makes it 0.7% smaller. Extracting many small files takes more memory, 100 MiB instead of 68 on the sources at Balanced.</p>
-            <p>Packer fits its work to a memory limit, including a Linux container's. The GUI creates and extracts from its File menu, and a crafted archive that kept earlier versions busy without end is refused. The <a href="https://github.com/mkduncan/Packer/blob/v0.3.0/docs/reports/release-0.3.0-against-0.2.5.md">comparison</a> lists every corpus, including what got worse.</p>
+            <p>At Balanced, the default, creation is 1.4 to 8.7 times as fast as with 0.2.5 on five corpora and about the same on the rest, at the same archive size. Extracting many small files takes more memory. A crafted archive that kept earlier versions busy without end is refused. The <a href="https://github.com/mkduncan/Packer/blob/v0.3.0/docs/reports/release-0.3.0-against-0.2.5.md">comparison</a> lists every corpus, including what got worse.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.5">0.2.5</a><time datetime="2026-12-21">21 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>When an optional step or a codec you chose runs out of memory, creation warns and exits with code 1, where 0.2.4 could fall back silently or, with Zopfli, end the program; scripts that use a tight memory cap should accept 1 as well as 0. The same follows when a codec trial fails for another reason. Archive sizes and speed match 0.2.4's (run 50877343680).</p>
+            <p>When an optional step or a chosen codec runs out of memory, creation warns and exits with code 1, where 0.2.4 could fall back silently or end the program.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.4">0.2.4</a><time datetime="2026-12-19">19 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -286,7 +272,7 @@
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.3">0.2.3</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
-            <p>The memory limit counts each compressor's working memory, so memory use on very large inputs stays bounded. A crash on Windows under a tight memory cap is fixed.</p>
+            <p>The memory limit counts each compressor's working memory, so memory use on very large inputs stays bounded.</p>
           </li>
           <li>
             <div class="rel-head"><a href="https://github.com/mkduncan/Packer/releases/tag/v0.2.2">0.2.2</a><time datetime="2026-12-10">10 Dec 2026</time><span class="badge ci">CI build</span></div>
@@ -309,7 +295,9 @@
         <h2 id="limits-title">Known limits and open work.</h2>
         <ul>
           <li>The Maximum profile is much slower than 7-Zip to create on some data and slower to extract, and other tools made smaller archives on seven of the nine CI corpora.</li>
-          <li>Archives of scanned PDFs and old Office files extract many times more slowly than with 0.3.0 unless repacking is switched off for them: about 0.3 s more for 18 MB.</li>
+          <li>An update can leave the bytes of deleted files inside a block it keeps. To be certain that they are gone, make a new archive with <code>packer create</code>.</li>
+          <li>An update finds changed files by size and time unless <code>--check-content</code> is given, compresses a changed file whole, and refuses archives made in deterministic mode. An archive does not record its profile, so one made at Maximum gets new blocks at Balanced unless the profile is named again, and small archives are remade completely every few updates. A file that was renamed and cannot be read at that moment drops out of the updated archive.</li>
+          <li>Archives of scanned PDFs and old Office files extract several times more slowly than with 0.3.0 unless repacking is switched off for them.</li>
           <li>Versions before 0.4.0 can overwrite the archive they are reading on Linux and macOS: with <code>--overwrite</code>, when the archive is extracted into its own folder and contains a file with its own name.</li>
           <li>Maximum creates Silesia at 0.78 of 0.2.5's speed, and creating archives in a container with little memory takes two to three times as long as without a limit.</li>
           <li>Only streams that a pinned encoder reproduces byte for byte are recompressed; streams from other encoders, such as 7-Zip's own deflate, are stored as they are. A diff-based reconstructor was declined, because it would add a Rust toolchain and a library version that would have to be kept for as long as its archives are read.</li>
@@ -324,12 +312,12 @@
         <p class="eyebrow">08 / Documents</p>
         <h2 id="links-title">Read the source material.</h2>
         <ul class="link-list">
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/format/format-v1.md">Archive format specification <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/optimizer.md">Optimizer design <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/benchmarks.md">Benchmarks and method <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/known-limitations.md">Known limitations <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/threat-model.md">Threat model <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/mkduncan/Packer/blob/v0.5.0/docs/dependency-audit.md">Dependency audit <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.6.0/docs/format/format-v1.md">Archive format specification <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.6.0/docs/optimizer.md">Optimizer design <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.6.0/docs/benchmarks.md">Benchmarks and method <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.6.0/docs/known-limitations.md">Known limitations <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.6.0/docs/threat-model.md">Threat model <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/mkduncan/Packer/blob/v0.6.0/docs/dependency-audit.md">Dependency audit <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
 
