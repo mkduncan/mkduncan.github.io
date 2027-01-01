@@ -591,6 +591,17 @@
   }
 }
 
+@media (max-width: 600px) {
+  .prose table.fit th,
+  .prose table.fit td {
+    padding: 9px 8px;
+  }
+  .prose table.fit tbody th,
+  .prose table.fit td.num {
+    white-space: normal;
+  }
+}
+
 @media print {
   .crumbs, .toc, .pager, .p-hero .hero-actions {
     display: none!important;
